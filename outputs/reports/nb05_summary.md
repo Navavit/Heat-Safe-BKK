@@ -1,38 +1,59 @@
-# NB05 — City-scale heat hazard from weather stations (GSOD 2016–2025) Summary
-Generated: 2026-10-10 19:21
+# NB05 — City-scale heat hazard from all weather station networks (hourly) Summary
+Generated: 2026-10-10 19:56
 
 ## What was done
-- รวม GSOD รายวัน 7 สถานี (กทม. 5 + ชานเมืองอ้างอิง 2) ปี 2016–2025 จาก cache consolidated-weather {'cache': 0, 'ncei': 0, 'missing': 0}
-- คำนวณ Heat Index (Rothfusz, Tmax + RH จากจุดน้ำค้าง) และระดับเตือนภัยตามเกณฑ์ TMD
-- ตัวชี้วัดฤดูร้อน (มี.ค.–พ.ค.), แนวโน้ม Theil–Sen, คลื่นความร้อน (Tmax ≥ P95 ติดกัน ≥ 3 วัน), UHI สถานีเมือง−ชานเมือง
+- ค้นทุกสถานี ISD ในรัศมี 60 กม. จาก isd-history แล้วโหลดรายชั่วโมง 2016–2025 (S3) — ใช้เฉพาะชั่วโมง synop เพื่อให้เทียบข้ามปีได้
+- METAR ดอนเมือง/สุวรรณภูมิ จาก Iowa Mesonet 2016–ปัจจุบัน (รวมฤดูร้อน 2026)
+- GSOD รายวันของสถานี ISD ชุดเดียวกัน โหลดจาก NOAA NCEI โดยตรง → ใช้ Tmax/Tmin จากเทอร์โมมิเตอร์สำหรับวันร้อน คืนร้อน คลื่นความร้อน
+- Air4Thai + เครือข่าย กทม. 70 สถานี (Temp/RH/PM2.5 รายชั่วโมงช่วงที่ API เก็บไว้) — ต่อท้ายไฟล์สะสม
+- Heat Index รายชั่วโมง → รายวัน → ตัวชี้วัดฤดูร้อน, แนวโน้ม Theil–Sen, คลื่นความร้อน (Tmax ≥ P95 ≥ 3 วัน), เมือง−ชานเมือง
 
 ## Headline metrics
 | Metric | Value |
 |---|---|
-| station-days | 24,465 |
-| Tmax เฉลี่ยฤดูร้อน (สถานี กทม.) | 35.4 °C |
-| วัน HI ≥ 42 °C ต่อฤดูร้อน (เฉลี่ย / สูงสุด) | 70 / 85 (ปี 2016) |
-| คืน Tmin ≥ 28 °C ต่อฤดูร้อน (เฉลี่ย) | 35 |
-| HI สูงสุดที่พบ | 52.6 °C |
-| แนวโน้ม Tmin ฤดูร้อน (°C/ทศวรรษ) | +0.00 (p=1.00) |
-| P95 Tmax ฤดูร้อน (เกณฑ์คลื่นความร้อน) | 38.4 °C |
-| เหตุการณ์คลื่นความร้อน (สถานี กทม.) | 4 ครั้ง |
-| UHI กลางคืนเฉลี่ย (เมือง − ปทุมธานี) | +1.08 °C |
+| สถานีทั้งหมด | 81 (ใน กทม. 67) |
+|   Air4Thai (คพ.) | 22 สถานี, มี T+RH 10 |
+|   METAR (IEM) | 2 สถานี, มี T+RH 2 |
+|   NOAA ISD (TMD synop) | 9 สถานี, มี T+RH 8 |
+|   กทม. (สำนักสิ่งแวดล้อม) via Air4Thai | 48 สถานี, มี T+RH 46 |
+| แถวรายชั่วโมง | 892,971 |
+| GSOD สถานี-วัน | 27,947 (8 สถานี) — จาก NCEI 90/99 ไฟล์ |
+| Tmax GSOD − Tmax รายชั่วโมง (มัธยฐาน ฤดูร้อน) | +0.78 °C |
+| Air4Thai ช่วงข้อมูล | 2026-08-01 – 2026-10-10 |
+| วัน HI ≥ 42 °C/ฤดูร้อน สถานีกรุงเทพฯ (เฉลี่ย, ช่วง) | 52 (28–69) ปี 2016–2025 |
+| คืน Tmin ≥ 28 °C/ฤดูร้อน สถานีกรุงเทพฯ (เฉลี่ย) | 35 |
+| ดอนเมือง ฤดูร้อน 2026: วัน HI ≥ 42 °C | 42 (เฉลี่ยทุกปี 49) |
+| แนวโน้ม HI สูงสุดเฉลี่ย สถานีกรุงเทพฯ | +0.97 °C/ทศวรรษ (p=0.73) |
+| P95 Tmax ฤดูร้อน สถานีกรุงเทพฯ | 38.4 °C |
+| เหตุการณ์คลื่นความร้อน (ทุกสถานี) | 58 ครั้ง |
+| เมือง − ชานเมือง กลางคืน / กลางวัน | +1.08 / -1.14 °C |
 
 ## Notable observations
-- ฤดูร้อนแทบทุกวันมี HI อยู่ระดับ 'เตือนภัย' ขึ้นไป — เกณฑ์ TMD ระดับเตือนภัยเพียงอย่างเดียวจะทำให้เตือนบ่อยเกินไป (alert fatigue) ควรใช้ระดับอันตราย/P95 + ระยะเวลาต่อเนื่อง + ความเปราะบางรายบุคคลร่วมกัน
-- เมืองร้อนกว่าชานเมืองชัดเจนในเวลากลางคืนมากกว่ากลางวัน — สนับสนุนการติดตามอุณหภูมิในบ้านช่วงกลางคืนของครัวเรือน sentinel
-- GSOD จบที่ 24 ส.ค. 2025; ฤดูร้อน 2026 ต้องใช้ ERA5-Land หรือข้อมูล TMD (API Weather3Hours ที่ consolidated-weather เก็บอยู่ตั้งแต่ ก.ย. 2026)
-- HI คำนวณจาก Tmax + จุดน้ำค้างเฉลี่ยรายวัน ซึ่งสูงกว่าจุดน้ำค้างช่วงบ่ายราว 1–2 °C → HI น่าจะสูงเกินจริง ~1–3 °C และจำนวนวัน HI ≥ 42 สูงเกินจริง — ใช้เพื่อเปรียบเทียบระหว่างปี/สถานี ไม่ใช่ค่าสัมบูรณ์ ควรเทียบกับ HI รายชั่วโมงของ TMD
-- แนวโน้ม Tmin ฤดูร้อน 10 ปีแบน (ปี 2018, 2021–22 เย็นกว่า ซึ่งตรงกับช่วง La Niña) — 10 ปีสั้นเกินกว่าจะสรุปแนวโน้มภูมิอากาศ
+- ISD = สถานี synop ของ TMD รายชั่วโมง ได้ HI ช่วงบ่ายจริง; GSOD = สรุปรายวันของสถานีเดียวกัน ให้ Tmax/Tmin จากเทอร์โมมิเตอร์ (รอบสังเกตทุก 3 ชม. พลาดยอดได้) — ทั้งสองหยุดที่ 24 ส.ค. 2025
+- METAR ดอนเมือง/สุวรรณภูมิ เป็นแหล่งเปิดเดียวที่มีฤดูร้อน 2026 ครบ แต่เป็นสนามบินชานเมือง
+- เครือข่าย กทม./Air4Thai หนาแน่นที่สุด แต่ API เก็บย้อนหลังแค่ ~2 เดือน → ต้องรัน NB05 ซ้ำอย่างน้อยเดือนละครั้ง และขอย้อนหลังจาก คพ./สำนักสิ่งแวดล้อม
+- อุณหภูมิ Air4Thai เป็นจำนวนเต็ม (°C) และหลายสถานีติดริมถนน — เหมาะกับการเทียบเชิงพื้นที่ ไม่ใช่ค่าอ้างอิงมาตรฐาน
+- ISD 48459 metadata ปนกันระหว่างชลบุรีกับสุวรรณภูมิ — อยู่ในบัญชีแต่ตัดออกจากการวิเคราะห์
+- ฤดูร้อนส่วนใหญ่มี HI ระดับ 'เตือนภัย' แทบทุกวัน — trigger ของระบบควรใช้ระดับอันตราย/P95 + ระยะเวลาต่อเนื่อง + ความเปราะบางรายบุคคล เพื่อเลี่ยง alert fatigue
+- 10 ปีสั้นเกินกว่าจะสรุปแนวโน้มภูมิอากาศ (ปี La Niña 2021–22 เย็นกว่า)
 
 ## Outputs produced
-- data/processed/gsod_daily_bkk.parquet
-- data/processed/heat_station_annual.csv
+- data/processed/gsod_daily.parquet
+- data/processed/station_inventory.csv
+- data/processed/station_inventory.gpkg
+- data/processed/station_hourly.parquet
+- data/processed/station_daily.parquet
+- data/processed/station_hotseason.csv
+- data/processed/station_trends.csv
 - data/processed/heatwave_events.csv
+- data/raw/stations/air4thai_hourly_accumulated.csv.gz
+- outputs/figures/nb05_station_networks_map.png
+- outputs/figures/nb05_station_coverage.png
 - outputs/figures/nb05_heat_index_calendar.png
-- outputs/figures/nb05_annual_heat_uhi.png
-- outputs/figures/nb05_station_map.png
+- outputs/figures/nb05_warm_nights_uhi.png
+- outputs/figures/nb05_hi42_hourly.png
+- outputs/figures/nb05_air4thai_afternoon_hi.png
 
 ## Recommended next steps
-- NB06 (GEE): LST กลางวัน/กลางคืน, NDVI, สิ่งปลูกสร้าง, ERA5-Land HI 2017–2026, WorldPop อายุ — ระดับเขต/แขวง (ต้องตั้ง GEE_PROJECT)
+- NB06 (GEE): LST/NDVI/ERA5 — เทียบ ERA5 กับสถานีกรุงเทพฯ (ISD:48455)
+- ขอข้อมูลย้อนหลังรายชั่วโมงของเครือข่าย กทม./คพ. และ AWS ของ TMD เพื่อวิเคราะห์ความต่างภายในเมือง 10 ปี

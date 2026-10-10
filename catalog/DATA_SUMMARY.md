@@ -1,6 +1,6 @@
 # ตารางสรุปข้อมูลผลลัพธ์ (Data Summary) — HEAT-SAFE Bangkok Baseline
 
-สร้างอัตโนมัติจาก `notebooks/NB00_data_catalog.ipynb` เมื่อ 2026-10-10 19:21
+สร้างอัตโนมัติจาก `notebooks/NB00_data_catalog.ipynb` เมื่อ 2026-10-10 19:58
 
 ## ตัวเลขสำคัญ
 
@@ -23,7 +23,7 @@
 | การปรับตัว | % ชุมชนมีพื้นที่หลบร้อน ≤ 500 ม. | 35.6% | `access_community.csv` |
 | การปรับตัว | ระยะมัธยฐานชุมชน → ศบส. | 1,832 ม. | `access_community.csv` |
 | ภัยความร้อน | สถานีตรวจอากาศที่เข้าถึงได้ (มี T+RH) | 81 (66) | `station_inventory.csv` |
-| ภัยความร้อน | วัน HI ≥ 42 °C/ฤดูร้อน สถานีกรุงเทพฯ (รายชั่วโมง) | เฉลี่ย 53 วัน (2016–2025) | `station_hotseason.csv` |
+| ภัยความร้อน | วัน HI ≥ 42 °C/ฤดูร้อน สถานีกรุงเทพฯ (รายชั่วโมง) | เฉลี่ย 52 วัน (2016–2025) | `station_hotseason.csv` |
 | ภัยความร้อน | วัน HI ≥ 42 °C ดอนเมือง ฤดูร้อน 2026 | 42 วัน | `station_hotseason.csv` |
 | ภัยความร้อน | LST กลางวัน ฤดูร้อน ระดับเขต (ต่ำสุด–สูงสุด) | 38.3–45.6 °C | `gee_district_summary.csv` |
 | ภัยความร้อน | LST กลางคืน ฤดูร้อน ระดับเขต (ต่ำสุด–สูงสุด) | 24.5–26.4 °C | `gee_district_summary.csv` |
@@ -58,14 +58,14 @@
 | `data/processed/resources.gpkg [park]` | NB04 | จุด | 48 | 6 |  | ห้อง/จุดหลบร้อน, ศบส., รพ., ตู้น้ำดื่ม, สวนสาธารณะ |
 | `data/processed/resources.gpkg [phc]` | NB04 | จุด | 69 | 6 |  | ห้อง/จุดหลบร้อน, ศบส., รพ., ตู้น้ำดื่ม, สวนสาธารณะ |
 | `data/processed/resources.gpkg [water]` | NB04 | จุด | 207 | 6 |  | ห้อง/จุดหลบร้อน, ศบส., รพ., ตู้น้ำดื่ม, สวนสาธารณะ |
-| `data/processed/gsod_daily_bkk.parquet` | NB05 | สถานี × วัน | 24,465 | 14 | date: 2016-01-01 – 2025-08-24 | Tmax/Tmin/จุดน้ำค้าง/HI รายวัน GSOD 7 สถานี |
-| `data/processed/heat_station_annual.csv` | NB05 | สถานี × ฤดูร้อน | 70 | 16 | year: 2016 – 2025 | วันร้อน คืนร้อน วัน HI ≥ 33/42 °C ต่อฤดูร้อน (GSOD) |
-| `data/processed/heatwave_events.csv` | NB05 | เหตุการณ์ | 38 | 8 |  | คลื่นความร้อน (Tmax ≥ P95 ≥ 3 วัน) |
-| `data/processed/station_daily.parquet` | NB05b | สถานี × วัน | 39,949 | 10 | date: 2016-01-01 – 2026-10-10 | Tmax/Tmin/HI สูงสุดรายวันจากค่ารายชั่วโมง |
-| `data/processed/station_hotseason.csv` | NB05b | สถานี × ฤดูร้อน | 82 | 9 | year: 2016 – 2026 | ตัวชี้วัดฤดูร้อนจาก HI รายชั่วโมง |
-| `data/processed/station_hourly.parquet` | NB05b | สถานี × ชั่วโมง | 892,969 | 8 | time: 2016-01-01 – 2026-10-10 | อุณหภูมิ ความชื้น จุดน้ำค้าง HI (PM2.5 สำหรับ Air4Thai) |
-| `data/processed/station_inventory.csv` | NB05b | สถานี | 81 | 18 | first: 2016-01-01 – 2026-08-01 | บัญชีสถานีทุกเครือข่าย: พิกัด เขต ช่วงข้อมูล วัด T+RH หรือไม่ |
-| `data/processed/station_inventory.gpkg [station_inventory]` | NB05b | สถานี | 81 | 18 |  | เหมือน station_inventory.csv พร้อมพิกัด |
+| `data/processed/gsod_daily.parquet` | NB05 | สถานี × วัน | 27,947 | 6 | date: 2016-01-01 – 2025-08-24 | Tmax/Tmin/Tmean/จุดน้ำค้าง รายวัน GSOD (เทอร์โมมิเตอร์) ของสถานี ISD |
+| `data/processed/heatwave_events.csv` | NB05 | เหตุการณ์ | 58 | 8 |  | คลื่นความร้อน (Tmax ≥ P95 ฤดูร้อน ติดกัน ≥ 3 วัน) ทุกสถานีที่มีข้อมูล 10 ปี |
+| `data/processed/station_daily.parquet` | NB05 | สถานี × วัน | 39,948 | 15 | date: 2016-01-01 – 2026-10-10 | Tmax/Tmin รายวัน (สถานี ISD ใช้ GSOD) + HI สูงสุดจากค่ารายชั่วโมง |
+| `data/processed/station_hotseason.csv` | NB05 | สถานี × ฤดูร้อน | 82 | 9 | year: 2016 – 2026 | ตัวชี้วัดฤดูร้อนจาก HI รายชั่วโมง |
+| `data/processed/station_hourly.parquet` | NB05 | สถานี × ชั่วโมง | 892,971 | 8 | time: 2016-01-01 – 2026-10-10 | อุณหภูมิ ความชื้น จุดน้ำค้าง HI (PM2.5 สำหรับ Air4Thai) |
+| `data/processed/station_inventory.csv` | NB05 | สถานี | 81 | 19 | first: 2016-01-01 – 2026-08-01 | บัญชีสถานีทุกเครือข่าย: พิกัด เขต ช่วงข้อมูล วัด T+RH หรือไม่ |
+| `data/processed/station_inventory.gpkg [station_inventory]` | NB05 | สถานี | 81 | 19 |  | เหมือน station_inventory.csv พร้อมพิกัด |
+| `data/processed/station_trends.csv` | NB05 | สถานี × ตัวแปร | 32 | 7 |  | แนวโน้ม Theil–Sen ต่อทศวรรษ ของตัวชี้วัดฤดูร้อน |
 | `data/processed/era5_hotseason_daily.csv` | NB06 | เขต × วัน | 46,000 | 6 | date: 2017-03-01 – 2026-05-31 | ERA5-Land Tmax/Tmin/จุดน้ำค้าง/HI ฤดูร้อน 2017–2026 |
 | `data/processed/gee_community.csv` | NB06 | ชุมชน (รัศมี 250 ม.) | 2,016 | 11 |  | LST/NDVI/สิ่งปลูกสร้าง/ความสูงอาคาร/LST กลางคืน รอบชุมชน |
 | `data/processed/gee_district_summary.csv` | NB06 | เขต | 50 | 17 |  | สรุปตัวชี้วัด GEE ระดับเขต |

@@ -1,5 +1,5 @@
 # NB07 — District baseline table & preliminary HVI Summary
-Generated: 2026-10-10 19:21
+Generated: 2026-10-10 19:58
 
 ## What was done
 - รวมผล NB02–NB06 เป็นตาราง baseline 50 เขต พร้อมพจนานุกรมข้อมูล (คำอธิบาย/หน่วย/แหล่ง/ปี)

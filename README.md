@@ -3,9 +3,9 @@
 ฐานข้อมูลตั้งต้น (baseline) สำหรับโครงการ **ผลของโปรแกรมการศึกษาและระบบแจ้งเตือนและตอบสนองต่อคลื่นความร้อนระดับชุมชนเมือง… (HEAT-SAFE Bangkok)** วช. ปีงบ 2570 รหัส 4895180
 
 - **ขอบเขต:** กรุงเทพมหานคร 50 เขต / 180 แขวง / ~2,000 ชุมชน · ย้อนหลังไม่เกิน 10 ปี (2016–2026)
-- **แหล่งข้อมูล:** ข้อมูลเปิดของไทย (กรมการปกครอง, data.bangkok.go.th, GIS ของ กทม., Air4Thai), สถานีอุตุฯ (NOAA ISD/GSOD, METAR), Google Earth Engine
+- **แหล่งข้อมูล:** ข้อมูลเปิดของไทย (กรมการปกครอง, data.bangkok.go.th, GIS ของ กทม., Air4Thai), สถานีตรวจอากาศ 81 สถานี (NOAA ISD รายชั่วโมง + GSOD รายวัน, METAR, เครือข่าย กทม./คพ.), Google Earth Engine
 - **วิธีทำงาน:** ทุกขั้นตอนอยู่ใน Jupyter notebook — รันตามลำดับ แต่ละ notebook เขียน summary ไว้ที่ `outputs/reports/nbXX_summary.md`
-- **แผนที่ออนไลน์:** GeoLibre (NB08) — ข้อมูลฝังในไฟล์โปรเจกต์ เผยแพร่แบบ unlisted บน share.geolibre.app (repo นี้เป็น private)
+- **แผนที่ออนไลน์ (GeoLibre, unlisted — เปิดได้เฉพาะผู้มีลิงก์):** [ดูแผนที่](https://web.geolibre.app/?url=https://share.geolibre.app/navavit/heat-safe-bangkok-baseline.geolibre.json&layout=viewer) · [หน้าโปรเจกต์](https://share.geolibre.app/navavit/heat-safe-bangkok-baseline) — ข้อมูลฝังในไฟล์โปรเจกต์ (repo นี้เป็น private) รัน NB08 เพื่ออัปเดตเป็นเวอร์ชันใหม่โดยลิงก์เดิม
 
 ## ตารางสรุปข้อมูล
 
@@ -24,10 +24,10 @@
 
 | id | ชุดข้อมูล (ลิงก์) | หน่วยงาน | ระดับพื้นที่ | ช่วงเวลา | NB |
 |---|---|---|---|---|---|
-| D01 | [อุณหภูมิ/จุดน้ำค้างรายวันสถานีอุตุฯ (GSOD)](https://www.ncei.noaa.gov/data/global-summary-of-the-day/access/) | NOAA NCEI (จาก TMD) | สถานี (7) | 2016–2025* | NB05 |
-| D04 | [อุณหภูมิ/ความชื้นรายชั่วโมง NOAA ISD (synop TMD)](https://noaa-global-hourly-pds.s3.amazonaws.com/) | NOAA NCEI (จาก TMD) | สถานี (9) | 2016–2025* | NB05b |
-| D05 | [METAR สนามบินดอนเมือง/สุวรรณภูมิ](https://mesonet.agron.iastate.edu/request/download.phtml?network=TH__ASOS) | TMD/บวท. → Iowa Environmental Mesonet | สถานี (2) | 2016–ปัจจุบัน | NB05b |
-| D06 | [อุณหภูมิ/ความชื้น/PM2.5 รายชั่วโมง เครือข่าย กทม. + คพ. (Air4Thai)](https://air4thai.com/forweb/getHistoryData.php) | คพ. / สำนักสิ่งแวดล้อม กทม. | สถานี (70 มี T+RH 56) | ~60 วันล่าสุด | NB05b |
+| D03 | [Tmax/Tmin รายวันจากเทอร์โมมิเตอร์ สถานีอุตุฯ (NOAA GSOD)](https://www.ncei.noaa.gov/data/global-summary-of-the-day/access/) | NOAA NCEI (จาก TMD) | สถานี (8) | 2016–2025* | NB05 |
+| D04 | [อุณหภูมิ/ความชื้นรายชั่วโมง NOAA ISD (synop TMD)](https://noaa-global-hourly-pds.s3.amazonaws.com/) | NOAA NCEI (จาก TMD) | สถานี (9) | 2016–2025* | NB05 |
+| D05 | [METAR สนามบินดอนเมือง/สุวรรณภูมิ](https://mesonet.agron.iastate.edu/request/download.phtml?network=TH__ASOS) | TMD/บวท. → Iowa Environmental Mesonet | สถานี (2) | 2016–ปัจจุบัน | NB05 |
+| D06 | [อุณหภูมิ/ความชื้น/PM2.5 รายชั่วโมง เครือข่าย กทม. + คพ. (Air4Thai)](https://air4thai.com/forweb/getHistoryData.php) | คพ. / สำนักสิ่งแวดล้อม กทม. | สถานี (70 มี T+RH 56) | ~60 วันล่าสุด | NB05 |
 | D11 | LST กลางวัน + NDVI ฤดูร้อน (Landsat 8/9) | USGS/NASA | 30 ม. → แขวง/เขต/ชุมชน | 2017–2026 | NB06 |
 | D12 | LST กลางวัน/กลางคืน (MODIS Aqua) | NASA | 1 กม. | 2017–2026 | NB06 |
 | D13 | Tmax/Td → Heat Index (ERA5-Land) | ECMWF/Copernicus | ~9 กม. → เขต | 2017–2026 | NB06 |
@@ -71,13 +71,12 @@
 | [NB02](notebooks/NB02_population_age_dopa.ipynb) | ประชากรรายอายุ 0–100+ × เพศ ปี 2559–2568 (DOPA) | `pop_indicators_district.csv` |
 | [NB03](notebooks/NB03_vulnerable_groups_bma.ipynb) | ติดบ้าน/ติดเตียง, คนพิการ, NCD, อสส., ชุมชนแออัด, หาบเร่, heat stroke | `vuln_bma_district.csv` |
 | [NB04](notebooks/NB04_cooling_health_access.ipynb) | ห้อง/จุดหลบร้อน 2569, ศบส., รพ., ตู้น้ำ, พื้นที่สีเขียว + ระยะเข้าถึงของชุมชน | `access_district.csv`, `access_community.csv` |
-| [NB05](notebooks/NB05_weather_stations_gsod.ipynb) | สถานีอุตุฯ หลัก 7 แห่ง รายวัน 2016–2025 (GSOD): วันร้อน คลื่นความร้อน UHI | `heat_station_annual.csv` |
-| [NB05b](notebooks/NB05b_weather_stations_all.ipynb) | **สถานีทุกเครือข่าย 81 สถานี รายชั่วโมง** (ISD, METAR, กทม./Air4Thai) + Heat Index ช่วงบ่ายจริง | `station_inventory.csv`, `station_hourly.parquet` |
+| [NB05](notebooks/NB05_weather_stations.ipynb) | **สถานีตรวจอากาศทุกเครือข่าย 81 สถานี 2016–2026** (ISD รายชั่วโมง + GSOD รายวัน, METAR, กทม./Air4Thai): Heat Index ช่วงบ่าย, ตัวชี้วัดฤดูร้อน, แนวโน้ม, คลื่นความร้อน, เมือง−ชานเมือง — **รันซ้ำอย่างน้อยเดือนละครั้ง** (Air4Thai เก็บย้อนหลังแค่ ~2 เดือน) | `station_inventory.csv`, `station_hourly.parquet`, `gsod_daily.parquet`, `station_daily.parquet`, `station_hotseason.csv`, `heatwave_events.csv` |
 | [NB06](notebooks/NB06_gee_heat_environment.ipynb) | GEE: LST Landsat/MODIS, NDVI, ERA5-Land HI (รวม 2026), Dynamic World, Open Buildings, WorldPop | `gee_*.csv` |
 | [NB07](notebooks/NB07_district_baseline_hvi.ipynb) | ตาราง baseline ระดับเขต + พจนานุกรมข้อมูล + HVI เบื้องต้น + ชุมชนผู้สมัคร | `baseline_district.csv/.gpkg` |
 | [NB08](notebooks/NB08_geolibre_online_map.ipynb) | แผนที่ออนไลน์ GeoLibre + แดชบอร์ด | `outputs/geolibre/*.geolibre.json` |
 
-ลำดับการรัน: NB01 → NB02 → NB03 → NB04 → NB05 → NB05b → NB06 → NB07 → NB08 → NB00
+ลำดับการรัน: NB01 → NB02 → NB03 → NB04 → NB05 → NB06 → NB07 → NB08 → NB00
 
 ## เริ่มต้นใช้งาน
 
@@ -93,7 +92,8 @@ cp .env.example .env                   # แล้วแก้ค่าใน .e
 |---|---|---|
 | `GEE_PROJECT` | NB06 | project ID ที่ลงทะเบียน Earth Engine — รัน `earthengine authenticate` ครั้งแรก |
 | `GEOLIBRE_SHARE_TOKEN` | NB08 | share.geolibre.app/settings → API tokens |
-| `CW_GSOD_CACHE` (ไม่บังคับ) | NB05 | cache GSOD ของ repo consolidated-weather |
+| `CW_GSOD_CACHE` (ไม่บังคับ) | NB05 | สำรองเท่านั้น: cache GSOD ของ repo consolidated-weather ใช้เมื่อ NCEI เข้าไม่ได้ (ปกติโหลดจาก NCEI โดยตรง) |
+| `CW_STATIONS` (ไม่บังคับ) | NB05 | รายชื่อสถานี TMD สำรองจาก repo consolidated-weather (ใช้เมื่อ TMD API ไม่ตอบ) |
 
 `data/raw/` ไม่อยู่ใน git — notebook จะโหลดใหม่เองเมื่อรัน (ยกเว้น Air4Thai ที่ API เก็บย้อนหลังแค่ ~2 เดือน: ไฟล์สะสม `data/raw/stations/air4thai_hourly_accumulated.csv.gz` ควรสำรองไว้)
 

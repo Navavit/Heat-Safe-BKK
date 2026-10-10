@@ -1,5 +1,5 @@
 # NB08 — GeoLibre online map Summary
-Generated: 2026-10-10 19:21
+Generated: 2026-10-10 19:58
 
 ## What was done
 - สร้างโปรเจกต์ GeoLibre 20 ชั้น (choropleth เขต/แขวง + จุดทรัพยากร/ชุมชน/สถานี) พร้อม popup ภาษาไทยและแดชบอร์ด 4 กราฟ
@@ -11,7 +11,7 @@ Generated: 2026-10-10 19:21
 | ขนาดไฟล์โปรเจกต์ | 2.88 MB |
 | จำนวนชั้น | 20 |
 | รวมชั้น GEE | ใช่ |
-| สถานะเผยแพร่ | ยังไม่เผยแพร่ |
+| สถานะเผยแพร่ | https://web.geolibre.app/?url=https://share.geolibre.app/navavit/heat-safe-bangkok-baseline.geolibre.json&layout=viewer |
 
 ## Notable observations
 - ราสเตอร์ LST/NDVI 30 ม. จาก NB06 ฝังในโปรเจกต์ไม่ได้ (ต้องมี URL สาธารณะสำหรับ COG) — ตอนนี้แสดงเป็นค่าเฉลี่ยระดับเขตแทน
@@ -21,6 +21,7 @@ Generated: 2026-10-10 19:21
 ## Outputs produced
 - outputs/geolibre/heatsafe-bangkok-baseline.geolibre.json
 - outputs/geolibre/heatsafe_baseline_preview.html
+- outputs/geolibre/share_links.json
 
 ## Recommended next steps
 - ตั้ง GEOLIBRE_SHARE_TOKEN + publish=True เพื่อเผยแพร่
