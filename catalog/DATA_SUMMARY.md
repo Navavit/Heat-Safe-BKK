@@ -1,0 +1,81 @@
+# ตารางสรุปข้อมูลผลลัพธ์ (Data Summary) — HEAT-SAFE Bangkok Baseline
+
+สร้างอัตโนมัติจาก `notebooks/NB00_data_catalog.ipynb` เมื่อ 2026-10-10 19:21
+
+## ตัวเลขสำคัญ
+
+| หมวด | ตัวชี้วัด | ค่า | ไฟล์ |
+|---|---|---|---|
+| ประชากร | ประชากรตามทะเบียน (ระบุอายุ) 2568 | 5,280,172 | `pop_indicators_district.csv` |
+| ประชากร | ผู้สูงอายุ 60+ 2568 | 1,305,293 (24.7%) | `pop_indicators_district.csv` |
+| ประชากร | % 60+ 2559 → 2568 | 17.0% → 24.7% | `pop_indicators_district.csv` |
+| ประชากร | ผู้สูงอายุ 80+ 2568 | 203,161 | `pop_indicators_district.csv` |
+| ประชากร | เด็ก 0–4 ปี 2568 | 145,111 | `pop_indicators_district.csv` |
+| กลุ่มเปราะบาง | ผู้ป่วยติดบ้าน | 4,855 | `vuln_bma_district.csv` |
+| กลุ่มเปราะบาง | ผู้ป่วยติดเตียง | 4,787 | `vuln_bma_district.csv` |
+| กลุ่มเปราะบาง | ผู้สูงอายุติดสังคม | 27,285 | `vuln_bma_district.csv` |
+| กลุ่มเปราะบาง | คนพิการที่มีบัตร | 111,244 | `vuln_bma_district.csv` |
+| กลุ่มเปราะบาง | อสส. | 13,840 | `vuln_bma_district.csv` |
+| กลุ่มเปราะบาง | ชุมชนแออัด (แห่ง) | 632 | `vuln_bma_district.csv` |
+| กลุ่มเปราะบาง | ประชากรชุมชนแออัด | 598,797 | `vuln_bma_district.csv` |
+| กลุ่มเปราะบาง | ผู้ค้าหาบเร่ในจุดผ่อนผัน | 3,007 | `vuln_bma_district.csv` |
+| การปรับตัว | ห้องหลบร้อน / จุดหลบร้อน (2569) | 313 / 279 | `resources.gpkg` |
+| การปรับตัว | % ชุมชนมีพื้นที่หลบร้อน ≤ 500 ม. | 35.6% | `access_community.csv` |
+| การปรับตัว | ระยะมัธยฐานชุมชน → ศบส. | 1,832 ม. | `access_community.csv` |
+| ภัยความร้อน | สถานีตรวจอากาศที่เข้าถึงได้ (มี T+RH) | 81 (66) | `station_inventory.csv` |
+| ภัยความร้อน | วัน HI ≥ 42 °C/ฤดูร้อน สถานีกรุงเทพฯ (รายชั่วโมง) | เฉลี่ย 53 วัน (2016–2025) | `station_hotseason.csv` |
+| ภัยความร้อน | วัน HI ≥ 42 °C ดอนเมือง ฤดูร้อน 2026 | 42 วัน | `station_hotseason.csv` |
+| ภัยความร้อน | LST กลางวัน ฤดูร้อน ระดับเขต (ต่ำสุด–สูงสุด) | 38.3–45.6 °C | `gee_district_summary.csv` |
+| ภัยความร้อน | LST กลางคืน ฤดูร้อน ระดับเขต (ต่ำสุด–สูงสุด) | 24.5–26.4 °C | `gee_district_summary.csv` |
+| ภัยความร้อน | % ผู้สูงอายุในพิกเซลร้อนจัด (≥P90) | 15.1% | `gee_district_summary.csv` |
+| HVI (ร่าง) | 5 เขต HVI สูงสุด | บางซื่อ, บางกอกน้อย, ดุสิต, สายไหม, บางพลัด | `hvi_district.csv` |
+
+## ไฟล์ข้อมูลใน `data/processed/`
+
+| ไฟล์ | NB | หน่วย | แถว | คอลัมน์ | ช่วงเวลา | คำอธิบาย |
+|---|---|---|---|---|---|---|
+| `data/processed/bkk_admin.gpkg [communities]` | NB01 | เขต/แขวง/ศบส./ชุมชน | 2,017 | 5 |  | ขอบเขตการปกครอง พื้นที่รับผิดชอบ ศบส. จุดชุมชน ชุมชนไม่จดทะเบียน |
+| `data/processed/bkk_admin.gpkg [communities_unregistered]` | NB01 | เขต/แขวง/ศบส./ชุมชน | 331 | 7 |  | ขอบเขตการปกครอง พื้นที่รับผิดชอบ ศบส. จุดชุมชน ชุมชนไม่จดทะเบียน |
+| `data/processed/bkk_admin.gpkg [districts]` | NB01 | เขต/แขวง/ศบส./ชุมชน | 50 | 4 |  | ขอบเขตการปกครอง พื้นที่รับผิดชอบ ศบส. จุดชุมชน ชุมชนไม่จดทะเบียน |
+| `data/processed/bkk_admin.gpkg [phc_catchment]` | NB01 | เขต/แขวง/ศบส./ชุมชน | 183 | 4 |  | ขอบเขตการปกครอง พื้นที่รับผิดชอบ ศบส. จุดชุมชน ชุมชนไม่จดทะเบียน |
+| `data/processed/bkk_admin.gpkg [subdistricts]` | NB01 | เขต/แขวง/ศบส./ชุมชน | 180 | 7 |  | ขอบเขตการปกครอง พื้นที่รับผิดชอบ ศบส. จุดชุมชน ชุมชนไม่จดทะเบียน |
+| `data/processed/district_lookup.csv` | NB01 | เขต | 50 | 4 |  | รหัส–ชื่อเขต (ไทย/อังกฤษ) และพื้นที่ |
+| `data/processed/subdistrict_lookup.csv` | NB01 | แขวง | 180 | 7 |  | รหัส–ชื่อแขวง และพื้นที่ |
+| `data/processed/pop_age_long.parquet` | NB02 | กทม./เขต/แขวง × อายุ × ปี | 235,008 | 11 | year_be: 2559 – 2568 | ประชากรตามทะเบียนรายอายุ 0–101 แยกเพศ |
+| `data/processed/pop_indicators_district.csv` | NB02 | เขต × ปี | 500 | 19 | year_be: 2559 – 2568 | ตัวชี้วัดอายุ: % 0–4, 0–14, 60+, 70+, 80+, ageing index |
+| `data/processed/pop_indicators_subdistrict.csv` | NB02 | แขวง × ปี | 1,787 | 21 | year_be: 2559 – 2568 | ตัวชี้วัดอายุระดับแขวง |
+| `data/processed/heatstroke_bma_hospitals.csv` | NB03 | โรงพยาบาล | 10 | 14 |  | ผู้ป่วย heat stroke รพ. สังกัด กทม. แยกเพศ/อายุ |
+| `data/processed/vuln_bma_district.csv` | NB03 | เขต | 50 | 35 |  | ติดบ้าน/ติดเตียง, คนพิการ, เบี้ยยังชีพ, NCD, อสส., ชุมชนแออัด, หาบเร่ |
+| `data/processed/vuln_bma_subdistrict.csv` | NB03 | แขวง | 179 | 6 |  | ติดบ้าน/ติดเตียง/ติดสังคม และ อสส. รายแขวง |
+| `data/processed/access_community.csv` | NB04 | ชุมชน | 2,016 | 16 |  | ระยะจากชุมชนถึงที่หลบร้อน/ศบส./รพ./น้ำดื่ม/สวน ที่ใกล้ที่สุด |
+| `data/processed/access_community.gpkg [access_community]` | NB04 | ชุมชน | 2,016 | 16 |  | เหมือน access_community.csv พร้อมพิกัด |
+| `data/processed/access_district.csv` | NB04 | เขต | 50 | 29 |  | จำนวน/ความจุพื้นที่หลบร้อน, % ชุมชนเข้าถึง, พื้นที่สีเขียว, ต้นไม้ |
+| `data/processed/resources.gpkg [cool_point]` | NB04 | จุด | 279 | 6 |  | ห้อง/จุดหลบร้อน, ศบส., รพ., ตู้น้ำดื่ม, สวนสาธารณะ |
+| `data/processed/resources.gpkg [cool_room]` | NB04 | จุด | 313 | 6 |  | ห้อง/จุดหลบร้อน, ศบส., รพ., ตู้น้ำดื่ม, สวนสาธารณะ |
+| `data/processed/resources.gpkg [hospital_bma]` | NB04 | จุด | 15 | 6 |  | ห้อง/จุดหลบร้อน, ศบส., รพ., ตู้น้ำดื่ม, สวนสาธารณะ |
+| `data/processed/resources.gpkg [hospital_gov]` | NB04 | จุด | 30 | 6 |  | ห้อง/จุดหลบร้อน, ศบส., รพ., ตู้น้ำดื่ม, สวนสาธารณะ |
+| `data/processed/resources.gpkg [hospital_private]` | NB04 | จุด | 91 | 6 |  | ห้อง/จุดหลบร้อน, ศบส., รพ., ตู้น้ำดื่ม, สวนสาธารณะ |
+| `data/processed/resources.gpkg [park]` | NB04 | จุด | 48 | 6 |  | ห้อง/จุดหลบร้อน, ศบส., รพ., ตู้น้ำดื่ม, สวนสาธารณะ |
+| `data/processed/resources.gpkg [phc]` | NB04 | จุด | 69 | 6 |  | ห้อง/จุดหลบร้อน, ศบส., รพ., ตู้น้ำดื่ม, สวนสาธารณะ |
+| `data/processed/resources.gpkg [water]` | NB04 | จุด | 207 | 6 |  | ห้อง/จุดหลบร้อน, ศบส., รพ., ตู้น้ำดื่ม, สวนสาธารณะ |
+| `data/processed/gsod_daily_bkk.parquet` | NB05 | สถานี × วัน | 24,465 | 14 | date: 2016-01-01 – 2025-08-24 | Tmax/Tmin/จุดน้ำค้าง/HI รายวัน GSOD 7 สถานี |
+| `data/processed/heat_station_annual.csv` | NB05 | สถานี × ฤดูร้อน | 70 | 16 | year: 2016 – 2025 | วันร้อน คืนร้อน วัน HI ≥ 33/42 °C ต่อฤดูร้อน (GSOD) |
+| `data/processed/heatwave_events.csv` | NB05 | เหตุการณ์ | 38 | 8 |  | คลื่นความร้อน (Tmax ≥ P95 ≥ 3 วัน) |
+| `data/processed/station_daily.parquet` | NB05b | สถานี × วัน | 39,949 | 10 | date: 2016-01-01 – 2026-10-10 | Tmax/Tmin/HI สูงสุดรายวันจากค่ารายชั่วโมง |
+| `data/processed/station_hotseason.csv` | NB05b | สถานี × ฤดูร้อน | 82 | 9 | year: 2016 – 2026 | ตัวชี้วัดฤดูร้อนจาก HI รายชั่วโมง |
+| `data/processed/station_hourly.parquet` | NB05b | สถานี × ชั่วโมง | 892,969 | 8 | time: 2016-01-01 – 2026-10-10 | อุณหภูมิ ความชื้น จุดน้ำค้าง HI (PM2.5 สำหรับ Air4Thai) |
+| `data/processed/station_inventory.csv` | NB05b | สถานี | 81 | 18 | first: 2016-01-01 – 2026-08-01 | บัญชีสถานีทุกเครือข่าย: พิกัด เขต ช่วงข้อมูล วัด T+RH หรือไม่ |
+| `data/processed/station_inventory.gpkg [station_inventory]` | NB05b | สถานี | 81 | 18 |  | เหมือน station_inventory.csv พร้อมพิกัด |
+| `data/processed/era5_hotseason_daily.csv` | NB06 | เขต × วัน | 46,000 | 6 | date: 2017-03-01 – 2026-05-31 | ERA5-Land Tmax/Tmin/จุดน้ำค้าง/HI ฤดูร้อน 2017–2026 |
+| `data/processed/gee_community.csv` | NB06 | ชุมชน (รัศมี 250 ม.) | 2,016 | 11 |  | LST/NDVI/สิ่งปลูกสร้าง/ความสูงอาคาร/LST กลางคืน รอบชุมชน |
+| `data/processed/gee_district_summary.csv` | NB06 | เขต | 50 | 17 |  | สรุปตัวชี้วัด GEE ระดับเขต |
+| `data/processed/gee_subdistrict_annual.csv` | NB06 | แขวง × ปี | 1,800 | 8 | year: 2017 – 2026 | LST Landsat, NDVI, LST MODIS กลางวัน/คืน ฤดูร้อนรายปี |
+| `data/processed/gee_subdistrict_static.csv` | NB06 | แขวง | 180 | 20 |  | LST/NDVI ล่าสุด, Dynamic World, อาคาร, WorldPop, การสัมผัสความร้อนของผู้สูงอายุ |
+| `data/processed/baseline_data_dictionary.csv` | NB07 | - | 85 | 6 |  | คำอธิบาย หน่วย แหล่ง ปี ของทุกคอลัมน์ใน baseline |
+| `data/processed/baseline_district.csv` | NB07 | เขต | 50 | 91 |  | ตาราง baseline รวมทุกตัวชี้วัด + HVI |
+| `data/processed/baseline_district.gpkg [baseline_district]` | NB07 | เขต | 50 | 91 |  | เหมือน baseline_district.csv พร้อมขอบเขต |
+| `data/processed/candidate_communities.csv` | NB07 | ชุมชน | 50 | 12 |  | ชุมชนผู้สมัคร (ร่าง) ใน 10 เขต HVI สูงสุด |
+| `data/processed/hvi_district.csv` | NB07 | เขต | 50 | 8 |  | คะแนน HVI รายมิติ อันดับ และเสถียรภาพ |
+| `data/processed/hvi_indicators_used.csv` | NB07 | - | 17 | 3 |  | ตัวชี้วัดและทิศทางที่ใช้ใน HVI |
+
+คำอธิบายรายคอลัมน์ของตาราง baseline: [`data/processed/baseline_data_dictionary.csv`](../data/processed/baseline_data_dictionary.csv) · ทุกตารางรวมในไฟล์เดียว: [`catalog/data_catalog.xlsx`](data_catalog.xlsx)

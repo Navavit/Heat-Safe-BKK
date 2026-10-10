@@ -1,0 +1,18 @@
+# ความลับ
+.env
+
+# สภาพแวดล้อม
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store
+
+# ข้อมูลดิบ (โหลดใหม่ได้ด้วย notebook) — ยกเว้นไฟล์สะสม Air4Thai ที่ API เก็บย้อนหลังแค่ ~2 เดือน
+data/raw/*
+!data/raw/stations/
+data/raw/stations/*
+!data/raw/stations/air4thai_hourly_accumulated.csv.gz
+data/interim/
+
+# ราสเตอร์ขนาดใหญ่
+*.tif

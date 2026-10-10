@@ -1,1 +1,116 @@
-# Heat-Safe-BKK
+# HEAT-SAFE Bangkok — Baseline Data
+
+ฐานข้อมูลตั้งต้น (baseline) สำหรับโครงการ **ผลของโปรแกรมการศึกษาและระบบแจ้งเตือนและตอบสนองต่อคลื่นความร้อนระดับชุมชนเมือง… (HEAT-SAFE Bangkok)** วช. ปีงบ 2570 รหัส 4895180
+
+- **ขอบเขต:** กรุงเทพมหานคร 50 เขต / 180 แขวง / ~2,000 ชุมชน · ย้อนหลังไม่เกิน 10 ปี (2016–2026)
+- **แหล่งข้อมูล:** ข้อมูลเปิดของไทย (กรมการปกครอง, data.bangkok.go.th, GIS ของ กทม., Air4Thai), สถานีอุตุฯ (NOAA ISD/GSOD, METAR), Google Earth Engine
+- **วิธีทำงาน:** ทุกขั้นตอนอยู่ใน Jupyter notebook — รันตามลำดับ แต่ละ notebook เขียน summary ไว้ที่ `outputs/reports/nbXX_summary.md`
+- **แผนที่ออนไลน์:** GeoLibre (NB08) — ข้อมูลฝังในไฟล์โปรเจกต์ เผยแพร่แบบ unlisted บน share.geolibre.app (repo นี้เป็น private)
+
+## ตารางสรุปข้อมูล
+
+| ต้องการ | ไฟล์ |
+|---|---|
+| แหล่งข้อมูลทั้งหมด (ลิงก์ หน่วยงาน ระดับพื้นที่ ช่วงเวลา สถานะ) | [catalog/DATA_CATALOG.md](catalog/DATA_CATALOG.md) |
+| ไฟล์ผลลัพธ์ทุกไฟล์ (แถว คอลัมน์ ช่วงเวลา คำอธิบาย) + ตัวเลขสำคัญ | [catalog/DATA_SUMMARY.md](catalog/DATA_SUMMARY.md) |
+| ทุกตารางรวมในไฟล์เดียว (หลายชีต) | [catalog/data_catalog.xlsx](catalog/data_catalog.xlsx) |
+| คำอธิบายรายคอลัมน์ของตาราง baseline | [data/processed/baseline_data_dictionary.csv](data/processed/baseline_data_dictionary.csv) |
+| สิ่งที่แต่ละ notebook ทำ ผลลัพธ์ และข้อจำกัด | [outputs/reports/](outputs/reports/) |
+
+### ข้อมูลที่ใช้
+
+<!-- DATA_TABLE_START -->
+ข้อมูลที่ใช้แล้ว 34 ชุด จากทั้งหมด 62 รายการ (อัปเดตอัตโนมัติโดย NB00 · 2026-10-10)
+
+| id | ชุดข้อมูล (ลิงก์) | หน่วยงาน | ระดับพื้นที่ | ช่วงเวลา | NB |
+|---|---|---|---|---|---|
+| D01 | [อุณหภูมิ/จุดน้ำค้างรายวันสถานีอุตุฯ (GSOD)](https://www.ncei.noaa.gov/data/global-summary-of-the-day/access/) | NOAA NCEI (จาก TMD) | สถานี (7) | 2016–2025* | NB05 |
+| D04 | [อุณหภูมิ/ความชื้นรายชั่วโมง NOAA ISD (synop TMD)](https://noaa-global-hourly-pds.s3.amazonaws.com/) | NOAA NCEI (จาก TMD) | สถานี (9) | 2016–2025* | NB05b |
+| D05 | [METAR สนามบินดอนเมือง/สุวรรณภูมิ](https://mesonet.agron.iastate.edu/request/download.phtml?network=TH__ASOS) | TMD/บวท. → Iowa Environmental Mesonet | สถานี (2) | 2016–ปัจจุบัน | NB05b |
+| D06 | [อุณหภูมิ/ความชื้น/PM2.5 รายชั่วโมง เครือข่าย กทม. + คพ. (Air4Thai)](https://air4thai.com/forweb/getHistoryData.php) | คพ. / สำนักสิ่งแวดล้อม กทม. | สถานี (70 มี T+RH 56) | ~60 วันล่าสุด | NB05b |
+| D11 | LST กลางวัน + NDVI ฤดูร้อน (Landsat 8/9) | USGS/NASA | 30 ม. → แขวง/เขต/ชุมชน | 2017–2026 | NB06 |
+| D12 | LST กลางวัน/กลางคืน (MODIS Aqua) | NASA | 1 กม. | 2017–2026 | NB06 |
+| D13 | Tmax/Td → Heat Index (ERA5-Land) | ECMWF/Copernicus | ~9 กม. → เขต | 2017–2026 | NB06 |
+| D15 | สิ่งปลูกสร้าง/ต้นไม้ (Dynamic World) | Google/WRI | 10 ม. | 2025 | NB06 |
+| D16 | ความสูง/ความหนาแน่นอาคาร (Open Buildings 2.5D) | Google Research | 4 ม. | 2016–2023 | NB06 |
+| D19 | [พื้นที่สีเขียวรายเขต (7/9 ประเภท)](https://data.bangkok.go.th/dataset/parkinbangkok) | สำนักสิ่งแวดล้อม กทม. | เขต | 2569 | NB04 |
+| D20 | [ต้นไม้ล้านต้น (ความหนาแน่นรายเขต)](https://cpudgiportal.bangkok.go.th/arcgis/rest/services/OKR2568/HighValueDataset/FeatureServer/5) | สำนักการวางผังฯ กทม. | เขต | 2568 | NB04 |
+| D21 | [สวนสาธารณะหลัก](https://cpudgiportal.bangkok.go.th/arcgis/rest/services/PUBLIC_PARK/FeatureServer/0) | สำนักสิ่งแวดล้อม กทม. | จุด | - | NB04 |
+| D22 | [ขอบเขต 50 เขต / 180 แขวง](https://cpudgiportal.bangkok.go.th/arcgis/rest/services/risk_bkk/RISK_ADMIN_BMA_District/FeatureServer/0) | สำนักการวางผังฯ กทม. | เขต/แขวง | 2560 | NB01 |
+| D23 | [พื้นที่รับผิดชอบ ศบส.](https://cpudgiportal.bangkok.go.th/arcgis/rest/services/ThematicUrbanData/พื้นที่รับผิดชอบของศูนย์บริการสาธารณสุข/FeatureServer/0) | สำนักอนามัย กทม. | polygon (183) | - | NB01 |
+| D24 | [ที่ตั้งชุมชนจดทะเบียน](https://data.bangkok.go.th/dataset/chumchon) | กทม. | จุด (2,017) | 2566 | NB01 |
+| D26 | [ชุมชนที่ยังไม่จดทะเบียน (survey)](https://cpudgiportal.bangkok.go.th/arcgis/rest/services/Hosted/ีืUnregistered_Communiities_View/FeatureServer/0) | กทม. | polygon (331) | 2569 | NB01 |
+| D27 | [รายชื่อชุมชน ประเภท ประชากร](https://data.bangkok.go.th/dataset/soc_626755a649135) | สำนักพัฒนาสังคม กทม. | ชุมชน | 2565–2567 | NB03 |
+| D29 | [ประชากรรายอายุ (0–100+) × เพศ](https://stat.bora.dopa.go.th/new_stat/webPage/statByAgeMonth.php) | กรมการปกครอง | เขต/แขวง | 2559–2568 | NB02 |
+| D30 | ประชากรรายอายุ 100 ม. (WorldPop) | WorldPop | 100 ม. | 2020 | NB06 |
+| D31 | [ผู้สูงอายุรับเบี้ยยังชีพ](https://data.bangkok.go.th/dataset/elders) | สำนักพัฒนาสังคม กทม. | เขต | 2561–2566 | NB03 |
+| D35 | [ผู้ป่วยติดบ้าน/ติดเตียง/ติดสังคม (รายงาน ศบส.)](https://data.bangkok.go.th/dataset/homeward_data) | กองการพยาบาลสาธารณสุข กทม. | แขวง | 2569 | NB03 |
+| D36 | [ทะเบียน Home Health Care / LTC (ADL)](https://cpudgiportal.bangkok.go.th/arcgis/rest/services/risk_bkk/RISK_ADMIN_BedriddenPatient01_02032569/FeatureServer/0) | สำนักอนามัย กทม. | รายบุคคล → เขต | 2569 | NB03 |
+| D37 | [คนพิการที่มีบัตร แยกประเภทความพิการ](https://data.bangkok.go.th/dataset/disabled_id_card) | สำนักพัฒนาสังคม กทม. | เขต | 2568 | NB03 |
+| D38 | [ผู้รับเบี้ยความพิการ](https://data.bangkok.go.th/dataset/disabledperson) | สำนักพัฒนาสังคม กทม. | เขต | 2564–2569 | NB03 |
+| D39 | [ผลคัดกรองเสี่ยง DM/HT/ไขมัน/อ้วน/ซึมเศร้า](https://data.bangkok.go.th/dataset/screening_risk_disease) | สำนักการแพทย์ กทม. | เขต | 2567 | NB03 |
+| D42 | [ผู้ป่วย Heat stroke รพ. สังกัด กทม.](https://data.bangkok.go.th/dataset/heat-stroke) | สยป. กทม. | โรงพยาบาล | ไม่ระบุปี | NB03 |
+| D46 | [ห้องหลบร้อน (ความจุ/เวลาเปิด)](https://cpudgiportal.bangkok.go.th/arcgis/rest/services/Hosted/Cool_500m/FeatureServer/0) | กทม. | จุด (313) | 2569 | NB04 |
+| D47 | [จุดหลบร้อน (โรงเรียน/วัด)](https://cpudgiportal.bangkok.go.th/arcgis/rest/services/Hosted/Rest_500m/FeatureServer/0) | กทม. | จุด (279) | 2569 | NB04 |
+| D48 | [ศูนย์บริการสาธารณสุข](https://data.bangkok.go.th/dataset/phc_2025) | สำนักอนามัย กทม. | จุด (69) | 2568 | NB04 |
+| D49 | [โรงพยาบาล กทม./รัฐ/เอกชน](https://cpudgiportal.bangkok.go.th/arcgis/rest/services/ด้านสาธารณสุข/FeatureServer) | กทม. | จุด (136) | - | NB04 |
+| D50 | [ตู้น้ำดื่มฟรี](https://data.bangkok.go.th/dataset/free-drinking-water) | สำนักงานสุขาภิบาลสิ่งแวดล้อม | จุด (207) | 2569 | NB04 |
+| D51 | [อาสาสมัครสาธารณสุข (อสส.)](https://data.bangkok.go.th/dataset/volunteer) | กองสร้างเสริมสุขภาพ กทม. | แขวง (ศบส.) | 2569 | NB03 |
+| D54 | [ผู้ค้าหาบเร่-แผงลอยในจุดผ่อนผัน](https://data.bangkok.go.th/dataset/ced37) | สำนักเทศกิจ กทม. | จุด → เขต | 2568 | NB03 |
+| D61 | พื้นที่เกษตร (สัดส่วน crops/grass) | Google/WRI | 10 ม. | 2025 | NB06 |
+
+รายการทั้งหมด รวมชุดที่ยังเป็นช่องว่าง/ต้องขอ: [catalog/DATA_CATALOG.md](catalog/DATA_CATALOG.md) · ตารางสรุปไฟล์ผลลัพธ์และตัวเลขสำคัญ: [catalog/DATA_SUMMARY.md](catalog/DATA_SUMMARY.md)
+<!-- DATA_TABLE_END -->
+
+## Notebooks
+
+| NB | เนื้อหา | ผลลัพธ์หลัก |
+|---|---|---|
+| [NB00](notebooks/NB00_data_catalog.ipynb) | บัญชีรายการข้อมูล + ตารางสรุป + อัปเดตตารางใน README | `catalog/` |
+| [NB01](notebooks/NB01_admin_boundaries.ipynb) | ขอบเขตเขต/แขวง, พื้นที่รับผิดชอบ ศบส., จุดชุมชน | `bkk_admin.gpkg` |
+| [NB02](notebooks/NB02_population_age_dopa.ipynb) | ประชากรรายอายุ 0–100+ × เพศ ปี 2559–2568 (DOPA) | `pop_indicators_district.csv` |
+| [NB03](notebooks/NB03_vulnerable_groups_bma.ipynb) | ติดบ้าน/ติดเตียง, คนพิการ, NCD, อสส., ชุมชนแออัด, หาบเร่, heat stroke | `vuln_bma_district.csv` |
+| [NB04](notebooks/NB04_cooling_health_access.ipynb) | ห้อง/จุดหลบร้อน 2569, ศบส., รพ., ตู้น้ำ, พื้นที่สีเขียว + ระยะเข้าถึงของชุมชน | `access_district.csv`, `access_community.csv` |
+| [NB05](notebooks/NB05_weather_stations_gsod.ipynb) | สถานีอุตุฯ หลัก 7 แห่ง รายวัน 2016–2025 (GSOD): วันร้อน คลื่นความร้อน UHI | `heat_station_annual.csv` |
+| [NB05b](notebooks/NB05b_weather_stations_all.ipynb) | **สถานีทุกเครือข่าย 81 สถานี รายชั่วโมง** (ISD, METAR, กทม./Air4Thai) + Heat Index ช่วงบ่ายจริง | `station_inventory.csv`, `station_hourly.parquet` |
+| [NB06](notebooks/NB06_gee_heat_environment.ipynb) | GEE: LST Landsat/MODIS, NDVI, ERA5-Land HI (รวม 2026), Dynamic World, Open Buildings, WorldPop | `gee_*.csv` |
+| [NB07](notebooks/NB07_district_baseline_hvi.ipynb) | ตาราง baseline ระดับเขต + พจนานุกรมข้อมูล + HVI เบื้องต้น + ชุมชนผู้สมัคร | `baseline_district.csv/.gpkg` |
+| [NB08](notebooks/NB08_geolibre_online_map.ipynb) | แผนที่ออนไลน์ GeoLibre + แดชบอร์ด | `outputs/geolibre/*.geolibre.json` |
+
+ลำดับการรัน: NB01 → NB02 → NB03 → NB04 → NB05 → NB05b → NB06 → NB07 → NB08 → NB00
+
+## เริ่มต้นใช้งาน
+
+```bash
+uv venv --python 3.11 .venv            # หรือ python3.11 -m venv .venv
+uv pip install --python .venv/bin/python -r requirements.txt
+.venv/bin/python -m ipykernel install --user --name heatsafe-baseline --display-name "HEAT-SAFE Baseline (py3.11)"
+cp .env.example .env                   # แล้วแก้ค่าใน .env
+.venv/bin/jupyter lab                  # หรือเปิดใน VS Code แล้วเลือก kernel "HEAT-SAFE Baseline (py3.11)"
+```
+
+| ตัวแปรใน `.env` | ใช้ใน | ได้จาก |
+|---|---|---|
+| `GEE_PROJECT` | NB06 | project ID ที่ลงทะเบียน Earth Engine — รัน `earthengine authenticate` ครั้งแรก |
+| `GEOLIBRE_SHARE_TOKEN` | NB08 | share.geolibre.app/settings → API tokens |
+| `CW_GSOD_CACHE` (ไม่บังคับ) | NB05 | cache GSOD ของ repo consolidated-weather |
+
+`data/raw/` ไม่อยู่ใน git — notebook จะโหลดใหม่เองเมื่อรัน (ยกเว้น Air4Thai ที่ API เก็บย้อนหลังแค่ ~2 เดือน: ไฟล์สะสม `data/raw/stations/air4thai_hourly_accumulated.csv.gz` ควรสำรองไว้)
+
+## โครงสร้าง
+
+```
+├── notebooks/        NB00–NB08
+├── src/heatsafe/     ตัวช่วยร่วม: io (CKAN/ArcGIS), names (ชื่อเขต→รหัส), viz (ฟอนต์ไทย/แผนที่), report (summary)
+├── data/processed/   ตารางและชั้นข้อมูลที่ทำความสะอาดแล้ว — กุญแจร่วม dcode (เขต 4 หลัก) / scode (แขวง 6 หลัก)
+├── catalog/          DATA_CATALOG.md, DATA_SUMMARY.md, data_catalog.xlsx
+└── outputs/          figures/, maps/, geolibre/, reports/
+```
+
+## ข้อควรระวัง
+
+- **ข้อมูลส่วนบุคคล:** ชั้น GIS ผู้ป่วยติดเตียงของ กทม. เปิดข้อมูลรายบุคคล (ที่อยู่/พิกัด/ADL) สู่สาธารณะ — โครงการใช้เฉพาะยอดรวมที่นับบน server ไม่ดาวน์โหลดรายบุคคล และควรแจ้ง กทม.
+- HVI ใน NB07 เป็น **ฉบับร่างเพื่อหารือ** (น้ำหนักเท่ากัน)
+- ประชากรจาก DOPA เป็นประชากรตามทะเบียน ไม่รวมประชากรแฝง
+- อุณหภูมิจากสถานีคุณภาพอากาศ (Air4Thai/กทม.) เป็นจำนวนเต็มและหลายจุดอยู่ริมถนน — ใช้เทียบเชิงพื้นที่ ไม่ใช่ค่าอ้างอิงมาตรฐาน
+- ช่องว่างข้อมูลที่ต้องทำหนังสือขอ ดูสถานะ 📨 ใน [catalog/DATA_CATALOG.md](catalog/DATA_CATALOG.md)

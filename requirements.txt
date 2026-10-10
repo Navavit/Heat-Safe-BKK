@@ -1,0 +1,20 @@
+# HEAT-SAFE Bangkok — Baseline notebooks (Python 3.11)
+jupyterlab
+ipykernel
+nbconvert
+pandas
+numpy
+scipy
+pyarrow
+openpyxl
+requests
+geopandas
+pyogrio
+shapely
+matplotlib
+mapclassify
+folium
+rasterio
+earthengine-api
+geemap
+geolibre[all]

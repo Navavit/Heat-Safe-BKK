@@ -1,0 +1,86 @@
+column,description,unit,source,period,in_table
+dcode,รหัสเขต (4 หลัก),,สำนักการวางผังฯ กทม.,2560,True
+dname,ชื่อเขต,,สำนักการวางผังฯ กทม.,,True
+area_km2,พื้นที่เขต,ตร.กม.,คำนวณจากขอบเขต (EPSG:32647),,True
+pop_age_known,ประชากรตามทะเบียนที่ระบุอายุ,คน,DOPA,ธ.ค. 2568,True
+pop_density_km2,ความหนาแน่นประชากรตามทะเบียน,คน/ตร.กม.,DOPA,2568,True
+age0_4,ประชากรอายุ 0–4 ปี,คน,DOPA,2568,True
+age60p,ประชากรอายุ 60 ปีขึ้นไป,คน,DOPA,2568,True
+age80p,ประชากรอายุ 80 ปีขึ้นไป,คน,DOPA,2568,True
+pct_age0_4,สัดส่วนเด็ก 0–4 ปี,%,DOPA,2568,True
+pct_age0_14,สัดส่วนเด็ก 0–14 ปี,%,DOPA,2568,True
+pct_age60p,สัดส่วนผู้สูงอายุ 60+,%,DOPA,2568,True
+pct_age70p,สัดส่วนผู้สูงอายุ 70+,%,DOPA,2568,True
+pct_age80p,สัดส่วนผู้สูงอายุ 80+,%,DOPA,2568,True
+ageing_index,ดัชนีผู้สูงอายุ (60+ / 0–14 × 100),,DOPA,2568,True
+old_dependency,อัตราพึ่งพิงวัยสูงอายุ (60+ / 15–59 × 100),,DOPA,2568,True
+chg_pct_age60p_10y,สัดส่วน 60+ ที่เพิ่มขึ้นใน 10 ปี,จุด %,DOPA,2559→2568,True
+homebound,ผู้ป่วยติดบ้าน (รายงาน ศบส.),คน,กองการพยาบาลสาธารณสุข กทม.,มิ.ย. 2569,True
+bedbound,ผู้ป่วยติดเตียง (รายงาน ศบส.),คน,กองการพยาบาลสาธารณสุข กทม.,มิ.ย. 2569,True
+socialbound,ผู้สูงอายุติดสังคม (รายงาน ศบส.),คน,กองการพยาบาลสาธารณสุข กทม.,มิ.ย. 2569,True
+hhc_homebound,ติดบ้านในทะเบียน HHC/LTC (นับฝั่ง server),คน,GIS กทม. RISK_ADMIN_BedriddenPatient,2569,True
+hhc_bedbound,ติดเตียงในทะเบียน HHC/LTC (นับฝั่ง server),คน,GIS กทม. RISK_ADMIN_BedriddenPatient,2569,True
+homebound_bedbound_per1k_60p,"ติดบ้าน+ติดเตียง ต่อผู้สูงอายุ 1,000 คน","ต่อ 1,000",คำนวณ,2569/2568,True
+disabled_total,คนพิการที่มีบัตร,คน,สำนักพัฒนาสังคม กทม.,ปีงบ 2568,True
+dis_move,คนพิการทางการเคลื่อนไหว,คน,สำนักพัฒนาสังคม กทม.,ปีงบ 2568,True
+disabled_per1k,"คนพิการมีบัตร ต่อประชากร 1,000 คน","ต่อ 1,000",คำนวณ,2568,True
+disabled_allowance,ผู้รับเบี้ยความพิการ,คน,สำนักพัฒนาสังคม กทม.,ปีงบล่าสุด,True
+elder_allowance,ผู้สูงอายุรับเบี้ยยังชีพ,คน,สำนักพัฒนาสังคม กทม.,2566,True
+elder_allowance_pct_60p,สัดส่วนผู้สูงอายุที่รับเบี้ยยังชีพ,%,คำนวณ,2566/2568,True
+ncd_screened,ผู้ได้รับการคัดกรอง NCD,คน,สำนักการแพทย์ กทม.,2567,True
+pct_risk_dm,เสี่ยงเบาหวาน (% ของผู้ถูกคัดกรอง),%,สำนักการแพทย์ กทม.,2567,True
+pct_risk_ht,เสี่ยงความดันโลหิตสูง (% ของผู้ถูกคัดกรอง),%,สำนักการแพทย์ กทม.,2567,True
+vhv,อาสาสมัครสาธารณสุข (อสส.),คน,กองสร้างเสริมสุขภาพ กทม.,2569,True
+vhv_per1k_60p,"อสส. ต่อผู้สูงอายุ 1,000 คน","ต่อ 1,000",คำนวณ,2569/2568,True
+n_communities,จำนวนชุมชนจดทะเบียน,แห่ง,สำนักพัฒนาสังคม กทม.,ปีงบ 2567,True
+n_slum,จำนวนชุมชนแออัด,แห่ง,สำนักพัฒนาสังคม กทม.,ปีงบ 2567,True
+slum_pop,ประชากรชุมชนแออัด,คน,สำนักพัฒนาสังคม กทม.,ปีงบ 2567,True
+slum_pop_pct,ประชากรชุมชนแออัด / ประชากรตามทะเบียน (ตัวเศษ-ตัวส่วนต่างแหล่ง อาจเกิน 100% ในเขตชั้นใน),%,คำนวณ,2567/2568,True
+hawker_vendors,ผู้ค้าหาบเร่ในจุดผ่อนผัน,ราย,สำนักเทศกิจ กทม.,2568,True
+hawker_per10k,"ผู้ค้าหาบเร่ ต่อประชากร 10,000 คน","ต่อ 10,000",คำนวณ,2568,True
+cool_room,ห้องหลบร้อน,แห่ง,GIS กทม. Cool_500m,ฤดูร้อน 2569,True
+cool_point,จุดหลบร้อน,แห่ง,GIS กทม. Rest_500m,ฤดูร้อน 2569,True
+cool_capacity,ความจุพื้นที่หลบร้อน (เฉพาะที่ระบุ),ที่,GIS กทม.,2569,True
+cool_capacity_per1k_60p,"ความจุพื้นที่หลบร้อน ต่อผู้สูงอายุ 1,000 คน","ที่/1,000",คำนวณ,2569,True
+pct_comm_cool_500m,% ชุมชนที่มีพื้นที่หลบร้อนในระยะ 500 ม. (เส้นตรง),%,คำนวณ,2569,True
+median_comm_dist_phc_m,ระยะมัธยฐานจากชุมชนถึง ศบส. ที่ใกล้ที่สุด,ม.,คำนวณ,2569,True
+phc,ศูนย์บริการสาธารณสุข,แห่ง,สำนักอนามัย,2568,True
+hospital_beds,จำนวนเตียง รพ. (กทม./รัฐ/เอกชน),เตียง,GIS กทม.,,True
+water,ตู้น้ำดื่มฟรี,จุด,สำนักงานสุขาภิบาลสิ่งแวดล้อม,2569,True
+green_m2_per_person,พื้นที่สีเขียวต่อคน,ตร.ม./คน,สำนักสิ่งแวดล้อม,2569,True
+trees_per_km2,ต้นไม้ที่ปลูก (โครงการล้านต้น) ต่อ ตร.กม.,ต้น/ตร.กม.,สำนักการวางผังฯ,2568,True
+lst_recent,"อุณหภูมิพื้นผิวกลางวัน ฤดูร้อน (Landsat, ค่ามัธยฐานหลายปี)",°C,GEE Landsat 8/9,2022–2026,True
+modis_night,อุณหภูมิพื้นผิวกลางคืน 01:30 ฤดูร้อน,°C,GEE MODIS MYD11A1,2022–2026,True
+modis_day,อุณหภูมิพื้นผิวกลางวัน 13:30 ฤดูร้อน,°C,GEE MODIS MYD11A1,2022–2026,True
+ndvi_recent,NDVI ฤดูร้อน,,GEE Landsat 8/9,2022–2026,True
+dw_built,สัดส่วนสิ่งปลูกสร้าง,0–1,GEE Dynamic World,2025,True
+dw_trees,สัดส่วนต้นไม้,0–1,GEE Dynamic World,2025,True
+bldg_height,ความสูงอาคารเฉลี่ย,ม.,GEE Open Buildings 2.5D,2023,True
+lst_pop60_weighted,LST ถ่วงน้ำหนักด้วยผู้สูงอายุ,°C,GEE Landsat × WorldPop,2022–2026 / 2020,True
+pct_pop60_in_hot,% ผู้สูงอายุในพิกเซล LST ≥ P90,%,GEE Landsat × WorldPop,2022–2026 / 2020,True
+dname_en,(ดูใน notebook ต้นทาง),,,,True
+age0_14,(ดูใน notebook ต้นทาง),,,,True
+age15_59,(ดูใน notebook ต้นทาง),,,,True
+age70p,(ดูใน notebook ต้นทาง),,,,True
+female_60p,(ดูใน notebook ต้นทาง),,,,True
+dis_sight,(ดูใน notebook ต้นทาง),,,,True
+dis_hear,(ดูใน notebook ต้นทาง),,,,True
+dis_mind,(ดูใน notebook ต้นทาง),,,,True
+dis_brain,(ดูใน notebook ต้นทาง),,,,True
+vhv_avg_age,(ดูใน notebook ต้นทาง),,,,True
+hawker_points,(ดูใน notebook ต้นทาง),,,,True
+hhc_per1k_60p,(ดูใน notebook ต้นทาง),,,,True
+hospital_bma,(ดูใน notebook ต้นทาง),,,,True
+hospital_gov,(ดูใน notebook ต้นทาง),,,,True
+hospital_private,(ดูใน notebook ต้นทาง),,,,True
+park,(ดูใน notebook ต้นทาง),,,,True
+green_pct_area,(ดูใน notebook ต้นทาง),,,,True
+trees_planted,(ดูใน notebook ต้นทาง),,,,True
+cool_sites,(ดูใน notebook ต้นทาง),,,,True
+cool_sites_per10k_60p,(ดูใน notebook ต้นทาง),,,,True
+phc_per100k,(ดูใน notebook ต้นทาง),,,,True
+beds_per1k,(ดูใน notebook ต้นทาง),,,,True
+pct_comm_cool_300m,(ดูใน notebook ต้นทาง),,,,True
+pct_comm_cool_1000m,(ดูใน notebook ต้นทาง),,,,True
+median_comm_dist_cool_m,(ดูใน notebook ต้นทาง),,,,True
+bldg_presence,(ดูใน notebook ต้นทาง),,,,True
