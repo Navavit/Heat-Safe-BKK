@@ -5,7 +5,18 @@
 - **ขอบเขต:** กรุงเทพมหานคร 50 เขต / 180 แขวง / ~2,000 ชุมชน · ย้อนหลังไม่เกิน 10 ปี (2016–2026)
 - **แหล่งข้อมูล:** ข้อมูลเปิดของไทย (กรมการปกครอง, data.bangkok.go.th, GIS ของ กทม., Air4Thai), สถานีตรวจอากาศ 81 สถานี (NOAA ISD รายชั่วโมง + GSOD รายวัน, METAR, เครือข่าย กทม./คพ.), Google Earth Engine
 - **วิธีทำงาน:** ทุกขั้นตอนอยู่ใน Jupyter notebook — รันตามลำดับ แต่ละ notebook เขียน summary ไว้ที่ `outputs/reports/nbXX_summary.md`
-- **แผนที่ออนไลน์ (GeoLibre, unlisted — เปิดได้เฉพาะผู้มีลิงก์):** [ดูแผนที่](https://web.geolibre.app/?url=https://share.geolibre.app/navavit/heat-safe-bangkok-baseline.geolibre.json&layout=viewer) · [หน้าโปรเจกต์](https://share.geolibre.app/navavit/heat-safe-bangkok-baseline) — ข้อมูลฝังในไฟล์โปรเจกต์ (repo นี้เป็น private) รัน NB08 เพื่ออัปเดตเป็นเวอร์ชันใหม่โดยลิงก์เดิม
+
+## 🗺️ แผนที่ออนไลน์ (GeoLibre)
+
+<!-- MAP_LINK_START -->
+**[เปิดแผนที่ HEAT-SAFE Bangkok Baseline](https://web.geolibre.app/?url=https://share.geolibre.app/navavit/heat-safe-bangkok-baseline.geolibre.json&layout=viewer)** · [หน้าโปรเจกต์บน share.geolibre.app](https://share.geolibre.app/navavit/heat-safe-bangkok-baseline)
+
+[![แผนที่ HEAT-SAFE Bangkok Baseline บน GeoLibre](outputs/figures/geolibre_map_preview.png)](https://web.geolibre.app/?url=https://share.geolibre.app/navavit/heat-safe-bangkok-baseline.geolibre.json&layout=viewer)
+
+- สิทธิ์: **unlisted** — เปิดได้เฉพาะผู้มีลิงก์ (ไม่แสดงในแกลเลอรีสาธารณะ) · ไม่มีข้อมูลรายบุคคล
+- 20 ชั้นข้อมูล: HVI เบื้องต้น (ระดับเขต), % ผู้สูงอายุ 60+ (เขต, 2568), % ผู้สูงอายุ 60+ (แขวง, 2568), สัดส่วน 60+ เพิ่มขึ้น 10 ปี (จุด %), ติดบ้าน+ติดเตียง ต่อผู้สูงอายุ 1,000 คน, % ชุมชนมีพื้นที่หลบร้อน ≤ 500 ม., อสส. ต่อผู้สูงอายุ 1,000 คน, LST กลางวัน ฤดูร้อน (°C) ฯลฯ — เปิด/ปิดชั้นได้ที่แผง Layers
+- เวอร์ชัน 5 · อัปเดตล่าสุด 2026-10-10 20:01 น. · อัปเดต: รัน [NB08](notebooks/NB08_geolibre_online_map.ipynb) → อัปโหลดเป็นเวอร์ชันใหม่ **ลิงก์เดิม**
+<!-- MAP_LINK_END -->
 
 ## ตารางสรุปข้อมูล
 
