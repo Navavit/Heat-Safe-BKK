@@ -1,20 +1,23 @@
 # NB08 — GeoLibre online map Summary
-Generated: 2026-10-10 20:01
+Generated: 2026-10-10 20:08
 
 ## What was done
-- สร้างโปรเจกต์ GeoLibre 20 ชั้น (choropleth เขต/แขวง + จุดทรัพยากร/ชุมชน/สถานี) พร้อม popup ภาษาไทยและแดชบอร์ด 4 กราฟ
+- สร้างโปรเจกต์ GeoLibre 24 ชั้น (choropleth เขต/แขวง + จุดทรัพยากร/ชุมชน/สถานี) พร้อม popup ภาษาไทยและแดชบอร์ด 4 กราฟ
 - ข้อมูลฝังในไฟล์โปรเจกต์ (inline GeoJSON) จึงเปิดได้ทันทีโดยไม่ต้องมีเซิร์ฟเวอร์ข้อมูล
 
 ## Headline metrics
 | Metric | Value |
 |---|---|
-| ขนาดไฟล์โปรเจกต์ | 2.88 MB |
-| จำนวนชั้น | 20 |
+| ขนาดไฟล์โปรเจกต์ | 4.82 MB |
+| จำนวนชั้น | 24 |
 | รวมชั้น GEE | ใช่ |
+| ชั้นราสเตอร์ GEE (ภาพฝัง) | 4: LST กลางวัน ฤดูร้อน 2022–2026 (Landsat 30 ม.), NDVI ฤดูร้อน 2022–2026 (Landsat 30 ม.), ผู้สูงอายุ 60+ ต่อพิกเซล 100 ม. (WorldPop 2020), LST กลางคืน ฤดูร้อน (MODIS 1 กม.) |
+| legend | panel bottom-right (อัตโนมัติ + ราสเตอร์ 4) |
 | สถานะเผยแพร่ | https://web.geolibre.app/?url=https://share.geolibre.app/navavit/heat-safe-bangkok-baseline.geolibre.json&layout=viewer |
 
 ## Notable observations
-- ราสเตอร์ LST/NDVI 30 ม. จาก NB06 ฝังในโปรเจกต์ไม่ได้ (ต้องมี URL สาธารณะสำหรับ COG) — ตอนนี้แสดงเป็นค่าเฉลี่ยระดับเขตแทน
+- ราสเตอร์จาก GEE ฝังเป็นภาพ PNG แบ่งชั้นสี (ไม่ใช่ COG) จึงดูค่าพิกเซลไม่ได้ ใช้ดูรูปแบบเชิงพื้นที่ — ค่าที่ใช้วิเคราะห์อยู่ในตาราง NB06
+- legend ของชั้นเวกเตอร์สร้างอัตโนมัติจากชั้นที่เปิดอยู่ ส่วนราสเตอร์ใช้ legend ที่กำหนดเองใน legend.customEntries
 - ข้อมูลฝังในไฟล์ (repo private) → แก้ข้อมูลแล้วต้องรัน NB08 + อัปโหลดใหม่ทุกครั้ง
 - web.geolibre.app ยังไม่ allowlist โดเมนอื่นสำหรับ runtime API — ถ้าจะฝังในเว็บโครงการและควบคุมแผนที่จากหน้าเว็บ ต้อง host GeoLibre เอง (Docker)
 
