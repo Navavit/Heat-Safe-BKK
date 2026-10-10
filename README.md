@@ -31,44 +31,45 @@
 ### ข้อมูลที่ใช้
 
 <!-- DATA_TABLE_START -->
-ข้อมูลที่ใช้แล้ว 34 ชุด จากทั้งหมด 62 รายการ (อัปเดตอัตโนมัติโดย NB00 · 2026-10-10)
+ข้อมูลที่ใช้แล้ว 35 ชุด จากทั้งหมด 66 รายการ (อัปเดตอัตโนมัติโดย NB00 · 2026-10-10)
 
 | id | ชุดข้อมูล (ลิงก์) | หน่วยงาน | ระดับพื้นที่ | ช่วงเวลา | NB |
 |---|---|---|---|---|---|
-| D03 | [Tmax/Tmin รายวันจากเทอร์โมมิเตอร์ สถานีอุตุฯ (NOAA GSOD)](https://www.ncei.noaa.gov/data/global-summary-of-the-day/access/) | NOAA NCEI (จาก TMD) | สถานี (8) | 2016–2025* | NB05 |
-| D04 | [อุณหภูมิ/ความชื้นรายชั่วโมง NOAA ISD (synop TMD)](https://noaa-global-hourly-pds.s3.amazonaws.com/) | NOAA NCEI (จาก TMD) | สถานี (9) | 2016–2025* | NB05 |
-| D05 | [METAR สนามบินดอนเมือง/สุวรรณภูมิ](https://mesonet.agron.iastate.edu/request/download.phtml?network=TH__ASOS) | TMD/บวท. → Iowa Environmental Mesonet | สถานี (2) | 2016–ปัจจุบัน | NB05 |
-| D06 | [อุณหภูมิ/ความชื้น/PM2.5 รายชั่วโมง เครือข่าย กทม. + คพ. (Air4Thai)](https://air4thai.com/forweb/getHistoryData.php) | คพ. / สำนักสิ่งแวดล้อม กทม. | สถานี (70 มี T+RH 56) | ~60 วันล่าสุด | NB05 |
-| D11 | LST กลางวัน + NDVI ฤดูร้อน (Landsat 8/9) | USGS/NASA | 30 ม. → แขวง/เขต/ชุมชน | 2017–2026 | NB06 |
-| D12 | LST กลางวัน/กลางคืน (MODIS Aqua) | NASA | 1 กม. | 2017–2026 | NB06 |
-| D13 | Tmax/Td → Heat Index (ERA5-Land) | ECMWF/Copernicus | ~9 กม. → เขต | 2017–2026 | NB06 |
-| D15 | สิ่งปลูกสร้าง/ต้นไม้ (Dynamic World) | Google/WRI | 10 ม. | 2025 | NB06 |
-| D16 | ความสูง/ความหนาแน่นอาคาร (Open Buildings 2.5D) | Google Research | 4 ม. | 2016–2023 | NB06 |
-| D19 | [พื้นที่สีเขียวรายเขต (7/9 ประเภท)](https://data.bangkok.go.th/dataset/parkinbangkok) | สำนักสิ่งแวดล้อม กทม. | เขต | 2569 | NB04 |
-| D20 | [ต้นไม้ล้านต้น (ความหนาแน่นรายเขต)](https://cpudgiportal.bangkok.go.th/arcgis/rest/services/OKR2568/HighValueDataset/FeatureServer/5) | สำนักการวางผังฯ กทม. | เขต | 2568 | NB04 |
-| D21 | [สวนสาธารณะหลัก](https://cpudgiportal.bangkok.go.th/arcgis/rest/services/PUBLIC_PARK/FeatureServer/0) | สำนักสิ่งแวดล้อม กทม. | จุด | - | NB04 |
-| D22 | [ขอบเขต 50 เขต / 180 แขวง](https://cpudgiportal.bangkok.go.th/arcgis/rest/services/risk_bkk/RISK_ADMIN_BMA_District/FeatureServer/0) | สำนักการวางผังฯ กทม. | เขต/แขวง | 2560 | NB01 |
-| D23 | [พื้นที่รับผิดชอบ ศบส.](https://cpudgiportal.bangkok.go.th/arcgis/rest/services/ThematicUrbanData/พื้นที่รับผิดชอบของศูนย์บริการสาธารณสุข/FeatureServer/0) | สำนักอนามัย กทม. | polygon (183) | - | NB01 |
-| D24 | [ที่ตั้งชุมชนจดทะเบียน](https://data.bangkok.go.th/dataset/chumchon) | กทม. | จุด (2,017) | 2566 | NB01 |
-| D26 | [ชุมชนที่ยังไม่จดทะเบียน (survey)](https://cpudgiportal.bangkok.go.th/arcgis/rest/services/Hosted/ีืUnregistered_Communiities_View/FeatureServer/0) | กทม. | polygon (331) | 2569 | NB01 |
-| D27 | [รายชื่อชุมชน ประเภท ประชากร](https://data.bangkok.go.th/dataset/soc_626755a649135) | สำนักพัฒนาสังคม กทม. | ชุมชน | 2565–2567 | NB03 |
-| D29 | [ประชากรรายอายุ (0–100+) × เพศ](https://stat.bora.dopa.go.th/new_stat/webPage/statByAgeMonth.php) | กรมการปกครอง | เขต/แขวง | 2559–2568 | NB02 |
-| D30 | ประชากรรายอายุ 100 ม. (WorldPop) | WorldPop | 100 ม. | 2020 | NB06 |
-| D31 | [ผู้สูงอายุรับเบี้ยยังชีพ](https://data.bangkok.go.th/dataset/elders) | สำนักพัฒนาสังคม กทม. | เขต | 2561–2566 | NB03 |
-| D35 | [ผู้ป่วยติดบ้าน/ติดเตียง/ติดสังคม (รายงาน ศบส.)](https://data.bangkok.go.th/dataset/homeward_data) | กองการพยาบาลสาธารณสุข กทม. | แขวง | 2569 | NB03 |
-| D36 | [ทะเบียน Home Health Care / LTC (ADL)](https://cpudgiportal.bangkok.go.th/arcgis/rest/services/risk_bkk/RISK_ADMIN_BedriddenPatient01_02032569/FeatureServer/0) | สำนักอนามัย กทม. | รายบุคคล → เขต | 2569 | NB03 |
-| D37 | [คนพิการที่มีบัตร แยกประเภทความพิการ](https://data.bangkok.go.th/dataset/disabled_id_card) | สำนักพัฒนาสังคม กทม. | เขต | 2568 | NB03 |
-| D38 | [ผู้รับเบี้ยความพิการ](https://data.bangkok.go.th/dataset/disabledperson) | สำนักพัฒนาสังคม กทม. | เขต | 2564–2569 | NB03 |
-| D39 | [ผลคัดกรองเสี่ยง DM/HT/ไขมัน/อ้วน/ซึมเศร้า](https://data.bangkok.go.th/dataset/screening_risk_disease) | สำนักการแพทย์ กทม. | เขต | 2567 | NB03 |
-| D42 | [ผู้ป่วย Heat stroke รพ. สังกัด กทม.](https://data.bangkok.go.th/dataset/heat-stroke) | สยป. กทม. | โรงพยาบาล | ไม่ระบุปี | NB03 |
-| D46 | [ห้องหลบร้อน (ความจุ/เวลาเปิด)](https://cpudgiportal.bangkok.go.th/arcgis/rest/services/Hosted/Cool_500m/FeatureServer/0) | กทม. | จุด (313) | 2569 | NB04 |
-| D47 | [จุดหลบร้อน (โรงเรียน/วัด)](https://cpudgiportal.bangkok.go.th/arcgis/rest/services/Hosted/Rest_500m/FeatureServer/0) | กทม. | จุด (279) | 2569 | NB04 |
-| D48 | [ศูนย์บริการสาธารณสุข](https://data.bangkok.go.th/dataset/phc_2025) | สำนักอนามัย กทม. | จุด (69) | 2568 | NB04 |
-| D49 | [โรงพยาบาล กทม./รัฐ/เอกชน](https://cpudgiportal.bangkok.go.th/arcgis/rest/services/ด้านสาธารณสุข/FeatureServer) | กทม. | จุด (136) | - | NB04 |
-| D50 | [ตู้น้ำดื่มฟรี](https://data.bangkok.go.th/dataset/free-drinking-water) | สำนักงานสุขาภิบาลสิ่งแวดล้อม | จุด (207) | 2569 | NB04 |
-| D51 | [อาสาสมัครสาธารณสุข (อสส.)](https://data.bangkok.go.th/dataset/volunteer) | กองสร้างเสริมสุขภาพ กทม. | แขวง (ศบส.) | 2569 | NB03 |
-| D54 | [ผู้ค้าหาบเร่-แผงลอยในจุดผ่อนผัน](https://data.bangkok.go.th/dataset/ced37) | สำนักเทศกิจ กทม. | จุด → เขต | 2568 | NB03 |
-| D61 | พื้นที่เกษตร (สัดส่วน crops/grass) | Google/WRI | 10 ม. | 2025 | NB06 |
+| D01 | [เกณฑ์แจ้งเตือนภัยความร้อน 4 ระดับสี (เขียว/เหลือง/ส้ม/แดง)](https://webportal.bangkok.go.th/environmentbma/page/sub/6671/%E0%B8%82%E0%B9%88%E0%B8%B2%E0%B8%A7%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%8A%E0%B8%B2%E0%B8%AA%E0%B8%B1%E0%B8%A1%E0%B8%9E%E0%B8%B1%E0%B8%99%E0%B8%98%E0%B9%8C/0/info/511488/) | กทม. (สอดคล้องเกณฑ์กรมอนามัย) | - | ฤดูร้อน 2569 | NB05 |
+| D07 | [Tmax/Tmin รายวันจากเทอร์โมมิเตอร์ สถานีอุตุฯ (NOAA GSOD)](https://www.ncei.noaa.gov/data/global-summary-of-the-day/access/) | NOAA NCEI (จาก TMD) | สถานี (8) | 2016–2025* | NB05 |
+| D08 | [อุณหภูมิ/ความชื้นรายชั่วโมง NOAA ISD (synop TMD)](https://noaa-global-hourly-pds.s3.amazonaws.com/) | NOAA NCEI (จาก TMD) | สถานี (9) | 2016–2025* | NB05 |
+| D09 | [METAR สนามบินดอนเมือง/สุวรรณภูมิ](https://mesonet.agron.iastate.edu/request/download.phtml?network=TH__ASOS) | TMD/บวท. → Iowa Environmental Mesonet | สถานี (2) | 2016–ปัจจุบัน | NB05 |
+| D10 | [อุณหภูมิ/ความชื้น/PM2.5 รายชั่วโมง เครือข่าย กทม. + คพ. (Air4Thai)](https://air4thai.com/forweb/getHistoryData.php) | คพ. / สำนักสิ่งแวดล้อม กทม. | สถานี (70 มี T+RH 56) | ~60 วันล่าสุด | NB05 |
+| D15 | LST กลางวัน + NDVI ฤดูร้อน (Landsat 8/9) | USGS/NASA | 30 ม. → แขวง/เขต/ชุมชน | 2017–2026 | NB06 |
+| D16 | LST กลางวัน/กลางคืน (MODIS Aqua) | NASA | 1 กม. | 2017–2026 | NB06 |
+| D17 | Tmax/Td → Heat Index (ERA5-Land) | ECMWF/Copernicus | ~9 กม. → เขต | 2017–2026 | NB06 |
+| D19 | สิ่งปลูกสร้าง/ต้นไม้ (Dynamic World) | Google/WRI | 10 ม. | 2025 | NB06 |
+| D20 | ความสูง/ความหนาแน่นอาคาร (Open Buildings 2.5D) | Google Research | 4 ม. | 2016–2023 | NB06 |
+| D23 | [พื้นที่สีเขียวรายเขต (7/9 ประเภท)](https://data.bangkok.go.th/dataset/parkinbangkok) | สำนักสิ่งแวดล้อม กทม. | เขต | 2569 | NB04 |
+| D24 | [ต้นไม้ล้านต้น (ความหนาแน่นรายเขต)](https://cpudgiportal.bangkok.go.th/arcgis/rest/services/OKR2568/HighValueDataset/FeatureServer/5) | สำนักการวางผังฯ กทม. | เขต | 2568 | NB04 |
+| D25 | [สวนสาธารณะหลัก](https://cpudgiportal.bangkok.go.th/arcgis/rest/services/PUBLIC_PARK/FeatureServer/0) | สำนักสิ่งแวดล้อม กทม. | จุด | - | NB04 |
+| D26 | [ขอบเขต 50 เขต / 180 แขวง](https://cpudgiportal.bangkok.go.th/arcgis/rest/services/risk_bkk/RISK_ADMIN_BMA_District/FeatureServer/0) | สำนักการวางผังฯ กทม. | เขต/แขวง | 2560 | NB01 |
+| D27 | [พื้นที่รับผิดชอบ ศบส.](https://cpudgiportal.bangkok.go.th/arcgis/rest/services/ThematicUrbanData/พื้นที่รับผิดชอบของศูนย์บริการสาธารณสุข/FeatureServer/0) | สำนักอนามัย กทม. | polygon (183) | - | NB01 |
+| D28 | [ที่ตั้งชุมชนจดทะเบียน](https://data.bangkok.go.th/dataset/chumchon) | กทม. | จุด (2,017) | 2566 | NB01 |
+| D30 | [ชุมชนที่ยังไม่จดทะเบียน (survey)](https://cpudgiportal.bangkok.go.th/arcgis/rest/services/Hosted/ีืUnregistered_Communiities_View/FeatureServer/0) | กทม. | polygon (331) | 2569 | NB01 |
+| D31 | [รายชื่อชุมชน ประเภท ประชากร](https://data.bangkok.go.th/dataset/soc_626755a649135) | สำนักพัฒนาสังคม กทม. | ชุมชน | 2565–2567 | NB03 |
+| D33 | [ประชากรรายอายุ (0–100+) × เพศ](https://stat.bora.dopa.go.th/new_stat/webPage/statByAgeMonth.php) | กรมการปกครอง | เขต/แขวง | 2559–2568 | NB02 |
+| D34 | ประชากรรายอายุ 100 ม. (WorldPop) | WorldPop | 100 ม. | 2020 | NB06 |
+| D35 | [ผู้สูงอายุรับเบี้ยยังชีพ](https://data.bangkok.go.th/dataset/elders) | สำนักพัฒนาสังคม กทม. | เขต | 2561–2566 | NB03 |
+| D39 | [ผู้ป่วยติดบ้าน/ติดเตียง/ติดสังคม (รายงาน ศบส.)](https://data.bangkok.go.th/dataset/homeward_data) | กองการพยาบาลสาธารณสุข กทม. | แขวง | 2569 | NB03 |
+| D40 | [ทะเบียน Home Health Care / LTC (ADL)](https://cpudgiportal.bangkok.go.th/arcgis/rest/services/risk_bkk/RISK_ADMIN_BedriddenPatient01_02032569/FeatureServer/0) | สำนักอนามัย กทม. | รายบุคคล → เขต | 2569 | NB03 |
+| D41 | [คนพิการที่มีบัตร แยกประเภทความพิการ](https://data.bangkok.go.th/dataset/disabled_id_card) | สำนักพัฒนาสังคม กทม. | เขต | 2568 | NB03 |
+| D42 | [ผู้รับเบี้ยความพิการ](https://data.bangkok.go.th/dataset/disabledperson) | สำนักพัฒนาสังคม กทม. | เขต | 2564–2569 | NB03 |
+| D43 | [ผลคัดกรองเสี่ยง DM/HT/ไขมัน/อ้วน/ซึมเศร้า](https://data.bangkok.go.th/dataset/screening_risk_disease) | สำนักการแพทย์ กทม. | เขต | 2567 | NB03 |
+| D46 | [ผู้ป่วย Heat stroke รพ. สังกัด กทม.](https://data.bangkok.go.th/dataset/heat-stroke) | สยป. กทม. | โรงพยาบาล | ไม่ระบุปี | NB03 |
+| D50 | [ห้องหลบร้อน (ความจุ/เวลาเปิด)](https://cpudgiportal.bangkok.go.th/arcgis/rest/services/Hosted/Cool_500m/FeatureServer/0) | กทม. | จุด (313) | 2569 | NB04 |
+| D51 | [จุดหลบร้อน (โรงเรียน/วัด)](https://cpudgiportal.bangkok.go.th/arcgis/rest/services/Hosted/Rest_500m/FeatureServer/0) | กทม. | จุด (279) | 2569 | NB04 |
+| D52 | [ศูนย์บริการสาธารณสุข](https://data.bangkok.go.th/dataset/phc_2025) | สำนักอนามัย กทม. | จุด (69) | 2568 | NB04 |
+| D53 | [โรงพยาบาล กทม./รัฐ/เอกชน](https://cpudgiportal.bangkok.go.th/arcgis/rest/services/ด้านสาธารณสุข/FeatureServer) | กทม. | จุด (136) | - | NB04 |
+| D54 | [ตู้น้ำดื่มฟรี](https://data.bangkok.go.th/dataset/free-drinking-water) | สำนักงานสุขาภิบาลสิ่งแวดล้อม | จุด (207) | 2569 | NB04 |
+| D55 | [อาสาสมัครสาธารณสุข (อสส.)](https://data.bangkok.go.th/dataset/volunteer) | กองสร้างเสริมสุขภาพ กทม. | แขวง (ศบส.) | 2569 | NB03 |
+| D58 | [ผู้ค้าหาบเร่-แผงลอยในจุดผ่อนผัน](https://data.bangkok.go.th/dataset/ced37) | สำนักเทศกิจ กทม. | จุด → เขต | 2568 | NB03 |
+| D65 | พื้นที่เกษตร (สัดส่วน crops/grass) | Google/WRI | 10 ม. | 2025 | NB06 |
 
 รายการทั้งหมด รวมชุดที่ยังเป็นช่องว่าง/ต้องขอ: [catalog/DATA_CATALOG.md](catalog/DATA_CATALOG.md) · ตารางสรุปไฟล์ผลลัพธ์และตัวเลขสำคัญ: [catalog/DATA_SUMMARY.md](catalog/DATA_SUMMARY.md)
 <!-- DATA_TABLE_END -->
