@@ -1,0 +1,541 @@
+// HEAT-SAFE Bangkok — Baseline deck (Thai). Build: node build_deck.js <out.pptx>
+const path = require("path");
+const pptxgen = require("pptxgenjs");
+const { applyTheme } = require(process.env.APPLY_THEME);
+
+const FIG = "/Users/gasza/Documents/Project/STIN/STIN Heat Safe 69/Baseline/outputs/figures";
+const SCR = "/private/tmp/claude-501/-Users-gasza-Documents-Project-STIN-STIN-Heat-Safe-69/ec022397-e371-4db8-8869-62305a757cba/scratchpad";
+const OUT = process.argv[2] || "deck.pptx";
+const MAP_URL = "https://web.geolibre.app/?url=https://share.geolibre.app/navavit/heat-safe-bangkok-baseline.geolibre.json&layout=viewer";
+const REPO_URL = "https://github.com/Navavit/Heat-Safe-BKK";
+
+const THEME = {
+  name: "HEAT-SAFE Baseline",
+  headFontFace: "Tahoma",
+  bodyFontFace: "Tahoma",
+  colors: {
+    dk1: "1B2333", lt1: "FFFFFF", dk2: "3E4A5C", lt2: "F2F4F7",
+    accent1: "E4572E", accent2: "2E86AB", accent3: "F2A541",
+    accent4: "6A4C93", accent5: "8A94A6", accent6: "2A9D8F",
+    hlink: "2E86AB", folHlink: "6A4C93",
+  },
+};
+const HEX = THEME.colors;
+const EQ_FONT = "Tahoma";
+// สีระดับเตือนภัยความร้อน กทม. (เขียว/เหลือง/ส้ม/แดง)
+const BMA = { green: "43A047", yellow: "FDD835", orange: "FB8C00", red: "D32F2F" };
+
+const pres = new pptxgen();
+pres.layout = "LAYOUT_WIDE"; // 13.333 x 7.5 in
+pres.title = "HEAT-SAFE Bangkok — Baseline";
+pres.author = "ทีมวิจัย HEAT-SAFE Bangkok";
+pres.theme = { headFontFace: THEME.headFontFace, bodyFontFace: THEME.bodyFontFace };
+const C = pres.SchemeColor;
+
+const W = 13.333, M = 0.6;
+
+// ---------- layouts ----------
+pres.defineSlideMaster({
+  title: "TITLE_DARK",
+  background: { color: C.text1 },
+  objects: [
+    { placeholder: { options: { name: "title", type: "title", x: M, y: 2.0, w: 6.6, h: 1.4, fontSize: 44, bold: true, color: C.background1, valign: "bottom", align: "left", margin: 0 }, text: "" } },
+    { placeholder: { options: { name: "body", type: "body", x: M, y: 3.55, w: 6.6, h: 1.5, fontSize: 22, color: C.background2, valign: "top", align: "left", margin: 0 }, text: "" } },
+  ],
+});
+pres.defineSlideMaster({
+  title: "SECTION_DARK",
+  background: { color: C.text1 },
+  objects: [
+    { placeholder: { options: { name: "title", type: "title", x: M, y: 2.6, w: 9.5, h: 1.2, fontSize: 40, bold: true, color: C.background1, valign: "bottom", align: "left", margin: 0 }, text: "" } },
+    { placeholder: { options: { name: "body", type: "body", x: M, y: 3.95, w: 9.5, h: 1.2, fontSize: 18, color: C.background2, valign: "top", align: "left", margin: 0 }, text: "" } },
+  ],
+  slideNumber: { x: 12.2, y: 6.95, w: 0.6, h: 0.35, fontSize: 11, color: C.background2, align: "right" },
+});
+pres.defineSlideMaster({
+  title: "CONTENT",
+  background: { color: C.background1 },
+  objects: [
+    { placeholder: { options: { name: "title", type: "title", x: M, y: 0.35, w: W - 2 * M, h: 0.8, fontSize: 30, bold: true, color: C.text1, valign: "middle", align: "left", margin: 0 }, text: "" } },
+    { text: { text: "HEAT-SAFE Bangkok · Baseline", options: { x: M, y: 6.95, w: 5, h: 0.35, fontSize: 11, color: C.accent5, margin: 0 } } },
+  ],
+  slideNumber: { x: 12.2, y: 6.95, w: 0.6, h: 0.35, fontSize: 11, color: C.accent5, align: "right" },
+});
+
+pres.defineSlideMaster({
+  title: "CLOSING_DARK",
+  background: { color: C.text1 },
+  objects: [
+    { placeholder: { options: { name: "title", type: "title", x: M, y: 0.35, w: W - 2 * M, h: 0.8, fontSize: 30, bold: true, color: C.background1, valign: "middle", align: "left", margin: 0 }, text: "" } },
+  ],
+  slideNumber: { x: 12.2, y: 6.95, w: 0.6, h: 0.35, fontSize: 11, color: C.background2, align: "right" },
+});
+
+// ---------- helpers ----------
+let n = 0;
+const name = (s) => `${s}-${++n}`;
+
+function fitImage(slide, file, ratio, x, y, w, h, alt) {
+  let iw = w, ih = w / ratio;
+  if (ih > h) { ih = h; iw = h * ratio; }
+  slide.addImage({ path: file, x: x + (w - iw) / 2, y: y + (h - ih) / 2, w: iw, h: ih, altText: alt, objectName: name("img") });
+}
+
+function card(slide, x, y, w, h, fill) {
+  slide.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y, w, h, rectRadius: 0.12, fill: { color: fill || C.background2 }, line: { color: fill || C.background2 }, objectName: name("card") });
+}
+
+function stat(slide, x, y, w, h, value, label, color, fill) {
+  card(slide, x, y, w, h, fill);
+  slide.addText(value, { x: x + 0.25, y: y + 0.18, w: w - 0.5, h: 0.75, fontSize: 32, bold: true, color: color || C.accent1, margin: 0, isTextBox: true, valign: "middle", objectName: name("statv") });
+  slide.addText(label, { x: x + 0.25, y: y + 0.95, w: w - 0.5, h: h - 1.1, fontSize: 14, color: C.text2, margin: 0, isTextBox: true, valign: "top", objectName: name("statl") });
+}
+
+// compact card for narrow side columns: smaller value, two label lines
+function statC(slide, x, y, w, h, value, label, color) {
+  card(slide, x, y, w, h);
+  slide.addText(value, { x: x + 0.2, y: y + 0.1, w: w - 0.4, h: 0.5, fontSize: 24, bold: true, color: color || C.accent1, margin: 0, isTextBox: true, valign: "middle", objectName: name("statcv") });
+  slide.addText(label, { x: x + 0.2, y: y + 0.62, w: w - 0.4, h: h - 0.7, fontSize: 13, color: C.text2, margin: 0, isTextBox: true, valign: "top", objectName: name("statcl") });
+}
+
+function source(slide, text) {
+  slide.addText(text, { x: M, y: 6.5, w: W - 2 * M - 0.8, h: 0.4, fontSize: 11, color: C.accent5, margin: 0, isTextBox: true, valign: "bottom", objectName: name("src") });
+}
+
+function content(title, section) {
+  const s = pres.addSlide({ masterName: "CONTENT", sectionTitle: section });
+  s.addText(title, { placeholder: "title" });
+  return s;
+}
+
+function sectionSlide(title, desc, section) {
+  pres.addSection({ title: section });
+  const s = pres.addSlide({ masterName: "SECTION_DARK", sectionTitle: section });
+  s.addText(title, { placeholder: "title" });
+  s.addText(desc, { placeholder: "body" });
+  return s;
+}
+
+// equation table: rows = [indicator, equationRuns(or string), inputs]
+function eqTable(slide, rows, y, colW, fontSize) {
+  const fs = fontSize || 14;
+  const head = ["ตัวชี้วัด", "สมการ / วิธีคำนวณ", "ข้อมูลที่ใช้ (แหล่ง)"].map((t) => ({
+    text: t, options: { bold: true, color: HEX.lt1, fill: { color: HEX.dk1 }, fontSize: fs },
+  }));
+  const body = rows.map((r, i) => [
+    { text: r[0], options: { bold: true, color: HEX.dk1, fontSize: fs, fill: { color: i % 2 ? HEX.lt1 : HEX.lt2 } } },
+    { text: r[1], options: { fontFace: EQ_FONT, color: HEX.dk1, fontSize: fs, fill: { color: i % 2 ? HEX.lt1 : HEX.lt2 } } },
+    { text: r[2], options: { color: HEX.dk2, fontSize: fs - 1, fill: { color: i % 2 ? HEX.lt1 : HEX.lt2 } } },
+  ]);
+  slide.addTable([head, ...body], {
+    x: M, y, w: W - 2 * M, colW: colW || [2.6, 5.6, 3.933], border: { type: "solid", pt: 0.5, color: "D5DAE1" },
+    valign: "middle", margin: [0.05, 0.1, 0.05, 0.1], objectName: name("eqtable"),
+  });
+}
+
+// =====================================================================
+// 0. Cover
+// =====================================================================
+pres.addSection({ title: "บทนำ" });
+let s = pres.addSlide({ masterName: "TITLE_DARK", sectionTitle: "บทนำ" });
+s.addText("HEAT-SAFE Bangkok", { placeholder: "title" });
+s.addText("ข้อมูลตั้งต้น (Baseline) ความเสี่ยงต่อสุขภาพจากความร้อน กรุงเทพมหานคร", { placeholder: "body" });
+s.addText("โครงการวิจัย วช. ปีงบประมาณ 2570 · รหัส 4895180\nข้อมูล ณ 10 ตุลาคม 2569", {
+  x: M, y: 5.4, w: 6.6, h: 0.9, fontSize: 14, color: C.accent5, margin: 0, isTextBox: true, objectName: name("meta") });
+fitImage(s, path.join(SCR, "lst.png"), 2430 / 1944, 7.4, 0.9, 5.4, 5.6, "แผนที่อุณหภูมิพื้นผิวกลางวันฤดูร้อน กรุงเทพมหานคร จาก Landsat");
+s.addText("อุณหภูมิพื้นผิวกลางวัน ฤดูร้อน 2022–2026 (Landsat 30 ม.)", {
+  x: 7.4, y: 6.55, w: 5.4, h: 0.35, fontSize: 11, color: C.accent5, align: "center", margin: 0, isTextBox: true, objectName: name("cap") });
+s.addNotes("แนะนำชุดข้อมูล baseline ของโครงการ HEAT-SAFE Bangkok ซึ่งรวบรวมจากข้อมูลเปิดของไทยและ Google Earth Engine ย้อนหลังไม่เกิน 10 ปี ขอบเขต กทม. ภาพด้านขวาคืออุณหภูมิพื้นผิวกลางวันฤดูร้อนจาก Landsat");
+
+// =====================================================================
+// 1. Executive summary
+// =====================================================================
+s = content("สรุปสาระสำคัญ", "บทนำ");
+const ew = (W - 2 * M - 0.3) / 2, eh = 2.25;
+stat(s, M, 1.4, ew, eh, "17.0% → 24.7%", "สัดส่วนผู้สูงอายุ 60 ปีขึ้นไป ปี 2559 → 2568 (1.31 ล้านคน) — กทม. เข้าสู่สังคมสูงอายุเร็วกว่าที่การเตือนภัยทั่วไปรองรับ");
+stat(s, M + ew + 0.3, 1.4, ew, eh, "52 วัน / ฤดูร้อน", "อยู่ในระดับสีส้ม “อันตราย” ขึ้นไป (Heat Index ≥ 42 °C ตามเกณฑ์เตือนภัย กทม./กรมอนามัย) สถานีกรุงเทพมหานคร มี.ค.–พ.ค. 2016–2025 · ร้อนสุด 13–16 น.");
+stat(s, M, 1.4 + eh + 0.3, ew, eh, "36%", "ของชุมชนมีห้อง/จุดหลบร้อนในระยะ 500 ม. · ความจุรวมเพียง 9.7 ที่ต่อผู้สูงอายุ 1,000 คน — การเยี่ยมบ้านและเตือนรายบุคคลจึงจำเป็น", C.accent2);
+stat(s, M + ew + 0.3, 1.4 + eh + 0.3, ew, eh, "15%", "ของผู้สูงอายุอาศัยในพื้นที่ที่ร้อนที่สุด 10% ของเมือง (LST ≥ P90) — HVI ฉบับร่างชี้ บางซื่อ บางกอกน้อย ดุสิต สายไหม บางพลัด", C.accent4);
+source(s, "ที่มา: NB02, NB04, NB05, NB06, NB07 · วิธีคำนวณดูส่วน “วิธีคำนวณ”");
+s.addNotes("สี่ประเด็นหลัก: (1) ผู้สูงอายุเพิ่มเร็ว (2) ฤดูร้อนมี Heat Index ระดับอันตรายเกินครึ่งฤดู (3) ที่หลบร้อนไม่พอและเข้าถึงยาก (4) ผู้สูงอายุจำนวนมากอยู่ในพื้นที่ร้อนจัด และ HVI ชี้เขตเป้าหมายเบื้องต้น");
+
+// =====================================================================
+// 2. Scope & framework
+// =====================================================================
+s = content("ขอบเขตและกรอบแนวคิด", "บทนำ");
+const sw = 2.55, sh = 1.75;
+[["50", "เขต"], ["180", "แขวง"], ["2,017", "ชุมชนจดทะเบียน (+331 ไม่จดทะเบียน)"], ["10 ปี", "2016–2026 (พ.ศ. 2559–2569)"]].forEach((v, i) => {
+  const x = M + (i % 2) * (sw + 0.25), y = 1.45 + Math.floor(i / 2) * (sh + 0.25);
+  stat(s, x, y, sw, sh, v[0], v[1], C.text1);
+});
+const fx = M + 2 * sw + 0.25 + 0.6, fw = W - M - fx;
+s.addText("กรอบ IPCC: ความเสี่ยง = ภัย × การสัมผัส × ความไว ÷ ศักยภาพการปรับตัว", {
+  x: fx, y: 1.45, w: fw, h: 0.5, fontSize: 16, bold: true, color: C.text1, margin: 0, isTextBox: true, objectName: name("fw") });
+[["ภัย / การสัมผัส", "Heat Index สถานี, LST กลางวัน/คืน, สิ่งปลูกสร้าง, NDVI, ผู้สูงอายุในพิกเซลร้อน", C.accent1],
+ ["ความไว", "ผู้สูงอายุ 60+/80+, เด็กเล็ก, ติดบ้าน/ติดเตียง, คนพิการ, เสี่ยงความดัน, ชุมชนแออัด", C.accent4],
+ ["ศักยภาพการปรับตัว", "ที่หลบร้อน (ระยะ/ความจุ), อสส., ระยะถึง ศบส., พื้นที่สีเขียว", C.accent2],
+].forEach((r, i) => {
+  const y = 2.1 + i * 1.25;
+  card(s, fx, y, fw, 1.1);
+  s.addShape(pres.shapes.OVAL, { x: fx + 0.2, y: y + 0.3, w: 0.5, h: 0.5, fill: { color: r[2] }, line: { color: r[2] }, objectName: name("dot") });
+  s.addText([{ text: r[0], options: { bold: true, breakLine: true, color: C.text1 } }, { text: r[1], options: { color: C.text2 } }], {
+    x: fx + 0.9, y: y + 0.08, w: fw - 1.1, h: 0.95, fontSize: 14, margin: 0, isTextBox: true, valign: "middle", objectName: name("fwt") });
+});
+s.addText("→ รวมเป็นดัชนีความเปราะบางต่อความร้อน (HVI) ระดับเขต และคะแนนชุมชนสำหรับคัดเลือก 12 ชุมชนศึกษา", {
+  x: fx, y: 5.95, w: fw, h: 0.5, fontSize: 14, italic: true, color: C.accent1, margin: 0, isTextBox: true, objectName: name("fwo") });
+source(s, "ขอบเขต: ขอบเขตปกครอง กทม. 2560 (สำนักการวางผังและพัฒนาเมือง) · ชุมชน: สำนักพัฒนาสังคม / GIS กทม.");
+s.addNotes("ขอบเขตคือ กทม. ทั้ง 50 เขต 180 แขวง และชุมชนทั้งหมด ตัวชี้วัดจัดตามกรอบ IPCC: ภัย/การสัมผัส ความไว และศักยภาพการปรับตัว แล้วรวมเป็น HVI ระดับเขต");
+
+// =====================================================================
+// 3. Data sources (native chart)
+// =====================================================================
+s = content("แหล่งข้อมูล: 66 รายการ ใช้แล้ว 35", "บทนำ");
+s.addChart(pres.charts.BAR, [{ name: "ชุดข้อมูล", labels: ["ใช้แล้ว", "เปิดแต่ยังไม่ใช้", "ต้องขอจากหน่วยงาน", "ดาวน์โหลดเอง", "ไม่มีข้อมูลเปิด"], values: [35, 12, 13, 5, 1] }], {
+  x: M, y: 1.4, w: 5.6, h: 4.9, barDir: "bar", chartColors: [HEX.accent2], showValue: true, dataLabelPosition: "outEnd",
+  dataLabelFontSize: 14, dataLabelColor: HEX.dk1, dataLabelFontFace: "+mn-lt",
+  catAxisLabelFontSize: 14, catAxisLabelColor: HEX.dk2, catAxisLabelFontFace: "+mn-lt", catAxisOrientation: "maxMin",
+  valAxisHidden: true, valGridLine: { style: "none" }, catGridLine: { style: "none" }, showLegend: false,
+  showTitle: true, title: "สถานะชุดข้อมูลใน catalog", titleFontSize: 16, titleColor: HEX.dk1, titleFontFace: "+mn-lt", objectName: name("chart"),
+});
+const srcRows = [
+  ["กรมการปกครอง", "ประชากรรายอายุ 0–100+ × เพศ รายเขต/แขวง 2559–2568"],
+  ["data.bangkok.go.th / GIS กทม.", "ขอบเขต ชุมชน ติดบ้าน/ติดเตียง คนพิการ อสส. ที่หลบร้อน ศบส. รพ."],
+  ["NOAA ISD + GSOD (จาก TMD)", "อุณหภูมิ/ความชื้นรายชั่วโมง + Tmax/Tmin รายวัน 9 สถานี"],
+  ["Iowa Mesonet (METAR)", "ดอนเมือง/สุวรรณภูมิ รายชั่วโมงถึงปัจจุบัน (ฤดูร้อน 2026)"],
+  ["Air4Thai (คพ. + กทม.)", "Temp/RH/PM2.5 รายชั่วโมง 70 สถานี (~2 เดือนล่าสุด สะสมต่อ)"],
+  ["Google Earth Engine", "Landsat, MODIS, ERA5-Land, Dynamic World, Open Buildings, WorldPop"],
+];
+srcRows.forEach((r, i) => {
+  const y = 1.45 + i * 0.82;
+  s.addText([{ text: r[0], options: { bold: true, color: C.text1, breakLine: true } }, { text: r[1], options: { color: C.text2 } }], {
+    x: 6.7, y, w: W - M - 6.7, h: 0.75, fontSize: 14, margin: 0, isTextBox: true, valign: "top", objectName: name("srcrow") });
+});
+source(s, "รายการทั้งหมดพร้อมลิงก์: catalog/DATA_CATALOG.md · catalog/data_catalog.xlsx ใน repo Heat-Safe-BKK");
+s.addNotes("รวบรวม 66 แหล่ง ใช้แล้ว 35 แหล่ง (รวม 1 แหล่งที่ใช้เฉพาะยอดรวมเพื่อปกป้องข้อมูลส่วนบุคคล และเกณฑ์แจ้งเตือนภัยความร้อนของ กทม.) อีก 13 แหล่งต้องทำหนังสือขอ รวมจุดเสี่ยงความร้อน 379 จุดของ กทม. รายละเอียดทุกแหล่งอยู่ใน catalog");
+
+// =====================================================================
+// METHODS
+// =====================================================================
+sectionSlide("วิธีคำนวณ", "สมการของตัวชี้วัดทุกตัว ข้อมูลที่ใช้ และแหล่งที่มา — ใช้อ้างอิงกับสไลด์ผลลัพธ์", "วิธีคำนวณ");
+
+s = content("วิธีคำนวณ ① ประชากรและอัตราต่อประชากร", "วิธีคำนวณ");
+eqTable(s, [
+  ["% ผู้สูงอายุ 60+", "P60+ ÷ Pระบุอายุ × 100", "ประชากรรายอายุ ธ.ค. ทุกปี (กรมการปกครอง) — ไม่นับกลุ่มไม่ระบุอายุ"],
+  ["% 80+ / % เด็ก 0–4", "P80+ ÷ Pระบุอายุ × 100 ;  P0–4 ÷ Pระบุอายุ × 100", "กรมการปกครอง"],
+  ["ดัชนีผู้สูงอายุ", "P60+ ÷ P0–14 × 100", "กรมการปกครอง"],
+  ["อัตราพึ่งพิงวัยสูงอายุ", "P60+ ÷ P15–59 × 100", "กรมการปกครอง"],
+  ["ติดบ้าน+ติดเตียง ต่อผู้สูงอายุ", "(ติดบ้าน + ติดเตียง) ÷ P60+ × 1,000", "รายงาน ศบส. มิ.ย. 2569 (กองการพยาบาลสาธารณสุข) ÷ ประชากร 2568"],
+  ["คนพิการ ต่อประชากร", "คนพิการมีบัตร ÷ Pระบุอายุ × 1,000", "สำนักพัฒนาสังคม ปีงบ 2568"],
+  ["อสส. ต่อผู้สูงอายุ", "จำนวน อสส. ÷ P60+ × 1,000", "กองสร้างเสริมสุขภาพ 2569"],
+  ["% ประชากรชุมชนแออัด", "ประชากรชุมชนแออัด ÷ Pระบุอายุ × 100", "สำนักพัฒนาสังคม ปีงบ 2567 (ตัวเศษ–ตัวส่วนต่างแหล่ง)"],
+  ["% เสี่ยงความดัน", "ผู้เสี่ยงความดัน ÷ ผู้ถูกคัดกรอง × 100", "ผลคัดกรองสำนักการแพทย์ 2567 (ไม่ใช่ความชุก)"],
+], 1.35, [2.9, 4.9, 4.333], 15);
+source(s, "ตัวหาร P = ประชากรตามทะเบียนบ้านระดับเขต ปี 2568 (NB02) · ชื่อเขตทุกแหล่งแปลงเป็นรหัสเขต 4 หลักก่อนรวมตาราง (NB01)");
+s.addNotes("อัตราทั้งหมดใช้ประชากรตามทะเบียนปี 2568 เป็นตัวหาร ข้อควรระวัง: ประชากรตามทะเบียนไม่รวมประชากรแฝง และสัดส่วนชุมชนแออัดใช้ตัวเศษตัวส่วนต่างแหล่ง");
+
+s = content("วิธีคำนวณ ② ภัยความร้อนจากสถานีตรวจอากาศ", "วิธีคำนวณ");
+eqTable(s, [
+  ["ความชื้นสัมพัทธ์ (Magnus)", "RH = 100 · e^(17.625·Td/(243.04+Td)) ÷ e^(17.625·T/(243.04+T))", "T, Td รายชั่วโมง (NOAA ISD, METAR) — Air4Thai วัด RH โดยตรง"],
+  ["Heat Index (NWS/Rothfusz)", "HI = −42.379 + 2.049T + 10.143R − 0.2248TR − 6.838×10⁻³T² − 5.482×10⁻²R² + 1.229×10⁻³T²R + 8.528×10⁻⁴TR² − 1.99×10⁻⁶T²R²  (T °F, R %; แปลงกลับเป็น °C)", "คำนวณรายชั่วโมง → ค่าสูงสุดรายวัน · ใช้สมการอย่างง่ายเมื่อ HI < 80 °F และปรับแก้ตาม NWS"],
+  ["ระดับเตือนภัย กทม.", "(°C) เขียว 27.0–32.9 · เหลือง 33.0–41.9 · ส้ม 42.0–51.9 · แดง ≥ 52.0", "เกณฑ์แจ้งเตือนภัยความร้อน กทม. สอดคล้องกรมอนามัย (ประกาศ 7 ก.พ. 2569)"],
+  ["ระดับรายวัน / รายชั่วโมง", "ระดับของวัน = ระดับของ HI สูงสุดของวัน ;  นับวันแต่ละสีต่อฤดูร้อน ;  % ชั่วโมงแต่ละสีตามเวลาของวัน", "HI รายชั่วโมง (ISD, METAR)"],
+  ["คืนร้อน", "นับคืน Tmin ≥ 28 °C (มี.ค.–พ.ค.)", "Tmin จาก GSOD (เทอร์โมมิเตอร์)"],
+  ["คลื่นความร้อน", "Tmax ≥ P95 ของฤดูร้อน 2016–2025 ติดกัน ≥ 3 วัน", "GSOD ต่อสถานี (P95 กรุงเทพฯ = 38.4 °C)"],
+  ["ความต่างเมือง–ชานเมือง", "ΔT = T(กรุงเทพมหานคร 48455) − T(ปทุมธานี 48419) รายวัน → เฉลี่ยรายเดือน", "GSOD Tmax/Tmin"],
+  ["แนวโน้ม 10 ปี", "Theil–Sen slope × 10 (ต่อทศวรรษ) + Kendall τ", "ตัวชี้วัดรายฤดูร้อน (ใช้ ISD ชั่วโมง synop ทุก 3 ชม. เพื่อเทียบข้ามปี)"],
+], 1.35, [2.75, 5.85, 3.533], 14);
+source(s, "ฤดูร้อน = มี.ค.–พ.ค. · ใช้เฉพาะฤดูที่มีข้อมูล ≥ 70/92 วัน · ข้อมูลสถานี ISD/GSOD หยุดที่ 24 ส.ค. 2025 (NB05)");
+s.addNotes("Heat Index คำนวณจากอุณหภูมิและความชื้นรายชั่วโมงด้วยสมการ Rothfusz ของ NWS แล้วจัดระดับตามเกณฑ์แจ้งเตือนภัยความร้อน 4 ระดับสีของ กทม. ซึ่งสอดคล้องกับเกณฑ์กรมอนามัย ค่าสุดขั้ว Tmax/Tmin ใช้ GSOD เพราะรอบสังเกตทุก 3 ชั่วโมงพลาดยอดเฉลี่ย 0.78 °C");
+
+s = content("วิธีคำนวณ ③ ข้อมูลดาวเทียมจาก Google Earth Engine", "วิธีคำนวณ");
+eqTable(s, [
+  ["LST กลางวัน (Landsat 8/9)", "LST(°C) = ST_B10 × 0.00341802 + 149.0 − 273.15", "LANDSAT/LC08|LC09/C02/T1_L2 · ตัดเมฆด้วย QA_PIXEL bit 1–4 · median มี.ค.–พ.ค."],
+  ["NDVI (Landsat)", "NDVI = (NIR − Red) ÷ (NIR + Red) ;  SR = DN × 0.0000275 − 0.2", "SR_B5 (NIR), SR_B4 (Red) ภาพชุดเดียวกับ LST"],
+  ["LST กลางวัน/คืน (MODIS)", "LST(°C) = DN × 0.02 − 273.15", "MODIS/061/MYD11A1 (Aqua 13:30 / 01:30) เฉลี่ยฤดูร้อน"],
+  ["Heat Index (ERA5-Land)", "สมการเดียวกับสถานี จาก Tmax และ Td รายวัน", "ECMWF/ERA5_LAND/DAILY_AGGR รายเขต (~9 กม.) รวมฤดูร้อน 2026"],
+  ["LST ถ่วงด้วยผู้สูงอายุ", "LSTw = Σ(P60+,i × LSTi) ÷ ΣP60+,i", "WorldPop 2020 อายุ 60+ (100 ม.) × LST 2022–2026 เฉลี่ยในกริด 100 ม."],
+  ["% ผู้สูงอายุในพิกเซลร้อนจัด", "Σ P60+ (LST ≥ P90) ÷ Σ P60+ × 100", "P90 ของ LST ทั้ง กทม. = 45.9 °C"],
+  ["สิ่งปลูกสร้าง / ต้นไม้ / อาคาร", "ค่าเฉลี่ยความน่าจะเป็น built / trees ;  ความสูงอาคารเฉลี่ย", "Dynamic World 2025 (10 ม.) · Open Buildings 2.5D 2023"],
+], 1.35, [2.9, 4.6, 4.633], 15);
+source(s, "สรุปค่าเป็นระดับแขวง → เขต (reduceRegions) และรอบจุดชุมชนรัศมี 250 ม. (NB06) · LST คืออุณหภูมิพื้นผิว ไม่ใช่อุณหภูมิอากาศ");
+s.addNotes("ค่าดาวเทียมใช้จัดลำดับพื้นที่ร้อน ไม่ใช่ค่าเตือนภัย ผู้สูงอายุจาก WorldPop ใช้เพื่อกระจายเชิงพื้นที่ภายในเขต จำนวนจริงอิงกรมการปกครอง");
+
+s = content("วิธีคำนวณ ④ การเข้าถึง ดัชนี HVI และคะแนนชุมชน", "วิธีคำนวณ");
+eqTable(s, [
+  ["ระยะเข้าถึง", "dᵢ = ระยะเส้นตรงจากจุดชุมชนถึงจุดบริการใกล้สุด (EPSG:32647)", "ห้อง/จุดหลบร้อน 2569, ศบส., รพ., ตู้น้ำ (GIS กทม.) — ระยะเดินจริงยาวกว่า ~1.3–1.5 เท่า"],
+  ["% ชุมชนเข้าถึงที่หลบร้อน", "จำนวนชุมชน d ≤ 500 ม. ÷ จำนวนชุมชนในเขต × 100", "จุดชุมชนจดทะเบียน 2,016 จุด"],
+  ["ความจุที่หลบร้อน", "Σ “รองรับ N คน” ÷ P60+ × 1,000", "ข้อความบริการของแต่ละจุด (ระบุได้ 45% ของจุด)"],
+  ["ปรับสเกลตัวชี้วัด", "x′ = (x − min) ÷ (max − min) ;  ตัวชี้วัดเชิงป้องกันใช้ 1 − x′", "ค่าระดับเขต 50 เขต"],
+  ["คะแนนรายมิติ", "Dₖ = ค่าเฉลี่ย x′ ของตัวชี้วัดในมิติ k", "ภัย/การสัมผัส 5 · ความไว 7 · ขาดศักยภาพปรับตัว 5 ตัวชี้วัด"],
+  ["HVI", "HVI = (D_ภัย + D_ความไว + D_ขาดศักยภาพ) ÷ 3", "น้ำหนักเท่ากัน (ฉบับร่าง)"],
+  ["ความไวของอันดับ", "ตัดตัวชี้วัดออกทีละตัว → นับเขตที่ยังอยู่ใน 10 อันดับแรก", "17 รอบ"],
+  ["คะแนนชุมชน", "ค่าเฉลี่ย x′ ของ: ระยะที่หลบร้อน, ระยะ ศบส., ชุมชนแออัด (0/1), LST, LST กลางคืน, 1 − NDVI", "เฉพาะชุมชนใน 10 เขต HVI สูงสุด"],
+], 1.35, [2.75, 5.1, 4.283], 14);
+source(s, "NB04 (การเข้าถึง) · NB07 (HVI, ชุมชนผู้สมัคร) · รายการตัวชี้วัดและทิศทาง: data/processed/hvi_indicators_used.csv");
+s.addNotes("HVI ใช้ min–max ภายใน กทม. และน้ำหนักเท่ากัน เป็นฉบับร่างเพื่อหารือ ควรกำหนดน้ำหนักร่วมกับทีมและผู้ทรงคุณวุฒิ และตรวจกับข้อมูลผู้ป่วยจากความร้อนเมื่อได้รับ");
+
+// =====================================================================
+// POPULATION & VULNERABLE GROUPS
+// =====================================================================
+sectionSlide("ประชากรและกลุ่มเปราะบาง", "ผู้สูงอายุ เด็กเล็ก ผู้ป่วยติดบ้าน/ติดเตียง คนพิการ ชุมชนแออัด และผู้ทำงานกลางแจ้ง", "ประชากรและกลุ่มเปราะบาง");
+
+s = content("ผู้สูงอายุเพิ่มจาก 17.0% เป็น 24.7% ใน 10 ปี", "ประชากรและกลุ่มเปราะบาง");
+const yrs = ["2559", "2560", "2561", "2562", "2563", "2564", "2565", "2566", "2567", "2568"];
+s.addChart(pres.charts.LINE, [
+  { name: "60 ปีขึ้นไป (%)", labels: yrs, values: [17.0, 17.8, 18.6, 19.5, 20.4, 21.2, 22.1, 22.9, 23.8, 24.7] },
+], {
+  x: M, y: 1.35, w: 7.6, h: 5.0, chartColors: [HEX.accent1], lineSize: 3, lineDataSymbol: "circle", lineDataSymbolSize: 8,
+  showValue: true, dataLabelPosition: "t", dataLabelFontSize: 12, dataLabelColor: HEX.dk1, dataLabelFontFace: "+mn-lt", dataLabelFormatCode: "0.0",
+  catAxisLabelFontSize: 13, catAxisLabelColor: HEX.dk2, catAxisLabelFontFace: "+mn-lt",
+  valAxisLabelFontSize: 13, valAxisLabelColor: HEX.dk2, valAxisLabelFontFace: "+mn-lt", valAxisMinVal: 14, valAxisMaxVal: 26,
+  valGridLine: { color: "E3E7ED", size: 0.5 }, catGridLine: { style: "none" }, showLegend: false,
+  showTitle: true, title: "สัดส่วนประชากรอายุ 60 ปีขึ้นไป (%) กทม. พ.ศ. 2559–2568", titleFontSize: 15, titleColor: HEX.dk1, titleFontFace: "+mn-lt", objectName: name("chart"),
+});
+const rx = 8.6, rw = W - M - rx;
+[["1.31 ล้านคน", "ผู้สูงอายุ 60+ ปี 2568"], ["213", "ดัชนีผู้สูงอายุ (60+ ต่อเด็ก 0–14 ร้อยคน)"],
+ ["3.85%", "ผู้สูงอายุ 80+ (จาก 2.39% ปี 2559) กลุ่มเปราะบางที่สุด"], ["2.75%", "เด็กเล็ก 0–4 ปี (จาก 4.49% ปี 2559)"]].forEach((v, i) => {
+  statC(s, rx, 1.35 + i * 1.27, rw, 1.15, v[0], v[1], i < 3 ? C.accent1 : C.accent2);
+});
+source(s, "ที่มา: กรมการปกครอง สถิติประชากรรายอายุ ณ ธ.ค. 2559–2568 (NB02) · สมการ: วิธีคำนวณ ①");
+s.addNotes("ผู้สูงอายุเพิ่มเกือบ 1 จุดเปอร์เซ็นต์ทุกปี ผู้สูงอายุ 80+ เพิ่มขึ้นกว่า 60% ขณะที่เด็กเล็กลดลง ดัชนีผู้สูงอายุ 213 หมายถึงผู้สูงอายุมากกว่าเด็กสองเท่า");
+
+s = content("เขตชั้นในสัดส่วนสูง เขตชานเมืองจำนวนมาก", "ประชากรและกลุ่มเปราะบาง");
+fitImage(s, path.join(FIG, "nb02_age_maps.png"), 1.425, M, 1.3, 7.7, 5.2, "แผนที่สี่ภาพ: สัดส่วนผู้สูงอายุ 60+, 80+, เด็ก 0–4 ปี และการเพิ่มขึ้นของผู้สูงอายุรายเขต");
+[["สูงสุด: สัมพันธวงศ์ 37.5%", "เขตเมืองเก่าชั้นใน ผู้สูงอายุ 80+ ก็สูงสุดในกลุ่มนี้"],
+ ["ต่ำสุด: หนองจอก 16.1%", "ชานเมืองตะวันออก — แต่มีเด็กเล็กสัดส่วนสูงสุด"],
+ ["เพิ่มเร็วสุด: ฝั่งธนบุรี", "สัดส่วน 60+ เพิ่ม 9–11 จุด % ใน 10 ปี"],
+ ["คัดเลือกพื้นที่ต้องดูทั้งสัดส่วนและจำนวน", "เขตชานเมืองมีผู้สูงอายุจำนวนมากแม้สัดส่วนไม่สูง"]].forEach((v, i) => {
+  s.addText([{ text: v[0], options: { bold: true, color: C.text1, breakLine: true } }, { text: v[1], options: { color: C.text2 } }], {
+    x: 8.6, y: 1.4 + i * 1.25, w: W - M - 8.6, h: 1.1, fontSize: 14, margin: 0, isTextBox: true, valign: "top", objectName: name("ins") });
+});
+source(s, "ที่มา: กรมการปกครอง 2559/2568 (NB02) · สมการ: วิธีคำนวณ ①");
+s.addNotes("แผนที่บนซ้ายคือสัดส่วน 60+ ปี 2568 บนขวา 80+ ล่างซ้ายเด็ก 0–4 ล่างขวาการเพิ่มขึ้นของสัดส่วนผู้สูงอายุใน 10 ปี");
+
+s = content("กลุ่มเปราะบางจากข้อมูลของ กทม.", "ประชากรและกลุ่มเปราะบาง");
+const vg = [["4,855", "ผู้ป่วยติดบ้าน"], ["4,787", "ผู้ป่วยติดเตียง"], ["27,285", "ผู้สูงอายุติดสังคม"], ["111,244", "คนพิการที่มีบัตร"],
+  ["13,840", "อสส. (10.6 คน ต่อผู้สูงอายุ 1,000 คน)"], ["632", "ชุมชนแออัด (ประชากร 598,797 คน)"], ["3,007", "ผู้ค้าหาบเร่ในจุดผ่อนผัน (ผู้ทำงานกลางแจ้ง)"], ["18", "ผู้ป่วย heat stroke รพ. สังกัด กทม. (ไม่มีวันที่)"]];
+const gw = (W - 2 * M - 3 * 0.25) / 4, gh = 2.2;
+vg.forEach((v, i) => {
+  const x = M + (i % 4) * (gw + 0.25), y = 1.45 + Math.floor(i / 4) * (gh + 0.3);
+  stat(s, x, y, gw, gh, v[0], v[1], i < 4 ? C.accent4 : i < 6 ? C.accent2 : C.accent1);
+});
+source(s, "ที่มา: data.bangkok.go.th — กองการพยาบาลสาธารณสุข (มิ.ย. 2569), สำนักพัฒนาสังคม (2567–2568), กองสร้างเสริมสุขภาพ (2569), สำนักเทศกิจ (2568), สยป. (NB03)");
+s.addNotes("ตัวเลขติดบ้าน/ติดเตียงใกล้เคียงกับทะเบียน Home Health Care ของ กทม. (4,692/4,627) ซึ่งใช้เฉพาะยอดรวมเพราะชั้นข้อมูลต้นทางมีข้อมูลรายบุคคล ไรเดอร์และเกษตรกรไม่มีข้อมูลเปิดระดับเขต");
+
+s = content("แผนที่กลุ่มเปราะบางรายเขต", "ประชากรและกลุ่มเปราะบาง");
+fitImage(s, path.join(FIG, "nb03_vulnerability_maps.png"), 2.152, M, 1.3, W - 2 * M, 5.1, "แผนที่หกภาพ: ติดบ้านติดเตียงต่อผู้สูงอายุ, คนพิการ, เสี่ยงความดัน, อสส. ต่อผู้สูงอายุ, ประชากรชุมชนแออัด, ผู้ค้าหาบเร่");
+source(s, "ที่มา: NB03 · ตัวหาร: ประชากร 2568 (กรมการปกครอง) · สมการ: วิธีคำนวณ ①");
+s.addNotes("เขตชานเมืองตะวันออกมี อสส. ต่อผู้สูงอายุสูง ส่วนเขตชั้นในต่ำ ซึ่งเป็นข้อจำกัดด้านกำลังคนของระบบเยี่ยมบ้าน");
+
+// =====================================================================
+// HAZARD
+// =====================================================================
+sectionSlide("ภัยความร้อนและสภาพแวดล้อม", "สถานีตรวจอากาศทุกเครือข่าย และข้อมูลดาวเทียมจาก Google Earth Engine", "ภัยความร้อน");
+
+s = content("สถานีตรวจอากาศที่เข้าถึงได้ 81 สถานี", "ภัยความร้อน");
+const stRows = [
+  ["เครือข่าย", "สถานี", "มี T+RH", "ช่วงข้อมูล"],
+  ["NOAA ISD + GSOD (TMD)", "9", "8", "2016 – 24 ส.ค. 2025"],
+  ["METAR ดอนเมือง/สุวรรณภูมิ", "2", "2", "2016 – ปัจจุบัน"],
+  ["กทม. (สำนักสิ่งแวดล้อม) via Air4Thai", "48", "46", "~2 เดือนล่าสุด"],
+  ["Air4Thai (คพ.)", "22", "10", "~2 เดือนล่าสุด"],
+  ["รวม", "81", "66", "ใน กทม. 67 สถานี"],
+];
+s.addTable(stRows.map((r, i) => r.map((t, j) => ({ text: t, options: {
+  bold: i === 0 || i === 5, color: i === 0 ? HEX.lt1 : HEX.dk1, fill: { color: i === 0 ? HEX.dk1 : i === 5 ? HEX.lt2 : HEX.lt1 },
+  align: j === 0 || j === 3 ? "left" : "center", fontSize: 14 } }))), {
+  x: M, y: 1.45, w: 6.9, colW: [3.1, 0.9, 1.0, 1.9], border: { type: "solid", pt: 0.5, color: "D5DAE1" }, valign: "middle",
+  margin: [0.06, 0.1, 0.06, 0.1], rowH: 0.5, objectName: name("sttable") });
+s.addText([
+  { text: "GSOD ให้ Tmax/Tmin จากเทอร์โมมิเตอร์ ", options: { bold: true, color: C.text1 } },
+  { text: "สูงกว่าค่าจากรอบสังเกตทุก 3 ชม. เฉลี่ย 0.78 °C จึงใช้ GSOD สำหรับค่าสุดขั้ว และ ISD รายชั่วโมงสำหรับ Heat Index", options: { color: C.text2, breakLine: true } },
+  { text: " ", options: { breakLine: true } },
+  { text: "ยังเข้าถึงไม่ได้: ", options: { bold: true, color: C.text1 } },
+  { text: "สถานีอัตโนมัติ (AWS) ของกรมอุตุฯ และข้อมูลย้อนหลังเครือข่าย กทม. ก่อน ส.ค. 2026 — ต้องทำหนังสือขอ", options: { color: C.text2 } },
+], { x: M, y: 5.0, w: 6.9, h: 1.4, fontSize: 14, margin: 0, isTextBox: true, valign: "top", objectName: name("stnote") });
+fitImage(s, path.join(FIG, "nb05_station_networks_map.png"), 0.939, 7.9, 1.3, W - M - 7.9, 5.2, "แผนที่ตำแหน่งสถานีตรวจอากาศ 81 สถานี แยกสีตามเครือข่าย");
+source(s, "ที่มา: NOAA NCEI (ISD/GSOD), Iowa Environmental Mesonet, Air4Thai (NB05)");
+s.addNotes("เครือข่ายหลักของกรมอุตุฯ มีเพียง 4 สถานีใน กทม. เครือข่ายของ กทม. ผ่าน Air4Thai หนาแน่นที่สุด แต่ API เก็บย้อนหลังแค่ 2 เดือน จึงต้องรันเก็บสะสมเดือนละครั้ง");
+
+s = content("ระดับเตือนภัย กทม.: สีส้มเกินครึ่งฤดูร้อน", "ภัยความร้อน");
+const hy = ["2016", "2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025"];
+s.addChart(pres.charts.BAR, [
+  { name: "เขียว (เฝ้าระวัง)", labels: hy, values: [0, 0, 3, 0, 0, 0, 3, 0, 1, 0] },
+  { name: "เหลือง (เตือนภัย)", labels: hy, values: [23, 55, 61, 23, 41, 57, 43, 36, 14, 31] },
+  { name: "ส้ม (อันตราย)", labels: hy, values: [69, 37, 27, 67, 51, 35, 45, 55, 69, 60] },
+  { name: "แดง (อันตรายมาก)", labels: hy, values: [0, 0, 1, 2, 0, 0, 0, 0, 0, 0] },
+], {
+  x: M, y: 1.35, w: 7.9, h: 5.0, barDir: "col", barGrouping: "stacked", chartColors: [BMA.green, BMA.yellow, BMA.orange, BMA.red], barGapWidthPct: 40,
+  catAxisLabelFontSize: 13, catAxisLabelColor: HEX.dk2, catAxisLabelFontFace: "+mn-lt",
+  valAxisLabelFontSize: 13, valAxisLabelColor: HEX.dk2, valAxisLabelFontFace: "+mn-lt", valAxisMinVal: 0, valAxisMaxVal: 92, valAxisMajorUnit: 20,
+  valGridLine: { color: "E3E7ED", size: 0.5 }, catGridLine: { style: "none" },
+  showLegend: true, legendPos: "b", legendFontSize: 13, legendFontFace: "+mn-lt", legendColor: HEX.dk2,
+  showTitle: true, title: "จำนวนวันตามระดับเตือนภัยความร้อน กทม. ต่อฤดูร้อน (มี.ค.–พ.ค.) — สถานีกรุงเทพมหานคร", titleFontSize: 14, titleColor: HEX.dk1, titleFontFace: "+mn-lt", objectName: name("chart"),
+});
+const hx = 8.9, hw = W - M - hx;
+[["52 วัน", "สีส้มขึ้นไปต่อฤดูร้อน (เฉลี่ย; ดอนเมือง 2026 = 42 วัน)"], ["38 วัน", "สีเหลือง · เขียวแทบไม่มี (< 1 วัน)"],
+ ["13–16 น.", "ช่วงที่สีส้ม+แดง ≥ 25% ของวัน · ห้องคลายร้อน กทม. เปิด 11–15 น."], ["+1.08 °C", "เมืองอุ่นกว่าชานเมืองตอนกลางคืน · คืน Tmin ≥ 28 °C เฉลี่ย 35 คืน"]].forEach((v, i) => {
+  statC(s, hx, 1.35 + i * 1.27, hw, 1.15, v[0], v[1], i === 0 ? C.accent1 : i === 3 ? C.accent4 : C.text1);
+});
+source(s, "ที่มา: NOAA ISD/GSOD, Iowa Mesonet (NB05) · เกณฑ์: ประกาศ กทม. 7 ก.พ. 2569 (สอดคล้องกรมอนามัย) · สมการ: วิธีคำนวณ ②");
+s.addNotes("จัดระดับตามเกณฑ์แจ้งเตือนภัยความร้อน 4 ระดับสีของ กทม. ฤดูร้อนแทบทุกวันอยู่ระดับเหลืองขึ้นไป และเกินครึ่งเป็นสีส้ม ถ้าเตือนทุกวันที่เป็นสีเหลืองจะเตือนตลอดฤดู ระบบ HEAT-SAFE จึงควรใช้สีส้ม/แดงร่วมกับระยะเวลาต่อเนื่องและความเปราะบางรายบุคคล ช่วงร้อนจัดคือ 13–16 น. ห้องคลายร้อนที่ปิด 15 น. จึงไม่ครอบคลุมชั่วโมงสุดท้าย");
+
+s = content("ร้อนระดับส้มช่วง 13.00–16.00 น. แต่ห้องคลายร้อนปิด 15.00 น.", "ภัยความร้อน");
+fitImage(s, path.join(FIG, "nb05_bma_level_by_hour.png"), 2028 / 949, M, 1.3, 8.6, 4.1, "กราฟสัดส่วนชั่วโมงในแต่ละระดับเตือนภัยความร้อน กทม. ตามเวลาของวัน ฤดูร้อน 2016–2026 สถานีดอนเมือง");
+const tx = 9.5, tw2 = W - M - tx;
+[["13–16 น.", "สัดส่วนชั่วโมงระดับส้มขึ้นไป ≥ 25% (สูงสุดราว 29% ที่ 14 น.)", C.accent1],
+ ["11–15 น.", "เวลาเปิดห้องคลายร้อนที่ กทม. แนะนำ — ไม่ครอบคลุม 15–16 น.", C.accent2],
+ ["กลางคืน", "ส่วนใหญ่ยังอยู่ระดับเหลือง — ความร้อนสะสมในบ้านของผู้ติดบ้าน/ติดเตียง", C.accent4]].forEach((v, i) => {
+  statC(s, tx, 1.35 + i * 1.4, tw2, 1.25, v[0], v[1], v[2]);
+});
+s.addText([
+  { text: "ข้อเสนอต่อระบบ HEAT-SAFE: ", options: { bold: true, color: C.text1 } },
+  { text: "ส่งคำเตือนก่อน 12.00 น. ในวันที่คาดว่าเป็นสีส้ม/แดง · ติดตามกลุ่มเสี่ยงช่วง 13–16 น. · เสนอ กทม. ขยายเวลาห้องคลายร้อนถึง 16.00 น.", options: { color: C.text2 } },
+], { x: M, y: 5.6, w: W - 2 * M, h: 0.8, fontSize: 15, margin: 0, isTextBox: true, valign: "top", objectName: name("hrnote") });
+source(s, "ที่มา: METAR ดอนเมือง (Iowa Mesonet) ฤดูร้อน 2016–2026 (NB05) · เกณฑ์: ประกาศ กทม. 7 ก.พ. 2569 · สมการ: วิธีคำนวณ ②");
+s.addNotes("แต่ละชั่วโมงจัดระดับตามเกณฑ์ กทม. จาก Heat Index รายชั่วโมง ช่วงบ่าย 13–16 น. มีโอกาสถึงระดับส้มมากที่สุด ห้องคลายร้อนที่เปิด 11–15 น. จึงปิดก่อนช่วงร้อนจัดจะจบหนึ่งชั่วโมง ข้อมูลใช้สถานีดอนเมืองเพราะเป็นสถานีเดียวที่มีรายชั่วโมงครบทุกปีถึง 2026");
+
+s = content("อุณหภูมิพื้นผิวจากดาวเทียม: เหนือร้อนกลางวัน ใจกลางร้อนกลางคืน", "ภัยความร้อน");
+fitImage(s, path.join(FIG, "nb06_gee_district_maps.png"), 2.082, M, 1.3, 8.9, 4.3, "แผนที่หกภาพจาก Google Earth Engine: LST กลางวัน, LST กลางคืน, NDVI, สิ่งปลูกสร้าง, LST ถ่วงผู้สูงอายุ, สัดส่วนผู้สูงอายุในพิกเซลร้อน");
+const gx = 9.75, gw2 = W - M - gx;
+[["38.3–45.6 °C", "LST กลางวันเฉลี่ยรายเขต (Landsat)"], ["24.5–26.4 °C", "LST กลางคืนรายเขต (MODIS 01:30)"], ["15.1%", "ผู้สูงอายุในพิกเซล LST ≥ 45.9 °C"]].forEach((v, i) => {
+  statC(s, gx, 1.35 + i * 1.45, gw2, 1.3, v[0], v[1], C.accent1);
+});
+s.addText("ERA5-Land ต่ำกว่าสถานีจริงราว 2 °C (r = 0.76) — ใช้ดูแนวโน้มและต่อปี 2026 ไม่ใช้เป็นค่าสัมบูรณ์", {
+  x: M, y: 5.75, w: 8.9, h: 0.6, fontSize: 14, color: C.text2, margin: 0, isTextBox: true, objectName: name("era5") });
+source(s, "ที่มา: Landsat 8/9, MODIS MYD11A1, Dynamic World, WorldPop 2020, ERA5-Land ผ่าน GEE (NB06) · สมการ: วิธีคำนวณ ③");
+s.addNotes("กลางวันเขตทางเหนือ (ดอนเมือง สายไหม หลักสี่) ร้อนที่สุด กลางคืนความร้อนสะสมในเขตชั้นใน ผู้สูงอายุที่สัมผัสความร้อนสูงอยู่ทางเหนือมากที่สุด");
+
+// =====================================================================
+// ADAPTATION, HVI, TARGETS
+// =====================================================================
+sectionSlide("การปรับตัว ดัชนีความเปราะบาง และพื้นที่เป้าหมาย", "การเข้าถึงที่หลบร้อนและบริการสุขภาพ HVI ฉบับร่าง และรายชื่อชุมชนตั้งต้น", "การปรับตัวและ HVI");
+
+s = content("ที่หลบร้อนมีแต่ไม่พอ และไม่ใกล้ชุมชน", "การปรับตัวและ HVI");
+const aw = (W - 2 * M - 3 * 0.25) / 4;
+[["313 + 279", "ห้องหลบร้อน + จุดหลบร้อน 2569"], ["9.7 ที่", "ความจุต่อผู้สูงอายุ 1,000 คน"], ["35.6%", "ชุมชนมีที่หลบร้อนใน 500 ม. (67% ใน 1 กม.)"], ["1,832 ม.", "ระยะมัธยฐานชุมชน → ศบส."]].forEach((v, i) => {
+  stat(s, M + i * (aw + 0.25), 1.35, aw, 1.75, v[0], v[1], i < 3 ? C.accent2 : C.accent1);
+});
+fitImage(s, path.join(FIG, "nb04_access_maps.png"), 4.424, M, 3.3, W - 2 * M, 2.95, "แผนที่สามภาพ: ร้อยละชุมชนที่มีที่หลบร้อนในระยะ 500 เมตร, ความจุต่อผู้สูงอายุ, พื้นที่สีเขียวต่อคน");
+source(s, "ที่มา: GIS กทม. (Cool_500m, Rest_500m), สำนักอนามัย, data.bangkok.go.th (NB04) · ระยะเส้นตรง · สมการ: วิธีคำนวณ ④");
+s.addNotes("ส่วนใหญ่เปิดเฉพาะวันราชการหรือบางวันในเดือนเมษายน และระยะเป็นเส้นตรง การเข้าถึงจริงต่ำกว่านี้ ผู้ติดบ้านติดเตียงใช้ที่หลบร้อนไม่ได้ จึงต้องพึ่งการเยี่ยมบ้านและเตือนรายบุคคล");
+
+s = content("HVI ฉบับร่าง: 5 เขตที่เปราะบางที่สุด", "การปรับตัวและ HVI");
+fitImage(s, path.join(FIG, "nb07_hvi_maps.png"), 6.103, M, 1.3, W - 2 * M, 2.0, "แผนที่สี่ภาพ: คะแนนภัย/การสัมผัส, ความไว, การขาดศักยภาพปรับตัว และ HVI รวม");
+const top5 = [["1", "บางซื่อ"], ["2", "บางกอกน้อย"], ["3", "ดุสิต"], ["4", "สายไหม"], ["5", "บางพลัด"]];
+const tw = (W - 2 * M - 4 * 0.2) / 5;
+top5.forEach((v, i) => {
+  const x = M + i * (tw + 0.2), y = 3.6;
+  card(s, x, y, tw, 1.3);
+  s.addShape(pres.shapes.OVAL, { x: x + 0.15, y: y + 0.42, w: 0.46, h: 0.46, fill: { color: C.accent4 }, line: { color: C.accent4 }, objectName: name("rk") });
+  s.addText(v[0], { x: x + 0.15, y: y + 0.42, w: 0.46, h: 0.46, fontSize: 15, bold: true, color: C.background1, align: "center", valign: "middle", margin: 0, isTextBox: true, objectName: name("rkn") });
+  s.addText(v[1], { x: x + 0.7, y: y + 0.2, w: tw - 0.75, h: 0.9, fontSize: 17, bold: true, color: C.text1, valign: "middle", margin: 0, isTextBox: true, objectName: name("rkd") });
+});
+s.addText([
+  { text: "ทดสอบตัดตัวชี้วัดออกทีละตัว (17 รอบ): ", options: { bold: true, color: C.text1 } },
+  { text: "10 อันดับแรกคงเดิมเฉลี่ย 8.5 เขต (ต่ำสุด 7) ตัวชี้วัดที่กระทบอันดับมากที่สุดคือ NDVI", options: { color: C.text2, breakLine: true } },
+  { text: "ฉบับร่างเพื่อหารือ: ", options: { bold: true, color: C.text1 } },
+  { text: "น้ำหนักเท่ากันทุกมิติ ควรกำหนดน้ำหนักร่วมกับทีม/ผู้ทรงคุณวุฒิ และตรวจกับข้อมูลผู้ป่วยจากความร้อน", options: { color: C.text2 } },
+], { x: M, y: 5.15, w: W - 2 * M, h: 1.2, fontSize: 14, margin: 0, isTextBox: true, valign: "top", objectName: name("hvinote") });
+source(s, "ที่มา: NB07 — รวม 17 ตัวชี้วัดจาก NB02–NB06 · สมการ: วิธีคำนวณ ④");
+s.addNotes("HVI รวมสามมิติ เขตอันดับต้นเป็นกลุ่มเมืองชั้นในฝั่งตะวันตก–เหนือ (บางซื่อ ดุสิต บางพลัด บางกอกน้อย) และเขตชานเมืองเหนือที่ร้อนจัด (สายไหม)");
+
+s = content("ชุมชนผู้สมัครตั้งต้น (2 อันดับแรกของแต่ละเขต)", "การปรับตัวและ HVI");
+const cand = [
+  ["1 บางซื่อ", "ชุมชนวัดสร้อยทอง", "แออัด", "0.71", "1,003", "1,663", "45.8"],
+  ["1 บางซื่อ", "ชุมชนหลังตลาดศรีเขมา", "แออัด", "0.71", "995", "1,533", "46.2"],
+  ["2 บางกอกน้อย", "ชุมชนวัดสุวรรณาราม", "แออัด", "0.63", "768", "1,998", "45.7"],
+  ["2 บางกอกน้อย", "ชุมชนซอยสุดสาคร", "แออัด", "0.63", "765", "2,314", "45.8"],
+  ["3 ดุสิต", "ชุมชนบางกระบือ 14", "แออัด", "0.63", "866", "1,081", "44.7"],
+  ["3 ดุสิต", "ชุมชนข้างวัดสุคันธาราม", "แออัด", "0.62", "193", "2,002", "45.4"],
+  ["4 สายไหม", "ชุมชนหมู่บ้านพัฒนาหมู่ 2", "แออัด", "0.66", "556", "4,060", "46.6"],
+  ["4 สายไหม", "ชุมชน กสบ. หมู่ 5", "แออัด", "0.65", "1,538", "3,920", "43.2"],
+  ["5 บางพลัด", "ชุมชนบ้านญวน", "แออัด", "0.69", "1,376", "1,885", "46.4"],
+  ["5 บางพลัด", "ชุมชนโค้งมะขาม", "แออัด", "0.67", "976", "2,264", "46.0"],
+];
+const ch = ["อันดับ/เขต", "ชุมชน", "ประเภท", "คะแนน", "ถึงที่หลบร้อน (ม.)", "ถึง ศบส. (ม.)", "LST (°C)"];
+s.addTable([ch.map((t) => ({ text: t, options: { bold: true, color: HEX.lt1, fill: { color: HEX.dk1 }, fontSize: 13, align: "center" } })),
+  ...cand.map((r, i) => r.map((t, j) => ({ text: t, options: { color: HEX.dk1, fontSize: 13, fill: { color: i % 2 ? HEX.lt1 : HEX.lt2 }, align: j < 3 ? "left" : "right" } })))], {
+  x: M, y: 1.35, w: W - 2 * M, colW: [1.9, 3.3, 1.0, 1.0, 1.9, 1.6, 1.433], border: { type: "solid", pt: 0.5, color: "D5DAE1" },
+  valign: "middle", margin: [0.04, 0.1, 0.04, 0.1], rowH: 0.42, objectName: name("candtable") });
+source(s, "ที่มา: NB07 (candidate_communities.csv — 50 ชุมชน) · คะแนนชุมชน: วิธีคำนวณ ④ · รายชื่อตั้งต้นสำหรับลงพื้นที่ ไม่ใช่การคัดเลือกขั้นสุดท้าย");
+s.addNotes("ใช้เป็นรายชื่อตั้งต้นสำหรับหารือกับสำนักงานเขตและ ศบส. เกณฑ์ในข้อเสนอยังต้องดู ความพร้อมของภาคี ขอบเขตชุมชนชัดเจน และไม่มีโครงการคล้ายกัน");
+
+s = content("แผนที่ออนไลน์ (GeoLibre)", "การปรับตัวและ HVI");
+fitImage(s, path.join(FIG, "geolibre_map_preview.png"), 1.667, M, 1.3, 7.9, 4.75, "ภาพหน้าจอแผนที่ออนไลน์ HEAT-SAFE Bangkok บน GeoLibre พร้อมคำอธิบายสัญลักษณ์");
+s.addText([
+  { text: "24 ชั้นข้อมูล", options: { bold: true, color: C.text1, breakLine: true } },
+  { text: "HVI, ผู้สูงอายุ (เขต/แขวง), ติดบ้าน/ติดเตียง, การเข้าถึงที่หลบร้อน, อสส., ที่หลบร้อน, ศบส., รพ., ชุมชน", options: { color: C.text2, breakLine: true } },
+  { text: " ", options: { breakLine: true } },
+  { text: "สถานี 81 แห่ง ตามเกณฑ์ กทม.", options: { bold: true, color: C.text1, breakLine: true } },
+  { text: "คลิกสถานีเพื่อดูจำนวนวันระดับเหลือง/ส้ม/แดงต่อฤดูร้อน และระดับของวันล่าสุด", options: { color: C.text2, breakLine: true } },
+  { text: " ", options: { breakLine: true } },
+  { text: "ราสเตอร์จาก GEE 4 ชั้น", options: { bold: true, color: C.text1, breakLine: true } },
+  { text: "LST กลางวัน/คืน, NDVI, ผู้สูงอายุ 100 ม. — legend เปลี่ยนตามชั้นที่เปิด", options: { color: C.text2, breakLine: true } },
+  { text: " ", options: { breakLine: true } },
+  { text: "สิทธิ์: unlisted", options: { bold: true, color: C.text1, breakLine: true } },
+  { text: "เปิดได้เฉพาะผู้มีลิงก์ · ไม่มีข้อมูลรายบุคคล", options: { color: C.text2, breakLine: true } },
+  { text: " ", options: { breakLine: true } },
+  { text: "เปิดแผนที่", options: { bold: true, color: C.accent2, hyperlink: { url: MAP_URL, tooltip: "เปิดแผนที่บน GeoLibre" } } },
+], { x: 8.8, y: 1.35, w: W - M - 8.8, h: 4.9, fontSize: 14, margin: 0, isTextBox: true, valign: "top", objectName: name("mapinfo") });
+source(s, "เวอร์ชัน 7 (11 ต.ค. 2569) · อัปเดตโดยรัน NB08 → อัปโหลดเป็นเวอร์ชันใหม่ ลิงก์เดิม");
+s.addNotes("แผนที่ออนไลน์สำหรับทีมวิจัย สำนักอนามัย สำนักงานเขต และ อสส. เปิดผ่านเว็บได้ทันที ราสเตอร์ฝังในไฟล์จึงไม่หมดอายุ");
+
+// =====================================================================
+// LIMITATIONS & NEXT STEPS
+// =====================================================================
+sectionSlide("ข้อจำกัดและขั้นตอนถัดไป", "สิ่งที่ข้อมูลยังบอกไม่ได้ ข้อมูลที่ต้องขอ และงานต่อไป", "ข้อจำกัดและขั้นต่อไป");
+
+s = content("ข้อจำกัดและช่องว่างข้อมูล", "ข้อจำกัดและขั้นต่อไป");
+const lim = [
+  "ประชากรตามทะเบียนไม่รวมประชากรแฝง",
+  "ชั้น GIS ผู้ป่วยติดเตียงของ กทม. เปิดข้อมูลรายบุคคล — ใช้เฉพาะยอดรวม",
+  "สถานี ISD/GSOD หยุดที่ 24 ส.ค. 2025 · Air4Thai เก็บย้อนหลัง ~2 เดือน",
+  "Air4Thai/กทม. วัดเป็นจำนวนเต็ม หลายจุดอยู่ริมถนน",
+  "ระยะเข้าถึงเป็นเส้นตรง · HVI น้ำหนักเท่ากัน (ฉบับร่าง)",
+];
+const gap = [
+  "ผู้ป่วย/ผู้เสียชีวิตรายวัน ICD-10 T67, X30 (สปสช./รพ.)",
+  "ผู้สูงอายุอยู่ลำพัง (สำมะโน 2563, สสช.)",
+  "บัตรสวัสดิการแห่งรัฐรายเขต (กระทรวงการคลัง)",
+  "จุดเสี่ยงความร้อน 379 จุด และ HI รายวันของศูนย์ข้อมูลคุณภาพอากาศ กทม.",
+  "AWS กรมอุตุฯ และย้อนหลังสถานี กทม./คพ.",
+  "ทะเบียนเกษตรกรรายเขต · ไรเดอร์ (ไม่มีข้อมูลเปิด)",
+];
+[[lim, "ข้อจำกัด", C.accent1], [gap, "ข้อมูลที่ต้องขอ (13 รายการ)", C.accent2]].forEach((col, k) => {
+  const x = M + k * ((W - 2 * M) / 2 + 0.15), w = (W - 2 * M) / 2 - 0.15;
+  card(s, x, 1.35, w, 4.95);
+  s.addShape(pres.shapes.OVAL, { x: x + 0.3, y: 1.6, w: 0.45, h: 0.45, fill: { color: col[2] }, line: { color: col[2] }, objectName: name("dot") });
+  s.addText(col[1], { x: x + 0.95, y: 1.55, w: w - 1.2, h: 0.55, fontSize: 18, bold: true, color: C.text1, margin: 0, isTextBox: true, valign: "middle", objectName: name("colh") });
+  s.addText(col[0].map((t, i) => ({ text: t, options: { bullet: true, breakLine: i < col[0].length - 1, paraSpaceAfter: 14 } })), {
+    x: x + 0.3, y: 2.35, w: w - 0.6, h: 3.8, fontSize: 18, color: C.text2, margin: 0, isTextBox: true, valign: "top", objectName: name("colb") });
+});
+source(s, "รายการทั้งหมด: catalog/DATA_CATALOG.md (สถานะ “ต้องขอ” = ต้องทำหนังสือขอจากหน่วยงาน)");
+s.addNotes("ข้อจำกัดที่สำคัญที่สุดคือยังไม่มีข้อมูลผลลัพธ์สุขภาพรายวันที่สัมพันธ์กับความร้อน ซึ่งจำเป็นต่อการตั้งเกณฑ์เตือนภัยและตรวจสอบ HVI");
+
+s = pres.addSlide({ masterName: "CLOSING_DARK", sectionTitle: "ข้อจำกัดและขั้นต่อไป" });
+s.addText("ขั้นตอนถัดไป", { placeholder: "title" });
+const steps = [
+  ["หารือกับ กทม.", "สำนักอนามัย สำนักงานเขต ศบส. ในฐานะผู้ใช้งานวิจัย ตามข้อเสนอแนะ วช."],
+  ["ทำหนังสือขอข้อมูล", "จุดเสี่ยงความร้อน 379 จุด + HI ของศูนย์ข้อมูลคุณภาพอากาศ กทม., ผู้ป่วยจากความร้อนรายวัน, ผู้สูงอายุอยู่ลำพัง"],
+  ["คัดเลือก 12 ชุมชนใน 2–3 เขต", "จากเขต HVI สูงและรายชื่อตั้งต้น ร่วมกับเกณฑ์ความพร้อมของภาคี"],
+  ["ปรับ HVI และเกณฑ์เตือนภัย", "ใช้ 4 ระดับสีของ กทม. เป็นฐาน: สีส้ม/แดง + ระยะเวลาต่อเนื่อง + ความเปราะบางรายบุคคล"],
+  ["ดูแลข้อมูลต่อเนื่อง", "รัน NB05 ทุกเดือน (Air4Thai) แล้ว NB07 → NB08 → NB00 เพื่ออัปเดตตารางและแผนที่"],
+];
+steps.forEach((v, i) => {
+  const y = 1.45 + i * 0.98;
+  s.addShape(pres.shapes.OVAL, { x: M, y: y + 0.1, w: 0.6, h: 0.6, fill: { color: C.accent1 }, line: { color: C.accent1 }, objectName: name("stepdot") });
+  s.addText(String(i + 1), { x: M, y: y + 0.1, w: 0.6, h: 0.6, fontSize: 18, bold: true, color: C.background1, align: "center", valign: "middle", margin: 0, isTextBox: true, objectName: name("stepn") });
+  s.addText([{ text: v[0], options: { bold: true, color: C.background1, breakLine: true } }, { text: v[1], options: { color: C.background2 } }], {
+    x: M + 0.9, y, w: W - 2 * M - 0.9, h: 0.85, fontSize: 16, margin: 0, isTextBox: true, valign: "middle", objectName: name("stept") });
+});
+s.addText([
+  { text: "ข้อมูลและ notebook ทั้งหมด: ", options: { color: C.background2 } },
+  { text: "github.com/Navavit/Heat-Safe-BKK (private)", options: { color: C.accent3, hyperlink: { url: REPO_URL, tooltip: "repo Heat-Safe-BKK" } } },
+], { x: M, y: 6.45, w: 10, h: 0.4, fontSize: 13, margin: 0, isTextBox: true, objectName: name("repo") });
+s.addNotes("ขั้นตอนถัดไปเรียงตามลำดับความสำคัญ เริ่มจากการให้ กทม. มีส่วนร่วมตามข้อเสนอแนะของ วช.");
+
+pres.writeFile({ fileName: OUT }).then(async () => {
+  await applyTheme(OUT, THEME);
+  console.log("wrote", OUT);
+});
