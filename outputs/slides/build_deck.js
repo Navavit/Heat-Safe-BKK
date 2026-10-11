@@ -214,6 +214,63 @@ source(s, "รายการทั้งหมดพร้อมลิงก์
 s.addNotes("รวบรวม 66 แหล่ง ใช้แล้ว 35 แหล่ง (รวม 1 แหล่งที่ใช้เฉพาะยอดรวมเพื่อปกป้องข้อมูลส่วนบุคคล และเกณฑ์แจ้งเตือนภัยความร้อนของ กทม.) อีก 13 แหล่งต้องทำหนังสือขอ รวมจุดเสี่ยงความร้อน 379 จุดของ กทม. รายละเอียดทุกแหล่งอยู่ใน catalog");
 
 // =====================================================================
+// DATA FLOW
+// =====================================================================
+s = content("การไหลของข้อมูล: จากแหล่งข้อมูลสู่ผลลัพธ์", "บทนำ");
+const FL = { src: "F2F4F7", nb: "DCEBF3", mg: "FBE3D9", out: "E9E3F3", line: "8A94A6" };
+const colSrc = { x: M, w: 3.3 }, colNb = { x: 4.25, w: 2.6 }, colMg = { x: 7.55, w: 2.4 }, colOut = { x: 10.55, w: W - M - 10.55 };
+const row0 = 1.8, rstep = 0.78, rh = 0.62;
+[["แหล่งข้อมูล", colSrc], ["เตรียมข้อมูล (notebook)", colNb], ["รวม · วิเคราะห์ · เผยแพร่", colMg], ["ผลลัพธ์", colOut]].forEach((h) => {
+  s.addText(h[0], { x: h[1].x, y: 1.3, w: h[1].w, h: 0.4, fontSize: 14, bold: true, color: C.text1, margin: 0, isTextBox: true, valign: "middle", objectName: name("flh") });
+});
+function box(x, y, w, h, fill, title, sub) {
+  s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y, w, h, rectRadius: 0.08, fill: { color: fill }, line: { color: fill }, objectName: name("flbox") });
+  const runs = [{ text: title, options: { bold: true, color: C.text1, breakLine: !!sub } }];
+  if (sub) runs.push({ text: sub, options: { color: C.text2 } });
+  s.addText(runs, { x: x + 0.1, y, w: w - 0.2, h, fontSize: 12, margin: 0, isTextBox: true, valign: "middle", objectName: name("flt") });
+}
+function arrow(x1, y1, x2, y2) {
+  s.addShape(pres.shapes.LINE, { x: Math.min(x1, x2), y: Math.min(y1, y2), w: Math.abs(x2 - x1), h: Math.abs(y2 - y1),
+    flipV: y2 < y1, line: { color: FL.line, width: 1.25, endArrowType: "triangle" }, objectName: name("arrow") });
+}
+function seg(x1, y1, x2, y2) {
+  s.addShape(pres.shapes.LINE, { x: Math.min(x1, x2), y: Math.min(y1, y2), w: Math.abs(x2 - x1), h: Math.abs(y2 - y1),
+    line: { color: FL.line, width: 1.25 }, objectName: name("seg") });
+}
+const flowRows = [
+  ["GIS กทม.", "ขอบเขตเขต/แขวง · พื้นที่ ศบส. · ชุมชน", "NB01 ขอบเขต + รหัสร่วม", "dcode / scode"],
+  ["กรมการปกครอง", "ประชากรรายอายุ × เพศ 2559–2568", "NB02 ประชากรรายอายุ", "ตัวหารของทุกอัตรา"],
+  ["data.bangkok + GIS กทม.", "ติดบ้าน/ติดเตียง · คนพิการ · อสส. · ชุมชนแออัด", "NB03 กลุ่มเปราะบาง", "อัตราต่อประชากร"],
+  ["GIS กทม.", "ห้อง/จุดหลบร้อน · ศบส. · รพ. · ตู้น้ำ · สวน", "NB04 ที่หลบร้อน/การเข้าถึง", "ระยะจากชุมชน"],
+  ["ISD + GSOD · METAR · Air4Thai", "+ เกณฑ์เตือนภัย กทม./กรมอนามัย", "NB05 สถานี + Heat Index", "ระดับสีรายชั่วโมง/วัน"],
+  ["Google Earth Engine", "Landsat · MODIS · ERA5 · WorldPop", "NB06 ดาวเทียม (GEE)", "LST · NDVI · การสัมผัส"],
+];
+const busX = 7.2;
+flowRows.forEach((r, i) => {
+  const y = row0 + i * rstep, cy = y + rh / 2;
+  box(colSrc.x, y, colSrc.w, rh, FL.src, r[0], r[1]);
+  arrow(colSrc.x + colSrc.w, cy, colNb.x, cy);
+  box(colNb.x, y, colNb.w, rh, FL.nb, r[2], r[3]);
+  seg(colNb.x + colNb.w, cy, busX, cy);
+});
+seg(busX, row0 + rh / 2, busX, row0 + 5 * rstep + rh / 2);
+const mg = [["NB07 Baseline + HVI", "ดัชนี 3 มิติ · ชุมชนผู้สมัคร", 2.0], ["NB08 แผนที่ GeoLibre", "24 ชั้น + legend", 3.4], ["NB00 Catalog + ตารางสรุป", "66 แหล่ง · อัปเดต README", 4.8]];
+const outs = ["ตาราง baseline 50 เขต\nHVI · ชุมชนผู้สมัคร", "แผนที่ออนไลน์ (unlisted)\nลิงก์เดิม อัปเดตเป็นเวอร์ชัน", "Catalog + ตารางสรุป\nบน GitHub และ Excel"];
+mg.forEach((m, i) => {
+  const y = m[2], cy = y + 0.36;
+  arrow(busX, cy, colMg.x, cy);
+  box(colMg.x, y, colMg.w, 0.72, FL.mg, m[0], m[1]);
+  arrow(colMg.x + colMg.w, cy, colOut.x, cy);
+  const t = outs[i].split("\n");
+  box(colOut.x, y, colOut.w, 0.72, FL.out, t[0], t[1]);
+});
+arrow(colMg.x + colMg.w / 2, 2.72, colMg.x + colMg.w / 2, 3.4);
+box(colMg.x, 5.85, W - M - colMg.x, 0.55, FL.out, "GitHub: Navavit/Heat-Safe-BKK (private)", "notebook · ข้อมูลที่ประมวลผลแล้ว · รูป · แผนที่ · สไลด์ .pptx");
+arrow(colOut.x + colOut.w / 2, 5.52, colOut.x + colOut.w / 2, 5.85);
+source(s, "ลูกศรตามไฟล์ที่แต่ละ notebook อ่านจริง · NB01 ให้รหัสเขต/แขวงแก่ทุก NB · NB06 ใช้ข้อมูลสถานีจาก NB05 เทียบ ERA5 · ข้อมูลส่วนบุคคลไม่ออกจาก server ของ กทม.");
+s.addNotes("แหล่งข้อมูลแต่ละกลุ่มเข้า notebook เตรียมข้อมูลของตัวเอง (NB01–NB06) ทุกตัวใช้รหัสเขต/แขวงจาก NB01 และอัตราต่อประชากรใช้ตัวหารจาก NB02 จากนั้น NB07 รวมเป็นตาราง baseline และ HVI, NB08 สร้างแผนที่ออนไลน์, NB00 ทำ catalog และตารางสรุป ทุกอย่างเก็บใน GitHub แบบ private");
+
+// =====================================================================
 // METHODS
 // =====================================================================
 sectionSlide("วิธีคำนวณ", "สมการของตัวชี้วัดทุกตัว ข้อมูลที่ใช้ และแหล่งที่มา — ใช้อ้างอิงกับสไลด์ผลลัพธ์", "วิธีคำนวณ");

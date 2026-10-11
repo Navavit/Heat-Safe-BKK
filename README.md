@@ -18,6 +18,60 @@
 - เวอร์ชัน 7 · อัปเดตล่าสุด 2026-10-11 08:26 น. · อัปเดต: รัน [NB08](notebooks/NB08_geolibre_online_map.ipynb) → อัปโหลดเป็นเวอร์ชันใหม่ **ลิงก์เดิม**
 <!-- MAP_LINK_END -->
 
+## 🔀 การไหลของข้อมูล
+
+```mermaid
+flowchart LR
+  subgraph SRC["แหล่งข้อมูล"]
+    direction TB
+    S1["GIS กทม.<br/>ขอบเขต · ศบส. · ชุมชน"]
+    S2["กรมการปกครอง<br/>ประชากรรายอายุ 2559–2568"]
+    S3["data.bangkok + GIS กทม.<br/>ติดบ้าน/ติดเตียง · คนพิการ · อสส."]
+    S4["GIS กทม.<br/>ห้อง/จุดหลบร้อน · ศบส. · รพ."]
+    S5["ISD + GSOD · METAR · Air4Thai<br/>+ เกณฑ์เตือนภัย กทม./กรมอนามัย"]
+    S6["Google Earth Engine<br/>Landsat · MODIS · ERA5 · WorldPop"]
+  end
+  subgraph PREP["เตรียมข้อมูล (notebook)"]
+    direction TB
+    N1["NB01 ขอบเขต + รหัสร่วม"]
+    N2["NB02 ประชากรรายอายุ"]
+    N3["NB03 กลุ่มเปราะบาง"]
+    N4["NB04 ที่หลบร้อน/การเข้าถึง"]
+    N5["NB05 สถานี + Heat Index"]
+    N6["NB06 ดาวเทียม (GEE)"]
+  end
+  subgraph MERGE["รวม · วิเคราะห์ · เผยแพร่"]
+    direction TB
+    N7["NB07 Baseline + HVI"]
+    N8["NB08 แผนที่ GeoLibre"]
+    N0["NB00 Catalog + ตารางสรุป"]
+  end
+  subgraph OUT["ผลลัพธ์"]
+    direction TB
+    O1[("ตาราง baseline 50 เขต<br/>HVI · ชุมชนผู้สมัคร")]
+    O2["แผนที่ออนไลน์ (unlisted)"]
+    O3["Catalog · ตารางสรุป<br/>README · Excel"]
+    O4["สไลด์ .pptx"]
+  end
+  S1 --> N1
+  S2 --> N2
+  S3 --> N3
+  S4 --> N4
+  S5 --> N5
+  S6 --> N6
+  PREP --> N7
+  PREP --> N8
+  N7 --> N8
+  PREP -.-> N0
+  N7 -.-> N0
+  N7 --> O1
+  N8 --> O2
+  N0 --> O3
+  O1 & O2 & O3 --> O4
+```
+
+เส้นประ = NB00 อ่านผลลัพธ์ทุก notebook เพื่อทำ catalog/ตารางสรุป · ภายในกลุ่มเตรียมข้อมูล: **NB01** ให้รหัสเขต/แขวงแก่ทุก notebook, **NB02** ให้ตัวหารประชากรแก่ NB03/NB04, **NB06** ใช้ข้อมูลสถานีจาก **NB05** ตรวจสอบ ERA5 · NB07 ใช้ NB02–NB04 และ NB06 · NB08 ใช้ NB01, NB02, NB04–NB07 · ข้อมูลรายบุคคลไม่ถูกดึงออกจาก server ของ กทม.
+
 ## ตารางสรุปข้อมูล
 
 | ต้องการ | ไฟล์ |
