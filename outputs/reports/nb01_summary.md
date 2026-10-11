@@ -1,5 +1,5 @@
 # NB01 — Administrative boundaries & communities Summary
-Generated: 2026-10-10 18:55
+Generated: 2026-10-11 08:57
 
 ## What was done
 - ดึงขอบเขต 50 เขต / 180 แขวง / พื้นที่รับผิดชอบ ศบส. จาก ArcGIS REST ของ กทม. (simplify ~5 ม.)

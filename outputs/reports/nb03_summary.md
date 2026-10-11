@@ -1,5 +1,5 @@
 # NB03 — Vulnerable groups from BMA open data Summary
-Generated: 2026-10-10 18:55
+Generated: 2026-10-11 08:57
 
 ## What was done
 - โหลด 9 ชุดข้อมูลจาก data.bangkok.go.th + สรุปจำนวนฝั่ง server จากชั้น GIS ผู้ป่วยติดเตียง (ไม่ดึงรายบุคคล)

@@ -1,5 +1,5 @@
 # NB06 — GEE heat environment (2017–2026) Summary
-Generated: 2026-10-10 19:58
+Generated: 2026-10-11 09:01
 
 ## What was done
 - Landsat 8/9 LST+NDVI ฤดูร้อนรายปี, MODIS Aqua LST กลางวัน/คืน, ERA5-Land Tmax/Td → HI รายวันรายเขต

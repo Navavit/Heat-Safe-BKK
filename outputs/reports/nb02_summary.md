@@ -1,5 +1,5 @@
 # NB02 — Population by age (DOPA, 2016–2025) Summary
-Generated: 2026-10-10 18:55
+Generated: 2026-10-11 08:57
 
 ## What was done
 - โหลดไฟล์ประชากรรายอายุ DOPA เดือนธันวาคม ปี 2559–2568 (10 ไฟล์) แปลงเป็น long table ปี×พื้นที่×อายุ×เพศ

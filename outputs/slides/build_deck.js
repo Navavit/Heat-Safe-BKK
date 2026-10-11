@@ -8,11 +8,39 @@ const SCR = "/private/tmp/claude-501/-Users-gasza-Documents-Project-STIN-STIN-He
 const OUT = process.argv[2] || "deck.pptx";
 const MAP_URL = "https://web.geolibre.app/?url=https://share.geolibre.app/navavit/heat-safe-bangkok-baseline.geolibre.json&layout=viewer";
 const REPO_URL = "https://github.com/Navavit/Heat-Safe-BKK";
+const CATALOG = "/Users/gasza/Documents/Project/STIN/STIN Heat Safe 69/Baseline/catalog/data_catalog.csv";
+const GEE_CAT = "https://developers.google.com/earth-engine/datasets/catalog/";
+
+// อ่าน CSV (รองรับช่องที่มี "..." และ comma) → array of objects
+function readCsv(file) {
+  const txt = require("fs").readFileSync(file, "utf8").replace(/^﻿/, "");
+  const rows = []; let row = [], f = "", q = false;
+  for (let i = 0; i < txt.length; i++) {
+    const c = txt[i];
+    if (q) { if (c === '"' && txt[i + 1] === '"') { f += '"'; i++; } else if (c === '"') q = false; else f += c; }
+    else if (c === '"') q = true;
+    else if (c === ",") { row.push(f); f = ""; }
+    else if (c === "\n") { row.push(f.replace(/\r$/, "")); rows.push(row); row = []; f = ""; }
+    else f += c;
+  }
+  if (f || row.length) { row.push(f); rows.push(row); }
+  const head = rows.shift();
+  return rows.filter((r) => r.length === head.length).map((r) => Object.fromEntries(head.map((h, i) => [h, r[i]])));
+}
+// ลิงก์ต้นทาง — ตรรกะเดียวกับ src_url() ใน NB00
+function srcUrl(ref) {
+  if (ref.includes("/arcgis/rest/services/") && !ref.includes("?")) return ref + "?f=pjson";
+  if (ref.startsWith("http")) return ref;
+  if (/^[A-Za-z]+\/[\w/|.-]+$/.test(ref)) return GEE_CAT + ref.replace(/\|[\w.-]+/g, "").replace(/\//g, "_");
+  return "";
+}
+const MAP_VER = JSON.parse(require("fs").readFileSync(path.join(FIG, "../geolibre/share_links.json"), "utf8")).versionCount;
+const USED = readCsv(CATALOG).filter((r) => r.status.startsWith("✅"));
 
 const THEME = {
   name: "HEAT-SAFE Baseline",
-  headFontFace: "Tahoma",
-  bodyFontFace: "Tahoma",
+  headFontFace: "TH Sarabun New",
+  bodyFontFace: "TH Sarabun New",
   colors: {
     dk1: "1B2333", lt1: "FFFFFF", dk2: "3E4A5C", lt2: "F2F4F7",
     accent1: "E4572E", accent2: "2E86AB", accent3: "F2A541",
@@ -21,12 +49,36 @@ const THEME = {
   },
 };
 const HEX = THEME.colors;
-const EQ_FONT = "Tahoma";
+const EQ_FONT = "TH Sarabun New";
 // สีระดับเตือนภัยความร้อน กทม. (เขียว/เหลือง/ส้ม/แดง)
 const BMA = { green: "43A047", yellow: "FDD835", orange: "FB8C00", red: "D32F2F" };
 
 const pres = new pptxgen();
 pres.layout = "LAYOUT_WIDE"; // 13.333 x 7.5 in
+
+// TH Sarabun New ตัวเล็กกว่า Tahoma ที่ขนาด pt เดียวกัน → ขยายทุก fontSize ด้วย FS (ตำแหน่ง/กล่องคงเดิม)
+const FS = 1.4, FS_TABLE = 1.25;  // ตารางแน่น — ขยายน้อยกว่า เพราะ Sarabun ระยะบรรทัดสูง
+const _scaled = new WeakSet();
+function scaleFonts(o, f = FS) {
+  if (!o || typeof o !== "object" || _scaled.has(o)) return o;
+  _scaled.add(o);
+  for (const k of Object.keys(o)) {
+    if (/fontsize$/i.test(k) && typeof o[k] === "number") o[k] = Math.round(o[k] * f * 2) / 2;
+    else if (typeof o[k] === "object") scaleFonts(o[k], f);
+  }
+  return o;
+}
+const _defineMaster = pres.defineSlideMaster.bind(pres);
+pres.defineSlideMaster = (m) => _defineMaster(scaleFonts(m));
+const _addSlide = pres.addSlide.bind(pres);
+pres.addSlide = (...a) => {
+  const sl = _addSlide(...a);
+  for (const fn of ["addText", "addTable", "addChart", "addShape"]) {
+    const orig = sl[fn].bind(sl);
+    sl[fn] = (...args) => { args.forEach((a) => scaleFonts(a, fn === "addTable" ? FS_TABLE : FS)); return orig(...args); };
+  }
+  return sl;
+};
 pres.title = "HEAT-SAFE Bangkok — Baseline";
 pres.author = "ทีมวิจัย HEAT-SAFE Bangkok";
 pres.theme = { headFontFace: THEME.headFontFace, bodyFontFace: THEME.bodyFontFace };
@@ -75,10 +127,26 @@ pres.defineSlideMaster({
 let n = 0;
 const name = (s) => `${s}-${++n}`;
 
+// อัตราส่วนภาพจริงจาก header PNG (รูปจาก notebook เปลี่ยนขนาดได้ ไม่ต้องแก้ตัวเลขในสไลด์)
+function pngRatio(file) {
+  const b = require("fs").readFileSync(file);
+  return b.readUInt32BE(16) / b.readUInt32BE(20);
+}
+
 function fitImage(slide, file, ratio, x, y, w, h, alt) {
+  if (file.endsWith(".png")) ratio = pngRatio(file);
   let iw = w, ih = w / ratio;
   if (ih > h) { ih = h; iw = h * ratio; }
   slide.addImage({ path: file, x: x + (w - iw) / 2, y: y + (h - ih) / 2, w: iw, h: ih, altText: alt, objectName: name("img") });
+}
+
+// วางแผนที่แยกช่อง (outputs/figures/panels/{base}_{i}.png จาก viz.save) เป็นตาราง cols คอลัมน์
+function panelGrid(slide, base, n, cols, x, y, w, h, alt, gap = 0.12) {
+  const rows = Math.ceil(n / cols), cw = (w - gap * (cols - 1)) / cols, ch = (h - gap * (rows - 1)) / rows;
+  for (let i = 0; i < n; i++) {
+    const r = Math.floor(i / cols), c = i % cols;
+    fitImage(slide, path.join(FIG, "panels", `${base}_${i + 1}.png`), 1, x + c * (cw + gap), y + r * (ch + gap), cw, ch, `${alt} (${i + 1}/${n})`);
+  }
 }
 
 function card(slide, x, y, w, h, fill) {
@@ -88,14 +156,14 @@ function card(slide, x, y, w, h, fill) {
 function stat(slide, x, y, w, h, value, label, color, fill) {
   card(slide, x, y, w, h, fill);
   slide.addText(value, { x: x + 0.25, y: y + 0.18, w: w - 0.5, h: 0.75, fontSize: 32, bold: true, color: color || C.accent1, margin: 0, isTextBox: true, valign: "middle", objectName: name("statv") });
-  slide.addText(label, { x: x + 0.25, y: y + 0.95, w: w - 0.5, h: h - 1.1, fontSize: 14, color: C.text2, margin: 0, isTextBox: true, valign: "top", objectName: name("statl") });
+  slide.addText(label, { x: x + 0.25, y: y + 0.95, w: w - 0.5, h: h - 1.1, fontSize: 13, color: C.text2, margin: 0, isTextBox: true, valign: "top", objectName: name("statl") });
 }
 
 // compact card for narrow side columns: smaller value, two label lines
 function statC(slide, x, y, w, h, value, label, color) {
   card(slide, x, y, w, h);
   slide.addText(value, { x: x + 0.2, y: y + 0.1, w: w - 0.4, h: 0.5, fontSize: 24, bold: true, color: color || C.accent1, margin: 0, isTextBox: true, valign: "middle", objectName: name("statcv") });
-  slide.addText(label, { x: x + 0.2, y: y + 0.62, w: w - 0.4, h: h - 0.7, fontSize: 13, color: C.text2, margin: 0, isTextBox: true, valign: "top", objectName: name("statcl") });
+  slide.addText(label, { x: x + 0.2, y: y + 0.62, w: w - 0.4, h: h - 0.7, fontSize: 11, color: C.text2, margin: 0, isTextBox: true, valign: "top", objectName: name("statcl") });
 }
 
 function source(slide, text) {
@@ -226,7 +294,12 @@ const row0 = 1.8, rstep = 0.78, rh = 0.62;
 function box(x, y, w, h, fill, title, sub) {
   s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y, w, h, rectRadius: 0.08, fill: { color: fill }, line: { color: fill }, objectName: name("flbox") });
   const runs = [{ text: title, options: { bold: true, color: C.text1, breakLine: !!sub } }];
-  if (sub) runs.push({ text: sub, options: { color: C.text2 } });
+  if (Array.isArray(sub)) {  // [[label, url], ...] → ลิงก์คลิกได้ คั่นด้วย ·
+    sub.forEach((l, k) => {
+      if (k) runs.push({ text: " · ", options: { color: C.text2 } });
+      runs.push({ text: l[0], options: { color: C.accent2, fontSize: 10.5, hyperlink: { url: l[1], tooltip: l[1] } } });
+    });
+  } else if (sub) runs.push({ text: sub, options: { color: C.text2 } });
   s.addText(runs, { x: x + 0.1, y, w: w - 0.2, h, fontSize: 12, margin: 0, isTextBox: true, valign: "middle", objectName: name("flt") });
 }
 function arrow(x1, y1, x2, y2) {
@@ -237,13 +310,20 @@ function seg(x1, y1, x2, y2) {
   s.addShape(pres.shapes.LINE, { x: Math.min(x1, x2), y: Math.min(y1, y2), w: Math.abs(x2 - x1), h: Math.abs(y2 - y1),
     line: { color: FL.line, width: 1.25 }, objectName: name("seg") });
 }
+const GIS = "https://cpudgiportal.bangkok.go.th/portal/home/", DBKK = "https://data.bangkok.go.th/";
+const BMA_HEAT = USED.find((r) => r.id === "D01").ref;
 const flowRows = [
-  ["GIS กทม.", "ขอบเขตเขต/แขวง · พื้นที่ ศบส. · ชุมชน", "NB01 ขอบเขต + รหัสร่วม", "dcode / scode"],
-  ["กรมการปกครอง", "ประชากรรายอายุ × เพศ 2559–2568", "NB02 ประชากรรายอายุ", "ตัวหารของทุกอัตรา"],
-  ["data.bangkok + GIS กทม.", "ติดบ้าน/ติดเตียง · คนพิการ · อสส. · ชุมชนแออัด", "NB03 กลุ่มเปราะบาง", "อัตราต่อประชากร"],
-  ["GIS กทม.", "ห้อง/จุดหลบร้อน · ศบส. · รพ. · ตู้น้ำ · สวน", "NB04 ที่หลบร้อน/การเข้าถึง", "ระยะจากชุมชน"],
-  ["ISD + GSOD · METAR · Air4Thai", "+ เกณฑ์เตือนภัย กทม./กรมอนามัย", "NB05 สถานี + Heat Index", "ระดับสีรายชั่วโมง/วัน"],
-  ["Google Earth Engine", "Landsat · MODIS · ERA5 · WorldPop", "NB06 ดาวเทียม (GEE)", "LST · NDVI · การสัมผัส"],
+  ["ขอบเขต · พื้นที่ ศบส. · ชุมชน", [["GIS กทม.", GIS], ["data.bangkok", DBKK + "dataset/chumchon"]], "NB01 ขอบเขต + รหัสร่วม", "dcode / scode"],
+  ["ประชากรรายอายุ × เพศ 2559–2568", [["กรมการปกครอง", "https://stat.bora.dopa.go.th/new_stat/webPage/statByAgeMonth.php"]], "NB02 ประชากรรายอายุ", "ตัวหารของทุกอัตรา"],
+  ["ติดบ้าน/ติดเตียง · คนพิการ · อสส.", [["data.bangkok", DBKK], ["GIS กทม.", GIS]], "NB03 กลุ่มเปราะบาง", "อัตราต่อประชากร"],
+  ["ห้อง/จุดหลบร้อน · ศบส. · รพ. · ตู้น้ำ", [["GIS กทม.", GIS], ["data.bangkok", DBKK]], "NB04 ที่หลบร้อน/การเข้าถึง", "ระยะจากชุมชน"],
+  ["สถานีอากาศ + เกณฑ์เตือนภัย กทม.", [["GSOD", "https://www.ncei.noaa.gov/data/global-summary-of-the-day/access/"],
+    ["ISD", "https://www.ncei.noaa.gov/products/land-based-station/integrated-surface-database"],
+    ["METAR", "https://mesonet.agron.iastate.edu/request/download.phtml?network=TH__ASOS"],
+    ["Air4Thai", "http://air4thai.com/webV3/"], ["เกณฑ์", BMA_HEAT]], "NB05 สถานี + Heat Index", "ระดับสีรายชั่วโมง/วัน"],
+  ["ดาวเทียม · ประชากรกริด (GEE)", [["Landsat", GEE_CAT + "LANDSAT_LC09_C02_T1_L2"], ["MODIS", GEE_CAT + "MODIS_061_MYD11A1"],
+    ["ERA5", GEE_CAT + "ECMWF_ERA5_LAND_DAILY_AGGR"], ["DW", GEE_CAT + "GOOGLE_DYNAMICWORLD_V1"],
+    ["อาคาร", GEE_CAT + "GOOGLE_Research_open-buildings-temporal_v1"], ["WorldPop", GEE_CAT + "WorldPop_GP_100m_pop_age_sex"]], "NB06 ดาวเทียม (GEE)", "LST · NDVI · การสัมผัส"],
 ];
 const busX = 7.2;
 flowRows.forEach((r, i) => {
@@ -267,8 +347,34 @@ mg.forEach((m, i) => {
 arrow(colMg.x + colMg.w / 2, 2.72, colMg.x + colMg.w / 2, 3.4);
 box(colMg.x, 5.85, W - M - colMg.x, 0.55, FL.out, "GitHub: Navavit/Heat-Safe-BKK (private)", "notebook · ข้อมูลที่ประมวลผลแล้ว · รูป · แผนที่ · สไลด์ .pptx");
 arrow(colOut.x + colOut.w / 2, 5.52, colOut.x + colOut.w / 2, 5.85);
-source(s, "ลูกศรตามไฟล์ที่แต่ละ notebook อ่านจริง · NB01 ให้รหัสเขต/แขวงแก่ทุก NB · NB06 ใช้ข้อมูลสถานีจาก NB05 เทียบ ERA5 · ข้อมูลส่วนบุคคลไม่ออกจาก server ของ กทม.");
+source(s, "ข้อความสีฟ้าขีดเส้นใต้ = ลิงก์เว็บต้นทาง (รายชุดในหน้าถัดไป) · ลูกศรตามไฟล์ที่แต่ละ notebook อ่านจริง · NB01 ให้รหัสเขต/แขวงแก่ทุก NB · NB06 ใช้ข้อมูลสถานีจาก NB05 เทียบ ERA5 · ข้อมูลส่วนบุคคลไม่ออกจาก server ของ กทม.");
 s.addNotes("แหล่งข้อมูลแต่ละกลุ่มเข้า notebook เตรียมข้อมูลของตัวเอง (NB01–NB06) ทุกตัวใช้รหัสเขต/แขวงจาก NB01 และอัตราต่อประชากรใช้ตัวหารจาก NB02 จากนั้น NB07 รวมเป็นตาราง baseline และ HVI, NB08 สร้างแผนที่ออนไลน์, NB00 ทำ catalog และตารางสรุป ทุกอย่างเก็บใน GitHub แบบ private");
+
+// =====================================================================
+// SOURCE LINKS (จาก catalog — ใช้แล้วทุกชุด แยกตาม notebook)
+// =====================================================================
+s = content(`ลิงก์แหล่งข้อมูลต้นทาง: ${USED.length} ชุดที่ใช้ แยกตาม notebook`, "บทนำ");
+{
+  const byNb = {};
+  USED.forEach((r) => (byNb[r.notebook] = byNb[r.notebook] || []).push(r));
+  const cols = [["NB01", "NB02", "NB04"], ["NB03", "NB06"], ["NB05"]];
+  const cws = [3.3, 3.6, W - 2 * M - 0.4 - 6.9];  // คอลัมน์ NB05 กว้างสุด (ชื่อยาว)
+  cols.forEach((nbs, ci) => {
+    const cw = cws[ci], cx = M + cws.slice(0, ci).reduce((p, v) => p + v + 0.2, 0);
+    const runs = [];
+    nbs.forEach((nb, ni) => {
+      runs.push({ text: nb, options: { bold: true, color: C.text1, breakLine: true, paraSpaceBefore: ni ? 8 : 0 } });
+      (byNb[nb] || []).forEach((r) => {
+        const u = srcUrl(r.ref);
+        runs.push({ text: r.dataset, options: Object.assign({ color: u ? C.accent2 : C.text1, breakLine: true },
+          u ? { hyperlink: { url: u, tooltip: r.provider } } : {}) });
+      });
+    });
+    s.addText(runs, { x: cx, y: 1.35, w: cw, h: 5.05, fontSize: 10, margin: 0, isTextBox: true, valign: "top", objectName: name("links") });
+  });
+}
+source(s, "คลิกชื่อชุดข้อมูลเพื่อเปิดเว็บต้นทาง · ชั้นข้อมูล GIS กทม. ลิงก์ไปที่ metadata (?f=pjson) เพราะหน้า HTML ของ server ปิดอยู่ · GEE ลิงก์ไปหน้า Data Catalog · รายละเอียดเต็ม: catalog/DATA_CATALOG.md");
+s.addNotes("ทุกชุดข้อมูลที่ใช้ในการทำ baseline คลิกไปที่แหล่งต้นทางได้ รายการนี้อ่านจาก catalog/data_catalog.csv ตอนสร้างสไลด์ จึงตรงกับ catalog และ README เสมอ");
 
 // =====================================================================
 // METHODS
@@ -357,7 +463,7 @@ source(s, "ที่มา: กรมการปกครอง สถิติ
 s.addNotes("ผู้สูงอายุเพิ่มเกือบ 1 จุดเปอร์เซ็นต์ทุกปี ผู้สูงอายุ 80+ เพิ่มขึ้นกว่า 60% ขณะที่เด็กเล็กลดลง ดัชนีผู้สูงอายุ 213 หมายถึงผู้สูงอายุมากกว่าเด็กสองเท่า");
 
 s = content("เขตชั้นในสัดส่วนสูง เขตชานเมืองจำนวนมาก", "ประชากรและกลุ่มเปราะบาง");
-fitImage(s, path.join(FIG, "nb02_age_maps.png"), 1.425, M, 1.3, 7.7, 5.2, "แผนที่สี่ภาพ: สัดส่วนผู้สูงอายุ 60+, 80+, เด็ก 0–4 ปี และการเพิ่มขึ้นของผู้สูงอายุรายเขต");
+panelGrid(s, "nb02_age_maps", 4, 2, M, 1.3, 7.7, 5.2, "แผนที่สี่ภาพ: สัดส่วนผู้สูงอายุ 60+, 80+, เด็ก 0–4 ปี และการเพิ่มขึ้นของผู้สูงอายุรายเขต");
 [["สูงสุด: สัมพันธวงศ์ 37.5%", "เขตเมืองเก่าชั้นใน ผู้สูงอายุ 80+ ก็สูงสุดในกลุ่มนี้"],
  ["ต่ำสุด: หนองจอก 16.1%", "ชานเมืองตะวันออก — แต่มีเด็กเล็กสัดส่วนสูงสุด"],
  ["เพิ่มเร็วสุด: ฝั่งธนบุรี", "สัดส่วน 60+ เพิ่ม 9–11 จุด % ใน 10 ปี"],
@@ -380,7 +486,7 @@ source(s, "ที่มา: data.bangkok.go.th — กองการพยา�
 s.addNotes("ตัวเลขติดบ้าน/ติดเตียงใกล้เคียงกับทะเบียน Home Health Care ของ กทม. (4,692/4,627) ซึ่งใช้เฉพาะยอดรวมเพราะชั้นข้อมูลต้นทางมีข้อมูลรายบุคคล ไรเดอร์และเกษตรกรไม่มีข้อมูลเปิดระดับเขต");
 
 s = content("แผนที่กลุ่มเปราะบางรายเขต", "ประชากรและกลุ่มเปราะบาง");
-fitImage(s, path.join(FIG, "nb03_vulnerability_maps.png"), 2.152, M, 1.3, W - 2 * M, 5.1, "แผนที่หกภาพ: ติดบ้านติดเตียงต่อผู้สูงอายุ, คนพิการ, เสี่ยงความดัน, อสส. ต่อผู้สูงอายุ, ประชากรชุมชนแออัด, ผู้ค้าหาบเร่");
+panelGrid(s, "nb03_vulnerability_maps", 6, 3, M, 1.3, W - 2 * M, 5.1, "แผนที่หกภาพ: ติดบ้านติดเตียงต่อผู้สูงอายุ, คนพิการ, เสี่ยงความดัน, อสส. ต่อผู้สูงอายุ, ประชากรชุมชนแออัด, ผู้ค้าหาบเร่");
 source(s, "ที่มา: NB03 · ตัวหาร: ประชากร 2568 (กรมการปกครอง) · สมการ: วิธีคำนวณ ①");
 s.addNotes("เขตชานเมืองตะวันออกมี อสส. ต่อผู้สูงอายุสูง ส่วนเขตชั้นในต่ำ ซึ่งเป็นข้อจำกัดด้านกำลังคนของระบบเยี่ยมบ้าน");
 
@@ -389,14 +495,18 @@ s.addNotes("เขตชานเมืองตะวันออกมี อ�
 // =====================================================================
 sectionSlide("ภัยความร้อนและสภาพแวดล้อม", "สถานีตรวจอากาศทุกเครือข่าย และข้อมูลดาวเทียมจาก Google Earth Engine", "ภัยความร้อน");
 
-s = content("สถานีตรวจอากาศที่เข้าถึงได้ 81 สถานี", "ภัยความร้อน");
+// ตัวเลขสถานีอ่านจาก station_inventory.csv (NB05: ใน กทม. + ห่างเขต ≤ 10 กม. + สถานีอ้างอิงชานเมือง)
+const INV = readCsv(path.join(FIG, "../../data/processed/station_inventory.csv"));
+const stN = (pred) => [INV.filter(pred).length, INV.filter((r) => pred(r) && r.measures_temp_rh === "True").length].map(String);
+const ST_TOTAL = INV.length, ST_IN = INV.filter((r) => r.in_bangkok === "True").length;
+s = content(`สถานีตรวจอากาศใน กทม. และรอบเขต ${ST_TOTAL} สถานี`, "ภัยความร้อน");
 const stRows = [
   ["เครือข่าย", "สถานี", "มี T+RH", "ช่วงข้อมูล"],
-  ["NOAA ISD + GSOD (TMD)", "9", "8", "2016 – 24 ส.ค. 2025"],
-  ["METAR ดอนเมือง/สุวรรณภูมิ", "2", "2", "2016 – ปัจจุบัน"],
-  ["กทม. (สำนักสิ่งแวดล้อม) via Air4Thai", "48", "46", "~2 เดือนล่าสุด"],
-  ["Air4Thai (คพ.)", "22", "10", "~2 เดือนล่าสุด"],
-  ["รวม", "81", "66", "ใน กทม. 67 สถานี"],
+  ["NOAA ISD + GSOD (TMD)", ...stN((r) => r.network.startsWith("NOAA")), "2016 – 24 ส.ค. 2025"],
+  ["METAR ดอนเมือง/สุวรรณภูมิ", ...stN((r) => r.network.startsWith("METAR")), "2016 – ปัจจุบัน"],
+  ["กทม. (สำนักสิ่งแวดล้อม) via Air4Thai", ...stN((r) => r.network.startsWith("กทม.")), "~2 เดือนล่าสุด"],
+  ["Air4Thai (คพ.)", ...stN((r) => r.network.startsWith("Air4Thai")), "~2 เดือนล่าสุด"],
+  ["รวม", ...stN(() => true), `ใน กทม. ${ST_IN} สถานี`],
 ];
 s.addTable(stRows.map((r, i) => r.map((t, j) => ({ text: t, options: {
   bold: i === 0 || i === 5, color: i === 0 ? HEX.lt1 : HEX.dk1, fill: { color: i === 0 ? HEX.dk1 : i === 5 ? HEX.lt2 : HEX.lt1 },
@@ -410,8 +520,8 @@ s.addText([
   { text: "ยังเข้าถึงไม่ได้: ", options: { bold: true, color: C.text1 } },
   { text: "สถานีอัตโนมัติ (AWS) ของกรมอุตุฯ และข้อมูลย้อนหลังเครือข่าย กทม. ก่อน ส.ค. 2026 — ต้องทำหนังสือขอ", options: { color: C.text2 } },
 ], { x: M, y: 5.0, w: 6.9, h: 1.4, fontSize: 14, margin: 0, isTextBox: true, valign: "top", objectName: name("stnote") });
-fitImage(s, path.join(FIG, "nb05_station_networks_map.png"), 0.939, 7.9, 1.3, W - M - 7.9, 5.2, "แผนที่ตำแหน่งสถานีตรวจอากาศ 81 สถานี แยกสีตามเครือข่าย");
-source(s, "ที่มา: NOAA NCEI (ISD/GSOD), Iowa Environmental Mesonet, Air4Thai (NB05)");
+fitImage(s, path.join(FIG, "nb05_station_networks_map.png"), 0.939, 7.9, 1.3, W - M - 7.9, 5.2, `แผนที่ตำแหน่งสถานีตรวจอากาศ ${ST_TOTAL} สถานี แยกสีตามเครือข่าย`);
+source(s, "เฉพาะสถานีใน กทม. หรือห่างเส้นเขตไม่เกิน 10 กม. + ปทุมธานี สกษ. (สถานีอ้างอิงชานเมือง) · ที่มา: NOAA NCEI (ISD/GSOD), Iowa Environmental Mesonet, Air4Thai (NB05)");
 s.addNotes("เครือข่ายหลักของกรมอุตุฯ มีเพียง 4 สถานีใน กทม. เครือข่ายของ กทม. ผ่าน Air4Thai หนาแน่นที่สุด แต่ API เก็บย้อนหลังแค่ 2 เดือน จึงต้องรันเก็บสะสมเดือนละครั้ง");
 
 s = content("ระดับเตือนภัย กทม.: สีส้มเกินครึ่งฤดูร้อน", "ภัยความร้อน");
@@ -453,7 +563,7 @@ source(s, "ที่มา: METAR ดอนเมือง (Iowa Mesonet) ฤด
 s.addNotes("แต่ละชั่วโมงจัดระดับตามเกณฑ์ กทม. จาก Heat Index รายชั่วโมง ช่วงบ่าย 13–16 น. มีโอกาสถึงระดับส้มมากที่สุด ห้องคลายร้อนที่เปิด 11–15 น. จึงปิดก่อนช่วงร้อนจัดจะจบหนึ่งชั่วโมง ข้อมูลใช้สถานีดอนเมืองเพราะเป็นสถานีเดียวที่มีรายชั่วโมงครบทุกปีถึง 2026");
 
 s = content("อุณหภูมิพื้นผิวจากดาวเทียม: เหนือร้อนกลางวัน ใจกลางร้อนกลางคืน", "ภัยความร้อน");
-fitImage(s, path.join(FIG, "nb06_gee_district_maps.png"), 2.082, M, 1.3, 8.9, 4.3, "แผนที่หกภาพจาก Google Earth Engine: LST กลางวัน, LST กลางคืน, NDVI, สิ่งปลูกสร้าง, LST ถ่วงผู้สูงอายุ, สัดส่วนผู้สูงอายุในพิกเซลร้อน");
+panelGrid(s, "nb06_gee_district_maps", 6, 3, M, 1.3, 8.9, 4.3, "แผนที่หกภาพจาก Google Earth Engine: LST กลางวัน, LST กลางคืน, NDVI, สิ่งปลูกสร้าง, LST ถ่วงผู้สูงอายุ, สัดส่วนผู้สูงอายุในพิกเซลร้อน");
 const gx = 9.75, gw2 = W - M - gx;
 [["38.3–45.6 °C", "LST กลางวันเฉลี่ยรายเขต (Landsat)"], ["24.5–26.4 °C", "LST กลางคืนรายเขต (MODIS 01:30)"], ["15.1%", "ผู้สูงอายุในพิกเซล LST ≥ 45.9 °C"]].forEach((v, i) => {
   statC(s, gx, 1.35 + i * 1.45, gw2, 1.3, v[0], v[1], C.accent1);
@@ -473,27 +583,20 @@ const aw = (W - 2 * M - 3 * 0.25) / 4;
 [["313 + 279", "ห้องหลบร้อน + จุดหลบร้อน 2569"], ["9.7 ที่", "ความจุต่อผู้สูงอายุ 1,000 คน"], ["35.6%", "ชุมชนมีที่หลบร้อนใน 500 ม. (67% ใน 1 กม.)"], ["1,832 ม.", "ระยะมัธยฐานชุมชน → ศบส."]].forEach((v, i) => {
   stat(s, M + i * (aw + 0.25), 1.35, aw, 1.75, v[0], v[1], i < 3 ? C.accent2 : C.accent1);
 });
-fitImage(s, path.join(FIG, "nb04_access_maps.png"), 4.424, M, 3.3, W - 2 * M, 2.95, "แผนที่สามภาพ: ร้อยละชุมชนที่มีที่หลบร้อนในระยะ 500 เมตร, ความจุต่อผู้สูงอายุ, พื้นที่สีเขียวต่อคน");
+panelGrid(s, "nb04_access_maps", 3, 3, M, 3.3, W - 2 * M, 2.95, "แผนที่สามภาพ: ร้อยละชุมชนที่มีที่หลบร้อนในระยะ 500 เมตร, ความจุต่อผู้สูงอายุ, พื้นที่สีเขียวต่อคน");
 source(s, "ที่มา: GIS กทม. (Cool_500m, Rest_500m), สำนักอนามัย, data.bangkok.go.th (NB04) · ระยะเส้นตรง · สมการ: วิธีคำนวณ ④");
 s.addNotes("ส่วนใหญ่เปิดเฉพาะวันราชการหรือบางวันในเดือนเมษายน และระยะเป็นเส้นตรง การเข้าถึงจริงต่ำกว่านี้ ผู้ติดบ้านติดเตียงใช้ที่หลบร้อนไม่ได้ จึงต้องพึ่งการเยี่ยมบ้านและเตือนรายบุคคล");
 
-s = content("HVI ฉบับร่าง: 5 เขตที่เปราะบางที่สุด", "การปรับตัวและ HVI");
-fitImage(s, path.join(FIG, "nb07_hvi_maps.png"), 6.103, M, 1.3, W - 2 * M, 2.0, "แผนที่สี่ภาพ: คะแนนภัย/การสัมผัส, ความไว, การขาดศักยภาพปรับตัว และ HVI รวม");
-const top5 = [["1", "บางซื่อ"], ["2", "บางกอกน้อย"], ["3", "ดุสิต"], ["4", "สายไหม"], ["5", "บางพลัด"]];
-const tw = (W - 2 * M - 4 * 0.2) / 5;
-top5.forEach((v, i) => {
-  const x = M + i * (tw + 0.2), y = 3.6;
-  card(s, x, y, tw, 1.3);
-  s.addShape(pres.shapes.OVAL, { x: x + 0.15, y: y + 0.42, w: 0.46, h: 0.46, fill: { color: C.accent4 }, line: { color: C.accent4 }, objectName: name("rk") });
-  s.addText(v[0], { x: x + 0.15, y: y + 0.42, w: 0.46, h: 0.46, fontSize: 15, bold: true, color: C.background1, align: "center", valign: "middle", margin: 0, isTextBox: true, objectName: name("rkn") });
-  s.addText(v[1], { x: x + 0.7, y: y + 0.2, w: tw - 0.75, h: 0.9, fontSize: 17, bold: true, color: C.text1, valign: "middle", margin: 0, isTextBox: true, objectName: name("rkd") });
-});
+s = content("HVI ฉบับร่าง: 10 เขตที่เปราะบางที่สุด", "การปรับตัวและ HVI");
+fitImage(s, path.join(FIG, "nb07_hvi_top10.png"), 1, M, 1.25, 9.3, 4.45, "แผนที่ HVI 5 ระดับ ระดับละ 10 เขต พร้อมหมุดอันดับและรายชื่อ 10 เขตที่เปราะบางที่สุด");
+s.addText("ส่วนประกอบ 3 มิติ", { x: 10.1, y: 1.25, w: W - M - 10.1, h: 0.35, fontSize: 13, bold: true, color: C.text1, margin: 0, isTextBox: true, objectName: name("domh") });
+panelGrid(s, "nb07_hvi_maps", 3, 1, 10.1, 1.6, W - M - 10.1, 4.1, "แผนที่คะแนนภัย/การสัมผัส ความไว และการขาดศักยภาพปรับตัว", 0.08);
 s.addText([
   { text: "ทดสอบตัดตัวชี้วัดออกทีละตัว (17 รอบ): ", options: { bold: true, color: C.text1 } },
   { text: "10 อันดับแรกคงเดิมเฉลี่ย 8.5 เขต (ต่ำสุด 7) ตัวชี้วัดที่กระทบอันดับมากที่สุดคือ NDVI", options: { color: C.text2, breakLine: true } },
   { text: "ฉบับร่างเพื่อหารือ: ", options: { bold: true, color: C.text1 } },
   { text: "น้ำหนักเท่ากันทุกมิติ ควรกำหนดน้ำหนักร่วมกับทีม/ผู้ทรงคุณวุฒิ และตรวจกับข้อมูลผู้ป่วยจากความร้อน", options: { color: C.text2 } },
-], { x: M, y: 5.15, w: W - 2 * M, h: 1.2, fontSize: 14, margin: 0, isTextBox: true, valign: "top", objectName: name("hvinote") });
+], { x: M, y: 5.8, w: W - 2 * M, h: 0.7, fontSize: 12, margin: 0, isTextBox: true, valign: "top", objectName: name("hvinote") });
 source(s, "ที่มา: NB07 — รวม 17 ตัวชี้วัดจาก NB02–NB06 · สมการ: วิธีคำนวณ ④");
 s.addNotes("HVI รวมสามมิติ เขตอันดับต้นเป็นกลุ่มเมืองชั้นในฝั่งตะวันตก–เหนือ (บางซื่อ ดุสิต บางพลัด บางกอกน้อย) และเขตชานเมืองเหนือที่ร้อนจัด (สายไหม)");
 
@@ -524,7 +627,7 @@ s.addText([
   { text: "24 ชั้นข้อมูล", options: { bold: true, color: C.text1, breakLine: true } },
   { text: "HVI, ผู้สูงอายุ (เขต/แขวง), ติดบ้าน/ติดเตียง, การเข้าถึงที่หลบร้อน, อสส., ที่หลบร้อน, ศบส., รพ., ชุมชน", options: { color: C.text2, breakLine: true } },
   { text: " ", options: { breakLine: true } },
-  { text: "สถานี 81 แห่ง ตามเกณฑ์ กทม.", options: { bold: true, color: C.text1, breakLine: true } },
+  { text: `สถานี ${ST_TOTAL} แห่ง ตามเกณฑ์ กทม.`, options: { bold: true, color: C.text1, breakLine: true } },
   { text: "คลิกสถานีเพื่อดูจำนวนวันระดับเหลือง/ส้ม/แดงต่อฤดูร้อน และระดับของวันล่าสุด", options: { color: C.text2, breakLine: true } },
   { text: " ", options: { breakLine: true } },
   { text: "ราสเตอร์จาก GEE 4 ชั้น", options: { bold: true, color: C.text1, breakLine: true } },
@@ -535,7 +638,7 @@ s.addText([
   { text: " ", options: { breakLine: true } },
   { text: "เปิดแผนที่", options: { bold: true, color: C.accent2, hyperlink: { url: MAP_URL, tooltip: "เปิดแผนที่บน GeoLibre" } } },
 ], { x: 8.8, y: 1.35, w: W - M - 8.8, h: 4.9, fontSize: 14, margin: 0, isTextBox: true, valign: "top", objectName: name("mapinfo") });
-source(s, "เวอร์ชัน 7 (11 ต.ค. 2569) · อัปเดตโดยรัน NB08 → อัปโหลดเป็นเวอร์ชันใหม่ ลิงก์เดิม");
+source(s, `เวอร์ชัน ${MAP_VER} (11 ต.ค. 2569) · อัปเดตโดยรัน NB08 → อัปโหลดเป็นเวอร์ชันใหม่ ลิงก์เดิม`);
 s.addNotes("แผนที่ออนไลน์สำหรับทีมวิจัย สำนักอนามัย สำนักงานเขต และ อสส. เปิดผ่านเว็บได้ทันที ราสเตอร์ฝังในไฟล์จึงไม่หมดอายุ");
 
 // =====================================================================
@@ -565,7 +668,7 @@ const gap = [
   s.addShape(pres.shapes.OVAL, { x: x + 0.3, y: 1.6, w: 0.45, h: 0.45, fill: { color: col[2] }, line: { color: col[2] }, objectName: name("dot") });
   s.addText(col[1], { x: x + 0.95, y: 1.55, w: w - 1.2, h: 0.55, fontSize: 18, bold: true, color: C.text1, margin: 0, isTextBox: true, valign: "middle", objectName: name("colh") });
   s.addText(col[0].map((t, i) => ({ text: t, options: { bullet: true, breakLine: i < col[0].length - 1, paraSpaceAfter: 14 } })), {
-    x: x + 0.3, y: 2.35, w: w - 0.6, h: 3.8, fontSize: 18, color: C.text2, margin: 0, isTextBox: true, valign: "top", objectName: name("colb") });
+    x: x + 0.3, y: 2.35, w: w - 0.6, h: 3.8, fontSize: 15, color: C.text2, margin: 0, isTextBox: true, valign: "top", objectName: name("colb") });
 });
 source(s, "รายการทั้งหมด: catalog/DATA_CATALOG.md (สถานะ “ต้องขอ” = ต้องทำหนังสือขอจากหน่วยงาน)");
 s.addNotes("ข้อจำกัดที่สำคัญที่สุดคือยังไม่มีข้อมูลผลลัพธ์สุขภาพรายวันที่สัมพันธ์กับความร้อน ซึ่งจำเป็นต่อการตั้งเกณฑ์เตือนภัยและตรวจสอบ HVI");
@@ -594,5 +697,15 @@ s.addNotes("ขั้นตอนถัดไปเรียงตามลำ�
 
 pres.writeFile({ fileName: OUT }).then(async () => {
   await applyTheme(OUT, THEME);
+  // ภาษาไทยเป็น complex script → ต้องตั้งฟอนต์ cs และ script="Thai" ของ theme ด้วย (ค่าเดิม Angsana/Cordia New)
+  const JSZip = require("jszip"), fs = require("fs");
+  const zip = await JSZip.loadAsync(fs.readFileSync(OUT));
+  for (const f of Object.keys(zip.files).filter((f) => /^ppt\/theme\/theme\d+\.xml$/.test(f))) {
+    const x = (await zip.file(f).async("string"))
+      .replace(/<a:cs typeface="[^"]*"\/>/g, `<a:cs typeface="${THEME.bodyFontFace}"/>`)
+      .replace(/script="Thai" typeface="[^"]*"/g, `script="Thai" typeface="${THEME.bodyFontFace}"`);
+    zip.file(f, x);
+  }
+  fs.writeFileSync(OUT, await zip.generateAsync({ type: "nodebuffer", compression: "DEFLATE" }));
   console.log("wrote", OUT);
 });
