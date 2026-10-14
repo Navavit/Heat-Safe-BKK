@@ -1,6 +1,6 @@
 # บัญชีรายการข้อมูล (Data Catalog) — HEAT-SAFE Bangkok Baseline
 
-สร้างอัตโนมัติจาก `notebooks/NB00_data_catalog.ipynb` เมื่อ 2026-10-14 12:25 · 67 รายการ · ขอบเขต กทม. ย้อนหลังไม่เกิน 10 ปี
+สร้างอัตโนมัติจาก `notebooks/NB00_data_catalog.ipynb` เมื่อ 2026-10-14 12:54 · 67 รายการ · ขอบเขต กทม. ย้อนหลังไม่เกิน 10 ปี
 
 สถานะ: ✅ ใช้แล้ว · 🟡 เปิดแต่ยังไม่ใช้ · 📥 ดาวน์โหลดเอง · 📨 ต้องขอจากหน่วยงาน · ❌ ไม่มีข้อมูลเปิด
 
@@ -26,7 +26,7 @@
 | D16 | [LST กลางวัน/กลางคืน (MODIS Aqua)](https://developers.google.com/earth-engine/datasets/catalog/MODIS_061_MYD11A1) | ทุกกลุ่ม | NASA | 1 กม. | 2017–2026 | รายวัน | ✅ ใช้แล้ว | NB06 | LST_Day_1km (13:30), LST_Night_1km (01:30) → °C | ความร้อนกลางคืน = ตัวชี้วัดการฟื้นตัวของร่างกาย |
 | D17 | [Tmax/Td → Heat Index (ERA5-Land)](https://developers.google.com/earth-engine/datasets/catalog/ECMWF_ERA5_LAND_DAILY_AGGR) | ทุกกลุ่ม | ECMWF/Copernicus | ~9 กม. → เขต | 2017–2026 | รายวัน | ✅ ใช้แล้ว | NB06 | temperature_2m_max, temperature_2m_min, dewpoint_temperature_2m (K → °C) → Heat Index | ต่อฤดูร้อน 2026 ที่ ISD ไม่มี |
 | D18 | [ดัชนีพืชพรรณ H3 ของ กทม.](https://cpudgiportal.bangkok.go.th/arcgis/rest/services/Hosted/NDVI/FeatureServer/0?f=pjson) | ทุกกลุ่ม | กทม. | H3 hexagon | 2025 | - | 🟡 เปิดแต่ยังไม่ใช้ |  |  | ใช้เทียบกับ NDVI จาก GEE |
-| D67 | [ความสูงชั้นผสมอากาศ + ลม → ดัชนีการระบายอากาศ (ERA5)](https://developers.google.com/earth-engine/datasets/catalog/ECMWF_ERA5_HOURLY) | ทุกกลุ่ม | ECMWF/Copernicus | ~28 กม. → ระดับเมือง | 2016–2026 | รายชั่วโมง | ✅ ใช้แล้ว | NB06 | boundary_layer_height · u/v ลมที่ 10 ม., 100 ม., 850 hPa รายชั่วโมง → VI | VI = ความสูงชั้นผสม × ลมในชั้นผสม (m²/s); แยกรายเขตไม่ได้ |
+| D67 | [ERA5 รายชั่วโมง: ชั้นผสมอากาศ ลม แดด เมฆ ฝน ความชื้น → VI, UTCI, WBGT](https://developers.google.com/earth-engine/datasets/catalog/ECMWF_ERA5_HOURLY) | ทุกกลุ่ม | ECMWF/Copernicus | ~28 กม. → ระดับเมือง | 2016–2026 | รายชั่วโมง | ✅ ใช้แล้ว | NB06 | boundary_layer_height · u/v ลมที่ 10 ม., 100 ม., 850 hPa → VI · temperature_2m, dewpoint_temperature_2m, skin_temperature · surface_solar_radiation_downwards, surface_net_solar_radiation, total_sky_direct_solar_radiation_at_surface, surface_thermal_radiation_downwards, surface_net_thermal_radiation → MRT, UTCI, WBGT · total_cloud_cover, total_precipitation | VI = ความสูงชั้นผสม × ลม; MRT/UTCI/WBGT ด้วย thermofeel (ECMWF); แยกรายเขตไม่ได้ |
 
 ## สภาพแวดล้อมเมือง
 

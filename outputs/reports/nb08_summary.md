@@ -1,5 +1,5 @@
 # NB08 — GeoLibre online map Summary
-Generated: 2026-10-14 11:25
+Generated: 2026-10-14 12:54
 
 ## What was done
 - สร้างโปรเจกต์ GeoLibre 28 ชั้น (choropleth เขต/แขวง + จุดทรัพยากร/ชุมชน/สถานี) พร้อม popup ภาษาไทยและแดชบอร์ด 4 กราฟ
@@ -13,7 +13,7 @@ Generated: 2026-10-14 11:25
 | รวมชั้น GEE | ใช่ |
 | ชั้นราสเตอร์ GEE (ภาพฝัง) | 7: LST กลางวัน ฤดูร้อน 2022–2026 (Landsat 30 ม.), NDVI ฤดูร้อน 2022–2026 (Landsat 30 ม.), ผู้สูงอายุ 60+ ต่อพิกเซล 100 ม. (WorldPop 2020), LST กลางคืน ฤดูร้อน (MODIS 1 กม.), พื้นที่หน้าตัดรับลมฤดูร้อน λf (100 ม.; สูง = ระบายอากาศไม่ดี), สัดส่วนพื้นที่หลังคาอาคาร λp (Open Buildings 2023, 100 ม.), ความสูงอาคารเฉลี่ย (Open Buildings 2023, 100 ม.) |
 | legend | panel bottom-right (อัตโนมัติ + ราสเตอร์ 7) |
-| สถานะเผยแพร่ | https://web.geolibre.app/?url=https://share.geolibre.app/navavit/heat-safe-bangkok-baseline.geolibre.json&layout=viewer |
+| สถานะเผยแพร่ | ยังไม่เผยแพร่ |
 
 ## Notable observations
 - ราสเตอร์จาก GEE ฝังเป็นภาพ PNG แบ่งชั้นสี (ไม่ใช่ COG) จึงดูค่าพิกเซลไม่ได้ ใช้ดูรูปแบบเชิงพื้นที่ — ค่าที่ใช้วิเคราะห์อยู่ในตาราง NB06
@@ -24,7 +24,6 @@ Generated: 2026-10-14 11:25
 ## Outputs produced
 - outputs/geolibre/heatsafe-bangkok-baseline.geolibre.json
 - outputs/geolibre/heatsafe_baseline_preview.html
-- outputs/geolibre/share_links.json
 
 ## Recommended next steps
 - ตั้ง GEOLIBRE_SHARE_TOKEN + publish=True เพื่อเผยแพร่

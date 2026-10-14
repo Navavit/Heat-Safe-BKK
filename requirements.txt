@@ -18,3 +18,4 @@ rasterio
 earthengine-api
 geemap
 geolibre[all]
+thermofeel==2.3.0

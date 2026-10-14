@@ -1,6 +1,6 @@
 # ตารางสรุปข้อมูลผลลัพธ์ (Data Summary) — HEAT-SAFE Bangkok Baseline
 
-สร้างอัตโนมัติจาก `notebooks/NB00_data_catalog.ipynb` เมื่อ 2026-10-14 12:25
+สร้างอัตโนมัติจาก `notebooks/NB00_data_catalog.ipynb` เมื่อ 2026-10-14 12:54
 
 ## ตัวเลขสำคัญ
 
@@ -79,8 +79,10 @@
 | `data/processed/gee_subdistrict_annual.csv` | NB06 | แขวง × ปี | 1,800 | 8 | year: 2017 – 2026 | LST Landsat, NDVI, LST MODIS กลางวัน/คืน ฤดูร้อนรายปี |
 | `data/processed/gee_subdistrict_static.csv` | NB06 | แขวง | 180 | 20 |  | LST/NDVI ล่าสุด, Dynamic World, อาคาร, WorldPop, การสัมผัสความร้อนของผู้สูงอายุ |
 | `data/processed/gee_subdistrict_ventilation.csv` | NB06 | แขวง | 180 | 11 |  | การระบายอากาศของเมือง: λp, λf ตามทิศลม, ความสูงอาคาร, z0, zd |
-| `data/processed/ventilation_daily_city.csv` | NB06 | วัน (เมือง) | 3,934 | 12 | date: 2016-01-01 – 2026-10-08 | VI รายวัน: เฉลี่ย บ่าย กลางคืน + ระดับเตือนภัย กทม. ของวัน (ดอนเมือง) |
-| `data/processed/ventilation_hourly_city.parquet` | NB06 | ชั่วโมง (เมือง) | 94,390 | 13 | time: 2016-01-01 – 2026-10-08 | ERA5 ความสูงชั้นผสม ลม 10/100 ม./850 hPa และดัชนีการระบายอากาศ VI รายชั่วโมง |
+| `data/processed/heat_stress_daily_city.csv` | NB06 | วัน (เมือง) | 3,935 | 18 | date: 2016-01-01 – 2026-10-09 | สรุปรายวัน: UTCI/WBGT/HI สูงสุด ชั่วโมงเกินเกณฑ์ แดด เมฆ ฝน + HI ดอนเมือง |
+| `data/processed/heat_stress_hourly_city.parquet` | NB06 | ชั่วโมง (เมือง) | 94,391 | 19 | time: 2016-01-01 – 2026-10-09 | ERA5: อุณหภูมิ ความชื้น HI รังสีดวงอาทิตย์/คลื่นยาว เมฆ ฝน → MRT, UTCI, WBGT รายชั่วโมง |
+| `data/processed/ventilation_daily_city.csv` | NB06 | วัน (เมือง) | 3,935 | 12 | date: 2016-01-01 – 2026-10-09 | VI รายวัน: เฉลี่ย บ่าย กลางคืน + ระดับเตือนภัย กทม. ของวัน (ดอนเมือง) |
+| `data/processed/ventilation_hourly_city.parquet` | NB06 | ชั่วโมง (เมือง) | 94,391 | 13 | time: 2016-01-01 – 2026-10-09 | ERA5 ความสูงชั้นผสม ลม 10/100 ม./850 hPa และดัชนีการระบายอากาศ VI รายชั่วโมง |
 | `data/processed/baseline_data_dictionary.csv` | NB07 | - | 92 | 6 |  | คำอธิบาย หน่วย แหล่ง ปี ของทุกคอลัมน์ใน baseline |
 | `data/processed/baseline_district.csv` | NB07 | เขต | 50 | 98 |  | ตาราง baseline รวมทุกตัวชี้วัด + HVI |
 | `data/processed/baseline_district.gpkg [baseline_district]` | NB07 | เขต | 50 | 98 |  | เหมือน baseline_district.csv พร้อมขอบเขต |
