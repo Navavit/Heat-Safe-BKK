@@ -1,0 +1,7 @@
+{
+  "name": "heatsafe-baseline-deck",
+  "private": true,
+  "description": "สร้างสไลด์ HEAT-SAFE Bangkok Baseline (.pptx) จากผลของ notebook",
+  "scripts": { "build": "node build_deck.js" },
+  "dependencies": { "pptxgenjs": "3.12.0" }
+}

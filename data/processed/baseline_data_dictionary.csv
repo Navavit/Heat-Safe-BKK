@@ -58,6 +58,13 @@ dw_trees,สัดส่วนต้นไม้,0–1,GEE Dynamic World,2025,Tr
 bldg_height,ความสูงอาคารเฉลี่ย,ม.,GEE Open Buildings 2.5D,2023,True
 lst_pop60_weighted,LST ถ่วงน้ำหนักด้วยผู้สูงอายุ,°C,GEE Landsat × WorldPop,2022–2026 / 2020,True
 pct_pop60_in_hot,% ผู้สูงอายุในพิกเซล LST ≥ P90,%,GEE Landsat × WorldPop,2022–2026 / 2020,True
+lambda_p,สัดส่วนพื้นที่หลังคาอาคาร λp,0–1,GEE Open Buildings 2.5D (4 ม.),2023,True
+lf_hot,ดัชนีพื้นที่หน้าตัดรับลม λf ถ่วงทิศลมฤดูร้อน (สูง = ระบายอากาศไม่ดี),ม²/ม²,GEE Open Buildings × ลม METAR (NB05),2023 / 2016–2026,True
+lf_ns,λf สำหรับลมแนวเหนือ–ใต้,ม²/ม²,GEE Open Buildings 2.5D,2023,True
+lf_ew,λf สำหรับลมแนวตะวันออก–ตะวันตก,ม²/ม²,GEE Open Buildings 2.5D,2023,True
+bldg_h_mean,ความสูงเฉลี่ยของอาคาร (เฉพาะพื้นที่อาคาร),ม.,GEE Open Buildings 2.5D,2023,True
+zd,ความสูงระนาบแทนที่ zd (Macdonald 1998),ม.,คำนวณ,2023,True
+z0,ความขรุขระของพื้นผิว z0 (Macdonald 1998; สูง = ลมถูกหน่วงมาก),ม.,คำนวณ,2023,True
 dname_en,(ดูใน notebook ต้นทาง),,,,True
 age0_14,(ดูใน notebook ต้นทาง),,,,True
 age15_59,(ดูใน notebook ต้นทาง),,,,True

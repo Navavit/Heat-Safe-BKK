@@ -1,6 +1,6 @@
 # ตารางสรุปข้อมูลผลลัพธ์ (Data Summary) — HEAT-SAFE Bangkok Baseline
 
-สร้างอัตโนมัติจาก `notebooks/NB00_data_catalog.ipynb` เมื่อ 2026-10-11 09:01
+สร้างอัตโนมัติจาก `notebooks/NB00_data_catalog.ipynb` เมื่อ 2026-10-14 11:53
 
 ## ตัวเลขสำคัญ
 
@@ -34,6 +34,7 @@
 
 | ไฟล์ | NB | หน่วย | แถว | คอลัมน์ | ช่วงเวลา | คำอธิบาย |
 |---|---|---|---|---|---|---|
+| `data/processed/hvi_scenario_ventilation.csv` |  |  | 50 | 7 |  |  |
 | `data/processed/bkk_admin.gpkg [communities]` | NB01 | เขต/แขวง/ศบส./ชุมชน | 2,017 | 5 |  | ขอบเขตการปกครอง พื้นที่รับผิดชอบ ศบส. จุดชุมชน ชุมชนไม่จดทะเบียน |
 | `data/processed/bkk_admin.gpkg [communities_unregistered]` | NB01 | เขต/แขวง/ศบส./ชุมชน | 331 | 7 |  | ขอบเขตการปกครอง พื้นที่รับผิดชอบ ศบส. จุดชุมชน ชุมชนไม่จดทะเบียน |
 | `data/processed/bkk_admin.gpkg [districts]` | NB01 | เขต/แขวง/ศบส./ชุมชน | 50 | 4 |  | ขอบเขตการปกครอง พื้นที่รับผิดชอบ ศบส. จุดชุมชน ชุมชนไม่จดทะเบียน |
@@ -60,20 +61,25 @@
 | `data/processed/resources.gpkg [water]` | NB04 | จุด | 207 | 6 |  | ห้อง/จุดหลบร้อน, ศบส., รพ., ตู้น้ำดื่ม, สวนสาธารณะ |
 | `data/processed/gsod_daily.parquet` | NB05 | สถานี × วัน | 20,967 | 6 | date: 2016-01-01 – 2025-08-24 | Tmax/Tmin/Tmean/จุดน้ำค้าง รายวัน GSOD (เทอร์โมมิเตอร์) ของสถานี ISD |
 | `data/processed/heatwave_events.csv` | NB05 | เหตุการณ์ | 57 | 8 |  | คลื่นความร้อน (Tmax ≥ P95 ฤดูร้อน ติดกัน ≥ 3 วัน) ทุกสถานีที่มีข้อมูล 10 ปี |
-| `data/processed/station_daily.parquet` | NB05 | สถานี × วัน | 32,911 | 16 | date: 2016-01-01 – 2026-10-11 | Tmax/Tmin รายวัน (สถานี ISD ใช้ GSOD) + HI สูงสุดจากค่ารายชั่วโมง |
+| `data/processed/station_daily.parquet` | NB05 | สถานี × วัน | 33,049 | 17 | date: 2016-01-01 – 2026-10-14 | Tmax/Tmin รายวัน (สถานี ISD ใช้ GSOD) + HI สูงสุดจากค่ารายชั่วโมง |
 | `data/processed/station_hotseason.csv` | NB05 | สถานี × ฤดูร้อน | 72 | 14 | year: 2016 – 2026 | ตัวชี้วัดฤดูร้อนจาก HI รายชั่วโมง |
-| `data/processed/station_hourly.parquet` | NB05 | สถานี × ชั่วโมง | 836,316 | 9 | time: 2016-01-01 – 2026-10-11 | อุณหภูมิ ความชื้น จุดน้ำค้าง HI (PM2.5 สำหรับ Air4Thai) |
+| `data/processed/station_hourly.parquet` | NB05 | สถานี × ชั่วโมง | 841,568 | 11 | time: 2016-01-01 – 2026-10-14 | อุณหภูมิ ความชื้น จุดน้ำค้าง HI (PM2.5 สำหรับ Air4Thai) |
 | `data/processed/station_inventory.csv` | NB05 | สถานี | 76 | 20 | first: 2016-01-01 – 2026-08-01 | บัญชีสถานีทุกเครือข่าย: พิกัด เขต ช่วงข้อมูล วัด T+RH หรือไม่ |
 | `data/processed/station_inventory.gpkg [station_inventory]` | NB05 | สถานี | 76 | 20 |  | เหมือน station_inventory.csv พร้อมพิกัด |
 | `data/processed/station_trends.csv` | NB05 | สถานี × ตัวแปร | 28 | 7 |  | แนวโน้ม Theil–Sen ต่อทศวรรษ ของตัวชี้วัดฤดูร้อน |
+| `data/processed/station_wind_hotseason.csv` | NB05 | สถานี | 8 | 9 |  | ลมฤดูร้อน: ความเร็วเฉลี่ย บ่าย กลางคืน % ลมสงบ ทิศหลัก |
+| `data/processed/wind_sectors_hotseason.csv` | NB05 | สถานี × ทิศ | 64 | 3 |  | ความถี่ทิศลม 8 ทิศ ฤดูร้อน |
 | `data/processed/era5_hotseason_daily.csv` | NB06 | เขต × วัน | 46,000 | 6 | date: 2017-03-01 – 2026-05-31 | ERA5-Land Tmax/Tmin/จุดน้ำค้าง/HI ฤดูร้อน 2017–2026 |
 | `data/processed/gee_community.csv` | NB06 | ชุมชน (รัศมี 250 ม.) | 2,016 | 11 |  | LST/NDVI/สิ่งปลูกสร้าง/ความสูงอาคาร/LST กลางคืน รอบชุมชน |
-| `data/processed/gee_district_summary.csv` | NB06 | เขต | 50 | 17 |  | สรุปตัวชี้วัด GEE ระดับเขต |
+| `data/processed/gee_district_summary.csv` | NB06 | เขต | 50 | 24 |  | สรุปตัวชี้วัด GEE ระดับเขต |
 | `data/processed/gee_subdistrict_annual.csv` | NB06 | แขวง × ปี | 1,800 | 8 | year: 2017 – 2026 | LST Landsat, NDVI, LST MODIS กลางวัน/คืน ฤดูร้อนรายปี |
 | `data/processed/gee_subdistrict_static.csv` | NB06 | แขวง | 180 | 20 |  | LST/NDVI ล่าสุด, Dynamic World, อาคาร, WorldPop, การสัมผัสความร้อนของผู้สูงอายุ |
-| `data/processed/baseline_data_dictionary.csv` | NB07 | - | 85 | 6 |  | คำอธิบาย หน่วย แหล่ง ปี ของทุกคอลัมน์ใน baseline |
-| `data/processed/baseline_district.csv` | NB07 | เขต | 50 | 91 |  | ตาราง baseline รวมทุกตัวชี้วัด + HVI |
-| `data/processed/baseline_district.gpkg [baseline_district]` | NB07 | เขต | 50 | 91 |  | เหมือน baseline_district.csv พร้อมขอบเขต |
+| `data/processed/gee_subdistrict_ventilation.csv` | NB06 | แขวง | 180 | 11 |  | การระบายอากาศของเมือง: λp, λf ตามทิศลม, ความสูงอาคาร, z0, zd |
+| `data/processed/ventilation_daily_city.csv` | NB06 | วัน (เมือง) | 3,934 | 12 | date: 2016-01-01 – 2026-10-08 | VI รายวัน: เฉลี่ย บ่าย กลางคืน + ระดับเตือนภัย กทม. ของวัน (ดอนเมือง) |
+| `data/processed/ventilation_hourly_city.parquet` | NB06 | ชั่วโมง (เมือง) | 94,390 | 13 | time: 2016-01-01 – 2026-10-08 | ERA5 ความสูงชั้นผสม ลม 10/100 ม./850 hPa และดัชนีการระบายอากาศ VI รายชั่วโมง |
+| `data/processed/baseline_data_dictionary.csv` | NB07 | - | 92 | 6 |  | คำอธิบาย หน่วย แหล่ง ปี ของทุกคอลัมน์ใน baseline |
+| `data/processed/baseline_district.csv` | NB07 | เขต | 50 | 98 |  | ตาราง baseline รวมทุกตัวชี้วัด + HVI |
+| `data/processed/baseline_district.gpkg [baseline_district]` | NB07 | เขต | 50 | 98 |  | เหมือน baseline_district.csv พร้อมขอบเขต |
 | `data/processed/candidate_communities.csv` | NB07 | ชุมชน | 50 | 12 |  | ชุมชนผู้สมัคร (ร่าง) ใน 10 เขต HVI สูงสุด |
 | `data/processed/hvi_district.csv` | NB07 | เขต | 50 | 8 |  | คะแนน HVI รายมิติ อันดับ และเสถียรภาพ |
 | `data/processed/hvi_indicators_used.csv` | NB07 | - | 17 | 3 |  | ตัวชี้วัดและทิศทางที่ใช้ใน HVI |

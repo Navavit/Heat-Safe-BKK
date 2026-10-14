@@ -1,14 +1,19 @@
-// HEAT-SAFE Bangkok — Baseline deck (Thai). Build: node build_deck.js <out.pptx>
+// HEAT-SAFE Bangkok — Baseline deck (Thai)
+// Build: cd outputs/slides && npm ci && node build_deck.js [out.pptx]   (run_pipeline.py ทำให้อัตโนมัติ)
 const path = require("path");
+const fs = require("fs");
 const pptxgen = require("pptxgenjs");
-const { applyTheme } = require(process.env.APPLY_THEME);
+const { applyTheme } = require(process.env.APPLY_THEME || "./lib/apply_theme.js");
 
-const FIG = "/Users/gasza/Documents/Project/STIN/STIN Heat Safe 69/Baseline/outputs/figures";
-const SCR = "/private/tmp/claude-501/-Users-gasza-Documents-Project-STIN-STIN-Heat-Safe-69/ec022397-e371-4db8-8869-62305a757cba/scratchpad";
-const OUT = process.argv[2] || "deck.pptx";
+const ROOT = path.resolve(__dirname, "../..");                       // Baseline/
+const FIG = path.join(ROOT, "outputs/figures");
+const DATA = path.join(ROOT, "data/processed");
+const VERSION = fs.readFileSync(path.join(ROOT, "VERSION"), "utf8").trim();
+const BUILD_DATE = new Date().toLocaleDateString("th-TH", { day: "numeric", month: "long", year: "numeric" });
+const OUT = process.argv[2] || path.join(__dirname, "HEAT-SAFE_Bangkok_Baseline.pptx");
 const MAP_URL = "https://web.geolibre.app/?url=https://share.geolibre.app/navavit/heat-safe-bangkok-baseline.geolibre.json&layout=viewer";
 const REPO_URL = "https://github.com/Navavit/Heat-Safe-BKK";
-const CATALOG = "/Users/gasza/Documents/Project/STIN/STIN Heat Safe 69/Baseline/catalog/data_catalog.csv";
+const CATALOG = path.join(ROOT, "catalog/data_catalog.csv");
 const GEE_CAT = "https://developers.google.com/earth-engine/datasets/catalog/";
 
 // อ่าน CSV (รองรับช่องที่มี "..." และ comma) → array of objects
@@ -34,7 +39,13 @@ function srcUrl(ref) {
   if (/^[A-Za-z]+\/[\w/|.-]+$/.test(ref)) return GEE_CAT + ref.replace(/\|[\w.-]+/g, "").replace(/\//g, "_");
   return "";
 }
-const MAP_VER = JSON.parse(require("fs").readFileSync(path.join(FIG, "../geolibre/share_links.json"), "utf8")).versionCount;
+const SHARE = JSON.parse(require("fs").readFileSync(path.join(FIG, "../geolibre/share_links.json"), "utf8"));
+const MAP_VER = SHARE.versionCount;
+const MAP_DATE = new Date(SHARE.updatedAt).toLocaleDateString("th-TH", { day: "numeric", month: "short", year: "numeric" });
+const CAT_ALL = readCsv(CATALOG);
+const catN = (pre) => CAT_ALL.filter((r) => r.status.startsWith(pre)).length;
+const GL = JSON.parse(fs.readFileSync(path.join(ROOT, "outputs/geolibre/heatsafe-bangkok-baseline.geolibre.json"), "utf8"));
+const GL_LAYERS = GL.layers.length, GL_RASTERS = GL.layers.filter((l) => l.type === "image").length;
 const USED = readCsv(CATALOG).filter((r) => r.status.startsWith("✅"));
 
 const THEME = {
@@ -208,9 +219,9 @@ pres.addSection({ title: "บทนำ" });
 let s = pres.addSlide({ masterName: "TITLE_DARK", sectionTitle: "บทนำ" });
 s.addText("HEAT-SAFE Bangkok", { placeholder: "title" });
 s.addText("ข้อมูลตั้งต้น (Baseline) ความเสี่ยงต่อสุขภาพจากความร้อน กรุงเทพมหานคร", { placeholder: "body" });
-s.addText("โครงการวิจัย วช. ปีงบประมาณ 2570 · รหัส 4895180\nข้อมูล ณ 10 ตุลาคม 2569", {
+s.addText(`โครงการวิจัย วช. ปีงบประมาณ 2570 · รหัส 4895180\nเวอร์ชัน ${VERSION} · ข้อมูล ณ ${BUILD_DATE}`, {
   x: M, y: 5.4, w: 6.6, h: 0.9, fontSize: 14, color: C.accent5, margin: 0, isTextBox: true, objectName: name("meta") });
-fitImage(s, path.join(SCR, "lst.png"), 2430 / 1944, 7.4, 0.9, 5.4, 5.6, "แผนที่อุณหภูมิพื้นผิวกลางวันฤดูร้อน กรุงเทพมหานคร จาก Landsat");
+fitImage(s, path.join(FIG, "nb06_lst_raster_transparent.png"), 1, 7.4, 0.9, 5.4, 5.6, "แผนที่อุณหภูมิพื้นผิวกลางวันฤดูร้อน กรุงเทพมหานคร จาก Landsat");
 s.addText("อุณหภูมิพื้นผิวกลางวัน ฤดูร้อน 2022–2026 (Landsat 30 ม.)", {
   x: 7.4, y: 6.55, w: 5.4, h: 0.35, fontSize: 11, color: C.accent5, align: "center", margin: 0, isTextBox: true, objectName: name("cap") });
 s.addNotes("แนะนำชุดข้อมูล baseline ของโครงการ HEAT-SAFE Bangkok ซึ่งรวบรวมจากข้อมูลเปิดของไทยและ Google Earth Engine ย้อนหลังไม่เกิน 10 ปี ขอบเขต กทม. ภาพด้านขวาคืออุณหภูมิพื้นผิวกลางวันฤดูร้อนจาก Landsat");
@@ -257,8 +268,8 @@ s.addNotes("ขอบเขตคือ กทม. ทั้ง 50 เขต 180
 // =====================================================================
 // 3. Data sources (native chart)
 // =====================================================================
-s = content("แหล่งข้อมูล: 66 รายการ ใช้แล้ว 35", "บทนำ");
-s.addChart(pres.charts.BAR, [{ name: "ชุดข้อมูล", labels: ["ใช้แล้ว", "เปิดแต่ยังไม่ใช้", "ต้องขอจากหน่วยงาน", "ดาวน์โหลดเอง", "ไม่มีข้อมูลเปิด"], values: [35, 12, 13, 5, 1] }], {
+s = content(`แหล่งข้อมูล: ${CAT_ALL.length} รายการ ใช้แล้ว ${catN("✅")}`, "บทนำ");
+s.addChart(pres.charts.BAR, [{ name: "ชุดข้อมูล", labels: ["ใช้แล้ว", "เปิดแต่ยังไม่ใช้", "ต้องขอจากหน่วยงาน", "ดาวน์โหลดเอง", "ไม่มีข้อมูลเปิด"], values: [catN("✅"), catN("🟡"), catN("📨"), catN("📥"), catN("❌")] }], {
   x: M, y: 1.4, w: 5.6, h: 4.9, barDir: "bar", chartColors: [HEX.accent2], showValue: true, dataLabelPosition: "outEnd",
   dataLabelFontSize: 14, dataLabelColor: HEX.dk1, dataLabelFontFace: "+mn-lt",
   catAxisLabelFontSize: 14, catAxisLabelColor: HEX.dk2, catAxisLabelFontFace: "+mn-lt", catAxisOrientation: "maxMin",
@@ -279,7 +290,7 @@ srcRows.forEach((r, i) => {
     x: 6.7, y, w: W - M - 6.7, h: 0.75, fontSize: 14, margin: 0, isTextBox: true, valign: "top", objectName: name("srcrow") });
 });
 source(s, "รายการทั้งหมดพร้อมลิงก์: catalog/DATA_CATALOG.md · catalog/data_catalog.xlsx ใน repo Heat-Safe-BKK");
-s.addNotes("รวบรวม 66 แหล่ง ใช้แล้ว 35 แหล่ง (รวม 1 แหล่งที่ใช้เฉพาะยอดรวมเพื่อปกป้องข้อมูลส่วนบุคคล และเกณฑ์แจ้งเตือนภัยความร้อนของ กทม.) อีก 13 แหล่งต้องทำหนังสือขอ รวมจุดเสี่ยงความร้อน 379 จุดของ กทม. รายละเอียดทุกแหล่งอยู่ใน catalog");
+s.addNotes(`รวบรวม ${CAT_ALL.length} แหล่ง ใช้แล้ว ${catN("✅")} แหล่ง (รวม 1 แหล่งที่ใช้เฉพาะยอดรวมเพื่อปกป้องข้อมูลส่วนบุคคล และเกณฑ์แจ้งเตือนภัยความร้อนของ กทม.) อีก ${catN("📨")} แหล่งต้องทำหนังสือขอ รวมจุดเสี่ยงความร้อน 379 จุดของ กทม. รายละเอียดทุกแหล่งอยู่ใน catalog`);
 
 // =====================================================================
 // DATA FLOW
@@ -320,10 +331,10 @@ const flowRows = [
   ["สถานีอากาศ + เกณฑ์เตือนภัย กทม.", [["GSOD", "https://www.ncei.noaa.gov/data/global-summary-of-the-day/access/"],
     ["ISD", "https://www.ncei.noaa.gov/products/land-based-station/integrated-surface-database"],
     ["METAR", "https://mesonet.agron.iastate.edu/request/download.phtml?network=TH__ASOS"],
-    ["Air4Thai", "http://air4thai.com/webV3/"], ["เกณฑ์", BMA_HEAT]], "NB05 สถานี + Heat Index", "ระดับสีรายชั่วโมง/วัน"],
+    ["Air4Thai", "http://air4thai.com/webV3/"], ["เกณฑ์", BMA_HEAT]], "NB05 สถานี + Heat Index", "ระดับสีรายชั่วโมง/วัน · ลม"],
   ["ดาวเทียม · ประชากรกริด (GEE)", [["Landsat", GEE_CAT + "LANDSAT_LC09_C02_T1_L2"], ["MODIS", GEE_CAT + "MODIS_061_MYD11A1"],
-    ["ERA5", GEE_CAT + "ECMWF_ERA5_LAND_DAILY_AGGR"], ["DW", GEE_CAT + "GOOGLE_DYNAMICWORLD_V1"],
-    ["อาคาร", GEE_CAT + "GOOGLE_Research_open-buildings-temporal_v1"], ["WorldPop", GEE_CAT + "WorldPop_GP_100m_pop_age_sex"]], "NB06 ดาวเทียม (GEE)", "LST · NDVI · การสัมผัส"],
+    ["ERA5", GEE_CAT + "ECMWF_ERA5_HOURLY"], ["DW", GEE_CAT + "GOOGLE_DYNAMICWORLD_V1"],
+    ["อาคาร", GEE_CAT + "GOOGLE_Research_open-buildings-temporal_v1"], ["WorldPop", GEE_CAT + "WorldPop_GP_100m_pop_age_sex"]], "NB06 ดาวเทียม (GEE)", "LST · NDVI · การระบายอากาศ"],
 ];
 const busX = 7.2;
 flowRows.forEach((r, i) => {
@@ -334,7 +345,7 @@ flowRows.forEach((r, i) => {
   seg(colNb.x + colNb.w, cy, busX, cy);
 });
 seg(busX, row0 + rh / 2, busX, row0 + 5 * rstep + rh / 2);
-const mg = [["NB07 Baseline + HVI", "ดัชนี 3 มิติ · ชุมชนผู้สมัคร", 2.0], ["NB08 แผนที่ GeoLibre", "24 ชั้น + legend", 3.4], ["NB00 Catalog + ตารางสรุป", "66 แหล่ง · อัปเดต README", 4.8]];
+const mg = [["NB07 Baseline + HVI", "ดัชนี 3 มิติ · ชุมชนผู้สมัคร", 2.0], ["NB08 แผนที่ GeoLibre", `${GL_LAYERS} ชั้น + legend`, 3.4], ["NB00 Catalog + ตารางสรุป", `${CAT_ALL.length} แหล่ง · อัปเดต README`, 4.8]];
 const outs = ["ตาราง baseline 50 เขต\nHVI · ชุมชนผู้สมัคร", "แผนที่ออนไลน์ (unlisted)\nลิงก์เดิม อัปเดตเป็นเวอร์ชัน", "Catalog + ตารางสรุป\nบน GitHub และ Excel"];
 mg.forEach((m, i) => {
   const y = m[2], cy = y + 0.36;
@@ -351,13 +362,54 @@ source(s, "ข้อความสีฟ้าขีดเส้นใต้ = 
 s.addNotes("แหล่งข้อมูลแต่ละกลุ่มเข้า notebook เตรียมข้อมูลของตัวเอง (NB01–NB06) ทุกตัวใช้รหัสเขต/แขวงจาก NB01 และอัตราต่อประชากรใช้ตัวหารจาก NB02 จากนั้น NB07 รวมเป็นตาราง baseline และ HVI, NB08 สร้างแผนที่ออนไลน์, NB00 ทำ catalog และตารางสรุป ทุกอย่างเก็บใน GitHub แบบ private");
 
 // =====================================================================
+// SYSTEM SEQUENCE (run_pipeline.py)
+// =====================================================================
+s = content(`ลำดับการทำงานของระบบ (v${VERSION}): คำสั่งเดียวจนออกเวอร์ชัน`, "บทนำ");
+{
+  const st = [
+    ["1", "collect", "NB01–NB05", "ดึงข้อมูลต้นทาง\n+ เตรียมข้อมูล", "F2F4F7"],
+    ["2", "gee", "NB06", "ดาวเทียม · ERA5\n· การระบายอากาศ", "F2F4F7"],
+    ["3", "baseline", "NB07", "ตาราง 50 เขต\n+ HVI", "DCEBF3"],
+    ["4", "map", "NB08", "GeoLibre\nเวอร์ชันใหม่", "DCEBF3"],
+    ["5", "catalog", "NB00", "catalog · README\n· Excel", "DCEBF3"],
+    ["6", "slides", "build_deck.js", "สไลด์ .pptx", "FBE3D9"],
+    ["7", "check", "—", "ลบ widget\nตรวจความลับ", "FBE3D9"],
+    ["8", "release", "git · gh", "VERSION · tag\n· GitHub release", "E9E3F3"],
+  ];
+  const n = st.length, gap = 0.12, bw = (W - 2 * M - gap * (n - 1)) / n, y0 = 1.45, bh = 2.25;
+  st.forEach((v, i) => {
+    const x = M + i * (bw + gap);
+    s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y: y0, w: bw, h: bh, rectRadius: 0.08, fill: { color: v[4] }, line: { color: v[4] }, objectName: name("stg") });
+    s.addShape(pres.shapes.OVAL, { x: x + bw / 2 - 0.22, y: y0 + 0.15, w: 0.44, h: 0.44, fill: { color: C.accent1 }, line: { color: C.accent1 }, objectName: name("stgn") });
+    s.addText(v[0], { x: x + bw / 2 - 0.22, y: y0 + 0.15, w: 0.44, h: 0.44, fontSize: 13, bold: true, color: C.background1, align: "center", valign: "middle", margin: 0, isTextBox: true, objectName: name("stgnt") });
+    s.addText([{ text: v[1], options: { bold: true, color: C.text1, breakLine: true } }, { text: v[2], options: { color: C.accent2, breakLine: true } },
+      { text: v[3], options: { color: C.text2 } }], { x: x + 0.05, y: y0 + 0.65, w: bw - 0.1, h: bh - 0.75, fontSize: 11, align: "center", valign: "top", margin: 0, isTextBox: true, objectName: name("stgt") });
+    if (i < n - 1) s.addShape(pres.shapes.RIGHT_ARROW, { x: x + bw - 0.02, y: y0 + bh / 2 - 0.1, w: gap + 0.04, h: 0.2, fill: { color: "8A94A6" }, line: { color: "8A94A6" }, objectName: name("stga") });
+  });
+  const cmds = [
+    ["ทุกเดือน", "python run_pipeline.py", "อัปเดตข้อมูลทั้งหมด (Air4Thai เก็บย้อนหลังแค่ ~2 เดือน) · แผนที่ขึ้นเวอร์ชันใหม่ลิงก์เดิม"],
+    ["ออกเวอร์ชัน", "python run_pipeline.py --version X.Y.Z", "เขียน CHANGELOG ก่อน → commit + tag vX.Y.Z → push → GitHub release แนบสไลด์"],
+    ["บางส่วน", "--from baseline · --only slides · --no-publish", "เริ่มกลางทาง / ทำขั้นเดียว / ไม่อัปโหลดแผนที่"],
+  ];
+  cmds.forEach((c, i) => {
+    const y = 4.0 + i * 0.68;
+    s.addText(c[0], { x: M, y, w: 1.6, h: 0.55, fontSize: 13, bold: true, color: C.text1, valign: "middle", margin: 0, isTextBox: true, objectName: name("cmdk") });
+    s.addShape(pres.shapes.RECTANGLE, { x: M + 1.7, y: y + 0.05, w: 4.6, h: 0.45, fill: { color: "1B2333" }, line: { color: "1B2333" }, objectName: name("cmdbg") });
+    s.addText(c[1], { x: M + 1.8, y: y + 0.05, w: 4.4, h: 0.45, fontSize: 8, fontFace: "Courier New", color: "FFFFFF", valign: "middle", margin: 0, isTextBox: true, objectName: name("cmd") });
+    s.addText(c[2], { x: M + 6.5, y, w: W - 2 * M - 6.5, h: 0.55, fontSize: 12, color: C.text2, valign: "middle", margin: 0, isTextBox: true, objectName: name("cmdd") });
+  });
+}
+source(s, "เลขเวอร์ชัน X.Y.Z: X = เพิ่มมิติการวิเคราะห์ · Y = เพิ่มชุดข้อมูล/ตัวชี้วัด · Z = อัปเดตข้อมูลตามรอบ — เลขเดียวกันบนหน้าปกสไลด์ แผนที่ GeoLibre และ tag บน GitHub");
+s.addNotes("ทั้งระบบรันด้วย run_pipeline.py ตามลำดับ 8 ขั้น ขั้นที่ 1–5 คือ notebook ขั้น 6 สร้างสไลด์จากผลล่าสุด ขั้น 7 ตรวจไม่ให้รหัสลับหลุด และขั้น 8 ออกเวอร์ชันบน GitHub เมื่อระบุเลขเวอร์ชัน");
+
+// =====================================================================
 // SOURCE LINKS (จาก catalog — ใช้แล้วทุกชุด แยกตาม notebook)
 // =====================================================================
 s = content(`ลิงก์แหล่งข้อมูลต้นทาง: ${USED.length} ชุดที่ใช้ แยกตาม notebook`, "บทนำ");
 {
   const byNb = {};
   USED.forEach((r) => (byNb[r.notebook] = byNb[r.notebook] || []).push(r));
-  const cols = [["NB01", "NB02", "NB04"], ["NB03", "NB06"], ["NB05"]];
+  const cols = [["NB01", "NB02", "NB04"], ["NB03"], ["NB05", "NB06"]];
   const cws = [3.3, 3.6, W - 2 * M - 0.4 - 6.9];  // คอลัมน์ NB05 กว้างสุด (ชื่อยาว)
   cols.forEach((nbs, ci) => {
     const cw = cws[ci], cx = M + cws.slice(0, ci).reduce((p, v) => p + v + 0.2, 0);
@@ -436,6 +488,20 @@ eqTable(s, [
 ], 1.35, [2.75, 5.1, 4.283], 14);
 source(s, "NB04 (การเข้าถึง) · NB07 (HVI, ชุมชนผู้สมัคร) · รายการตัวชี้วัดและทิศทาง: data/processed/hvi_indicators_used.csv");
 s.addNotes("HVI ใช้ min–max ภายใน กทม. และน้ำหนักเท่ากัน เป็นฉบับร่างเพื่อหารือ ควรกำหนดน้ำหนักร่วมกับทีมและผู้ทรงคุณวุฒิ และตรวจกับข้อมูลผู้ป่วยจากความร้อนเมื่อได้รับ");
+
+s = content("วิธีคำนวณ ⑤ ลมและการระบายอากาศ", "วิธีคำนวณ");
+eqTable(s, [
+  ["ลมผิวพื้น", "ความเร็วเฉลี่ย · % ลมสงบ (< 0.5 m/s) · ความถี่ทิศลม 8 ทิศ (ฤดูร้อน)", "ISD ฟิลด์ WND (m/s) · METAR sknt × 0.5144, drct — ทิศหลักของเมืองใช้สนามบิน 2 แห่ง"],
+  ["ดัชนีการระบายอากาศ VI", "VI (m²/s) = h × U", "h = ความสูงชั้นผสมอากาศ, U = ลมเฉลี่ยในชั้นผสม · ERA5 รายชั่วโมง (~28 กม.) เฉลี่ยในขอบเขต กทม."],
+  ["ลมในชั้นผสม U", "U = |V₁₀₀ ม.| ;  ถ้า h ≥ 1,500 ม.: U = (|V₁₀₀ ม.| + |V₈₅₀ hPa|) ÷ 2", "ECMWF/ERA5/HOURLY: u, v ที่ 100 ม. และ 850 hPa"],
+  ["ระดับ VI", "ต่ำ < P25 · ปานกลาง · สูง > P75 ของ VI รายวัน 2016–2026", "เทียบภายในชุดข้อมูล — ยังไม่ใช่เกณฑ์ทางการของกรมอุตุฯ"],
+  ["สัดส่วนหลังคา λp", "λp = พื้นที่อาคาร ÷ พื้นที่ทั้งหมด", "Open Buildings 2.5D 2023 พิกเซล 4 ม. (building_presence > 0.5)"],
+  ["พื้นที่หน้าตัดรับลม λf", "λf(θ) = Σ max(0, H(x) − H(x + 1 พิกเซลด้านรับลม)) × 4 ม. ÷ พื้นที่", "ความสูงอาคาร H 4 ม. · ฤดูร้อน: λf = λf_ใต้-เหนือ·Σwₛ|cos θₛ| + λf_ออก-ตก·Σwₛ|sin θₛ|"],
+  ["ความสูงระนาบแทนที่ zd", "zd = H̄ · [1 + α^(−λp) (λp − 1)],  α = 4.43", "Macdonald et al. (1998) · H̄ = ความสูงเฉลี่ยของพิกเซลอาคาร"],
+  ["ความขรุขระ z0", "z0 = H̄ (1 − zd/H̄) · exp{−[0.5 β (Cd/κ²)(1 − zd/H̄) λf]^−0.5}", "β = 1, Cd = 1.2, κ = 0.4 · สูง = ลมถูกหน่วงมาก ระบายความร้อนได้ไม่ดี"],
+], 1.35, [2.75, 5.3, 4.083], 14);
+source(s, "NB05 (ลม) · NB06 (VI, λp, λf, z0) · wₛ = ความถี่ทิศลมฤดูร้อน 8 ทิศ จากสนามบินดอนเมือง+สุวรรณภูมิ");
+s.addNotes("การระบายอากาศมีสองระดับ: บรรยากาศทั้งเมือง (VI จาก ERA5) บอกว่าวันไหนอากาศนิ่ง ส่วนรูปทรงอาคาร (λf, z0) บอกว่าพื้นที่ไหนลมผ่านยาก ทั้งสองยังเป็นค่าเทียบสัมพัทธ์ ไม่ใช่เกณฑ์ทางการ");
 
 // =====================================================================
 // POPULATION & VULNERABLE GROUPS
@@ -574,6 +640,68 @@ source(s, "ที่มา: Landsat 8/9, MODIS MYD11A1, Dynamic World, WorldPop 
 s.addNotes("กลางวันเขตทางเหนือ (ดอนเมือง สายไหม หลักสี่) ร้อนที่สุด กลางคืนความร้อนสะสมในเขตชั้นใน ผู้สูงอายุที่สัมผัสความร้อนสูงอยู่ทางเหนือมากที่สุด");
 
 // =====================================================================
+// VENTILATION (NB05 ลม + NB06 VI / รูปทรงอาคาร) — ตัวเลขอ่านจากไฟล์ผลลัพธ์
+// =====================================================================
+{
+  const num = (x) => (x === "" || x === undefined ? NaN : Number(x));
+  const med = (a) => { const v = a.filter((x) => !isNaN(x)).sort((p, q) => p - q); const m = Math.floor(v.length / 2); return v.length % 2 ? v[m] : (v[m - 1] + v[m]) / 2; };
+  const fmt = (x) => Math.round(x).toLocaleString("en-US");
+  const vd = readCsv(path.join(DATA, "ventilation_daily_city.csv")).map((r) => ({ ...r, m: Number(r.date.slice(5, 7)) }));
+  const hot = vd.filter((r) => [3, 4, 5].includes(r.m)), oj = vd.filter((r) => [10, 11, 12, 1].includes(r.m));
+  const aftHot = med(hot.map((r) => num(r.vi_aft))), aftOJ = med(oj.map((r) => num(r.vi_aft)));
+  const nightHot = med(hot.map((r) => num(r.vi_night)));
+  const lowHot = 100 * hot.filter((r) => r.vi_class === "ต่ำ").length / hot.length, lowOJ = 100 * oj.filter((r) => r.vi_class === "ต่ำ").length / oj.length;
+  const byLv = (k) => med(hot.filter((r) => num(r.hi_level) === k).map((r) => num(r.vi_aft)));
+  const orangeNotStill = byLv(3) >= byLv(2);
+  const pair = vd.filter((r) => !isNaN(num(r.ws10_mean)) && !isNaN(num(r.ws_dmk)));
+  const corr = (() => { const x = pair.map((r) => num(r.ws10_mean)), y = pair.map((r) => num(r.ws_dmk)); const mx = x.reduce((a, b) => a + b) / x.length, my = y.reduce((a, b) => a + b) / y.length;
+    let sxy = 0, sxx = 0, syy = 0; x.forEach((v, i) => { sxy += (v - mx) * (y[i] - my); sxx += (v - mx) ** 2; syy += (y[i] - my) ** 2; }); return sxy / Math.sqrt(sxx * syy); })();
+
+  s = content(`การระบายอากาศ: ฤดูร้อนถ่ายเทดี${orangeNotStill ? " วันระดับส้มไม่ใช่วันอากาศนิ่ง" : ""}`, "ภัยความร้อน");
+  fitImage(s, path.join(FIG, "nb06_ventilation_index.png"), 1, M, 1.25, W - 2 * M, 3.75, "กราฟดัชนีการระบายอากาศตามเดือนและเวลา ตามระดับเตือนภัย และสัดส่วนวันที่อากาศนิ่งรายเดือน");
+  const cw = (W - 2 * M - 3 * 0.2) / 4;
+  [[`${fmt(aftHot)} m²/s`, `VI ช่วงบ่าย มี.ค.–พ.ค. (มัธยฐาน) · ต.ค.–ม.ค. ${fmt(aftOJ)}`, C.accent2],
+   [`${lowHot.toFixed(0)}% ของวัน`, `ฤดูร้อนที่ VI ต่ำ (< P25) · ต.ค.–ม.ค. ${lowOJ.toFixed(0)}% — ช่วงฝุ่น PM2.5`, C.accent2],
+   [`${fmt(nightHot)} m²/s`, `VI ก่อนรุ่ง 00–05 น. ฤดูร้อน ≈ ${(aftHot / nightHot).toFixed(1)} เท่าต่ำกว่าบ่าย — ความร้อนค้างกลางคืน`, C.accent1],
+   [`${fmt(byLv(3))} vs ${fmt(byLv(2))}`, "VI บ่าย วันส้ม vs วันเหลือง (ดอนเมือง) — ร้อนเพราะอุณหภูมิ/ความชื้น", C.accent1]].forEach((v, i) => {
+    statC(s, M + i * (cw + 0.2), 5.1, cw, 1.3, v[0], v[1], v[2]);
+  });
+  source(s, `ERA5 รายชั่วโมง 2016–2026 เฉลี่ยในขอบเขต กทม. (~28 กม.) · ลม ERA5 10 ม. vs ดอนเมือง r = ${corr.toFixed(2)} · ระดับ VI เทียบภายในข้อมูล ไม่ใช่เกณฑ์ทางการ · วิธีคำนวณ ⑤`);
+  s.addNotes("VI = ความสูงชั้นผสม × ลม ค่าต่ำคืออากาศนิ่ง ในฤดูร้อนช่วงบ่ายอากาศถ่ายเทดีเพราะลมทะเลจากทิศใต้และชั้นผสมสูง วันร้อนระดับส้มจึงไม่ได้เกิดจากอากาศนิ่ง แต่กลางคืน VI ต่ำมาก ความร้อนสะสมในเมืองจึงระบายออกช้า ช่วง ต.ค.–ม.ค. VI ต่ำบ่อยที่สุด ซึ่งตรงกับช่วงฝุ่น PM2.5");
+
+  const wp = JSON.parse(fs.readFileSync(path.join(DATA, "wind_prevailing_hotseason.json"), "utf8"));
+  const ws = Object.fromEntries(readCsv(path.join(DATA, "station_wind_hotseason.csv")).map((r) => [r.station_id, r]));
+  const bd = readCsv(path.join(DATA, "baseline_district.csv")).filter((r) => r.lf_hot !== "").sort((a, b) => num(b.lf_hot) - num(a.lf_hot));
+  const sc = readCsv(path.join(DATA, "hvi_scenario_ventilation.csv"));
+  const top10 = (k) => new Set(sc.filter((r) => num(r[k]) <= 10).map((r) => r.dcode));
+  const ov = [...top10("hvi_rank")].filter((d) => top10("hvi_vent_rank").has(d)).length;
+  const dirTh = { N: "เหนือ", NE: "ตะวันออกเฉียงเหนือ", E: "ตะวันออก", SE: "ตะวันออกเฉียงใต้", S: "ใต้", SW: "ตะวันตกเฉียงใต้", W: "ตะวันตก", NW: "ตะวันตกเฉียงเหนือ" };
+  const top3 = bd.slice(0, 3).map((r) => r.dname);
+
+  s = content(`ลมผ่านยากที่สุดในย่านอาคารสูง: ${top3.join(" ")}`, "ภัยความร้อน");
+  panelGrid(s, "nb06_urban_ventilation_maps", 4, 2, M, 1.25, 8.3, 5.15, "แผนที่สี่ภาพ: สัดส่วนหลังคา พื้นที่หน้าตัดรับลมฤดูร้อน ความสูงอาคาร และความขรุขระของพื้นผิว รายเขต");
+  const rx = 9.05, rw = W - M - rx, u = ws["ISD:48455"] || {}, a = ws["METAR:VTBD"] || {};
+  [[`ลม${dirTh[wp.prevailing] || wp.prevailing} ${Math.round(wp.sectors_pct[wp.prevailing])}%`, "ทิศลมหลัก มี.ค.–พ.ค. (สนามบิน 2 แห่ง)", C.accent2],
+   [`${num(u.ws_mean).toFixed(1)} vs ${num(a.ws_mean).toFixed(1)} m/s`, `ลมเฉลี่ยฤดูร้อน สุขุมวิท vs ดอนเมือง · ในเมืองลมสงบ ${Math.round(num(u.pct_calm))}% ของเวลา`, C.accent2],
+   [`λf ${num(bd[bd.length - 1].lf_hot).toFixed(2)}–${num(bd[0].lf_hot).toFixed(2)}`, `ต่ำสุด ${bd[bd.length - 1].dname} · สูงสุด ${bd[0].dname} (ผนังขวางลมใต้)`, C.accent1],
+   [`${ov}/10 เขตเดิม`, "HVI + λf (ทางเลือก): 10 อันดับแรกไม่เปลี่ยน — ยังไม่ใช้เป็น HVI หลัก", C.accent4]].forEach((v, i) => {
+    statC(s, rx, 1.3 + i * 1.28, rw, 1.15, v[0], v[1], v[2]);
+  });
+  source(s, "Open Buildings 2.5D 2023 (4 ม.) × ทิศลมฤดูร้อนจาก METAR (NB05, NB06) · λf/z0 สูง = ลมถูกหน่วงมาก ระบายความร้อนช้า · วิธีคำนวณ ⑤");
+  s.addNotes("ลมฤดูร้อนพัดจากทิศใต้เป็นหลัก (ลมทะเลจากอ่าวไทย) ย่านอาคารสูงและหนาแน่นในเขตชั้นในมีผนังขวางลมมาก ลมที่ระดับถนนจึงอ่อน สถานีกลางเมืองลมสงบเกือบครึ่งของเวลา ใช้เลือกพื้นที่สำหรับมาตรการเปิดช่องทางลมหรือเพิ่มต้นไม้ และใช้ประกอบการคัดเลือกชุมชน");
+
+  s = content("ข้อมูลสิ่งปลูกสร้าง: อาคารสูงกระจุกในย่านธุรกิจชั้นใน", "ภัยความร้อน");
+  fitImage(s, path.join(FIG, "nb06_buildings_100m.png"), 1, M, 1.3, W - 2 * M, 4.6, "แผนที่สองภาพ: สัดส่วนพื้นที่หลังคาอาคาร และความสูงอาคารเฉลี่ย กริด 100 เมตร");
+  s.addText([
+    { text: "ที่มา: ", options: { bold: true, color: C.text1 } },
+    { text: "Google Open Buildings 2.5D Temporal ปี 2023 — ความน่าจะเป็นที่มีอาคารและความสูงอาคาร ความละเอียด 4 ม. จากภาพ Sentinel-2 (ไม่ใช่รูปอาคารรายหลัง) · เฉลี่ยเป็นกริด 100 ม. · ใช้คำนวณ λp, λf, z0", options: { color: C.text2, breakLine: true } },
+    { text: "ใช้อย่างไร: ", options: { bold: true, color: C.text1 } },
+    { text: "ประกอบการเลือกพื้นที่มาตรการช่องทางลม/ต้นไม้ และเทียบกับข้อมูลอาคาร 3 มิติของ กทม. (ยังไม่ได้ใช้) เพื่อตรวจความถูกต้อง", options: { color: C.text2 } },
+  ], { x: M, y: 5.95, w: W - 2 * M, h: 0.55, fontSize: 12, margin: 0, isTextBox: true, valign: "top", objectName: name("bldgnote") });
+  s.addNotes("นี่คือข้อมูลอาคารที่ดึงมาจาก Google Open Buildings ด้านซ้ายคือสัดส่วนพื้นที่ที่เป็นหลังคา ด้านขวาคือความสูงเฉลี่ยของอาคาร อาคารสูงกระจุกในสีลม สาทร ปทุมวัน ราชเทวี ส่วนพื้นที่ตะวันออกยังเป็นพื้นที่เกษตรและบ้านจัดสรร");
+}
+
+// =====================================================================
 // ADAPTATION, HVI, TARGETS
 // =====================================================================
 sectionSlide("การปรับตัว ดัชนีความเปราะบาง และพื้นที่เป้าหมาย", "การเข้าถึงที่หลบร้อนและบริการสุขภาพ HVI ฉบับร่าง และรายชื่อชุมชนตั้งต้น", "การปรับตัวและ HVI");
@@ -624,21 +752,21 @@ s.addNotes("ใช้เป็นรายชื่อตั้งต้นส�
 s = content("แผนที่ออนไลน์ (GeoLibre)", "การปรับตัวและ HVI");
 fitImage(s, path.join(FIG, "geolibre_map_preview.png"), 1.667, M, 1.3, 7.9, 4.75, "ภาพหน้าจอแผนที่ออนไลน์ HEAT-SAFE Bangkok บน GeoLibre พร้อมคำอธิบายสัญลักษณ์");
 s.addText([
-  { text: "24 ชั้นข้อมูล", options: { bold: true, color: C.text1, breakLine: true } },
+  { text: `${GL_LAYERS} ชั้นข้อมูล`, options: { bold: true, color: C.text1, breakLine: true } },
   { text: "HVI, ผู้สูงอายุ (เขต/แขวง), ติดบ้าน/ติดเตียง, การเข้าถึงที่หลบร้อน, อสส., ที่หลบร้อน, ศบส., รพ., ชุมชน", options: { color: C.text2, breakLine: true } },
   { text: " ", options: { breakLine: true } },
   { text: `สถานี ${ST_TOTAL} แห่ง ตามเกณฑ์ กทม.`, options: { bold: true, color: C.text1, breakLine: true } },
   { text: "คลิกสถานีเพื่อดูจำนวนวันระดับเหลือง/ส้ม/แดงต่อฤดูร้อน และระดับของวันล่าสุด", options: { color: C.text2, breakLine: true } },
   { text: " ", options: { breakLine: true } },
-  { text: "ราสเตอร์จาก GEE 4 ชั้น", options: { bold: true, color: C.text1, breakLine: true } },
-  { text: "LST กลางวัน/คืน, NDVI, ผู้สูงอายุ 100 ม. — legend เปลี่ยนตามชั้นที่เปิด", options: { color: C.text2, breakLine: true } },
+  { text: `ราสเตอร์จาก GEE ${GL_RASTERS} ชั้น`, options: { bold: true, color: C.text1, breakLine: true } },
+  { text: "LST กลางวัน/คืน, NDVI, ผู้สูงอายุ 100 ม., พื้นที่หน้าตัดรับลม — legend เปลี่ยนตามชั้นที่เปิด", options: { color: C.text2, breakLine: true } },
   { text: " ", options: { breakLine: true } },
   { text: "สิทธิ์: unlisted", options: { bold: true, color: C.text1, breakLine: true } },
   { text: "เปิดได้เฉพาะผู้มีลิงก์ · ไม่มีข้อมูลรายบุคคล", options: { color: C.text2, breakLine: true } },
   { text: " ", options: { breakLine: true } },
   { text: "เปิดแผนที่", options: { bold: true, color: C.accent2, hyperlink: { url: MAP_URL, tooltip: "เปิดแผนที่บน GeoLibre" } } },
 ], { x: 8.8, y: 1.35, w: W - M - 8.8, h: 4.9, fontSize: 14, margin: 0, isTextBox: true, valign: "top", objectName: name("mapinfo") });
-source(s, `เวอร์ชัน ${MAP_VER} (11 ต.ค. 2569) · อัปเดตโดยรัน NB08 → อัปโหลดเป็นเวอร์ชันใหม่ ลิงก์เดิม`);
+source(s, `เวอร์ชัน ${MAP_VER} (${MAP_DATE}) · อัปเดตโดยรัน NB08 → อัปโหลดเป็นเวอร์ชันใหม่ ลิงก์เดิม`);
 s.addNotes("แผนที่ออนไลน์สำหรับทีมวิจัย สำนักอนามัย สำนักงานเขต และ อสส. เปิดผ่านเว็บได้ทันที ราสเตอร์ฝังในไฟล์จึงไม่หมดอายุ");
 
 // =====================================================================
@@ -662,7 +790,7 @@ const gap = [
   "AWS กรมอุตุฯ และย้อนหลังสถานี กทม./คพ.",
   "ทะเบียนเกษตรกรรายเขต · ไรเดอร์ (ไม่มีข้อมูลเปิด)",
 ];
-[[lim, "ข้อจำกัด", C.accent1], [gap, "ข้อมูลที่ต้องขอ (13 รายการ)", C.accent2]].forEach((col, k) => {
+[[lim, "ข้อจำกัด", C.accent1], [gap, `ข้อมูลที่ต้องขอ (${catN("📨")} รายการ)`, C.accent2]].forEach((col, k) => {
   const x = M + k * ((W - 2 * M) / 2 + 0.15), w = (W - 2 * M) / 2 - 0.15;
   card(s, x, 1.35, w, 4.95);
   s.addShape(pres.shapes.OVAL, { x: x + 0.3, y: 1.6, w: 0.45, h: 0.45, fill: { color: col[2] }, line: { color: col[2] }, objectName: name("dot") });
@@ -680,7 +808,7 @@ const steps = [
   ["ทำหนังสือขอข้อมูล", "จุดเสี่ยงความร้อน 379 จุด + HI ของศูนย์ข้อมูลคุณภาพอากาศ กทม., ผู้ป่วยจากความร้อนรายวัน, ผู้สูงอายุอยู่ลำพัง"],
   ["คัดเลือก 12 ชุมชนใน 2–3 เขต", "จากเขต HVI สูงและรายชื่อตั้งต้น ร่วมกับเกณฑ์ความพร้อมของภาคี"],
   ["ปรับ HVI และเกณฑ์เตือนภัย", "ใช้ 4 ระดับสีของ กทม. เป็นฐาน: สีส้ม/แดง + ระยะเวลาต่อเนื่อง + ความเปราะบางรายบุคคล"],
-  ["ดูแลข้อมูลต่อเนื่อง", "รัน NB05 ทุกเดือน (Air4Thai) แล้ว NB07 → NB08 → NB00 เพื่ออัปเดตตารางและแผนที่"],
+  ["ดูแลข้อมูลต่อเนื่อง", "รัน python run_pipeline.py ทุกเดือน (Air4Thai เก็บย้อนหลัง ~2 เดือน) · ออกเวอร์ชันเมื่อเพิ่มข้อมูล/ตัวชี้วัด"],
 ];
 steps.forEach((v, i) => {
   const y = 1.45 + i * 0.98;

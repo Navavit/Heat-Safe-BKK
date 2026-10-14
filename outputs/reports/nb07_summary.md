@@ -1,5 +1,5 @@
 # NB07 — District baseline table & preliminary HVI Summary
-Generated: 2026-10-11 09:01
+Generated: 2026-10-14 10:52
 
 ## What was done
 - รวมผล NB02–NB06 เป็นตาราง baseline 50 เขต พร้อมพจนานุกรมข้อมูล (คำอธิบาย/หน่วย/แหล่ง/ปี)
@@ -9,12 +9,13 @@ Generated: 2026-10-11 09:01
 ## Headline metrics
 | Metric | Value |
 |---|---|
-| เขต × คอลัมน์ | 50 × 91 |
+| เขต × คอลัมน์ | 50 × 98 |
 | รวม GEE แล้วหรือยัง | ใช่ |
 | HVI อันดับ 1–5 | บางซื่อ, บางกอกน้อย, ดุสิต, สายไหม, บางพลัด |
 | เสถียรภาพ top-10 (ตัดทีละตัวชี้วัด) | เฉลี่ย 8.5/10, ต่ำสุด 7/10 |
 | ตัวชี้วัดที่กระทบอันดับมากที่สุด | ndvi_recent |
 | ชุมชนผู้สมัคร | 50 |
+| ทางเลือก HVI + λf (การระบายอากาศ): top-10 คงเดิม | 10/10 (ยังไม่ใช้เป็น HVI หลัก) |
 
 ## Notable observations
 - HVI รวมครบ 3 มิติ
@@ -27,6 +28,7 @@ Generated: 2026-10-11 09:01
 - data/processed/baseline_data_dictionary.csv
 - data/processed/hvi_district.csv
 - data/processed/hvi_indicators_used.csv
+- data/processed/hvi_scenario_ventilation.csv
 - data/processed/candidate_communities.csv
 - outputs/maps/baseline_map.html
 - outputs/figures/nb07_hvi_maps.png

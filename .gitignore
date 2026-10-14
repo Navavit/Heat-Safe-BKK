@@ -19,3 +19,8 @@ data/interim/
 
 # ไฟล์ล็อกของ Office (สร้างตอนเปิดไฟล์)
 ~$*
+
+# เครื่องมือสร้างสไลด์ / พรีวิว / log การรันในเครื่อง
+outputs/slides/node_modules/
+outputs/slides/preview/
+outputs/reports/pipeline_runs.csv

@@ -1,6 +1,6 @@
 # บัญชีรายการข้อมูล (Data Catalog) — HEAT-SAFE Bangkok Baseline
 
-สร้างอัตโนมัติจาก `notebooks/NB00_data_catalog.ipynb` เมื่อ 2026-10-11 09:01 · 66 รายการ · ขอบเขต กทม. ย้อนหลังไม่เกิน 10 ปี
+สร้างอัตโนมัติจาก `notebooks/NB00_data_catalog.ipynb` เมื่อ 2026-10-14 11:53 · 67 รายการ · ขอบเขต กทม. ย้อนหลังไม่เกิน 10 ปี
 
 สถานะ: ✅ ใช้แล้ว · 🟡 เปิดแต่ยังไม่ใช้ · 📥 ดาวน์โหลดเอง · 📨 ต้องขอจากหน่วยงาน · ❌ ไม่มีข้อมูลเปิด
 
@@ -15,8 +15,8 @@
 | D05 | [TMD Weather3Hours / WeatherToday API](https://data.tmd.go.th/api/Weather3Hours/V2/) | ทุกกลุ่ม | กรมอุตุนิยมวิทยา | สถานี (127 ทั่วประเทศ) | ปัจจุบัน | 3 ชม. | 🟡 เปิดแต่ยังไม่ใช้ |  | ไม่มีย้อนหลัง; consolidated-weather เก็บสะสมตั้งแต่ ก.ย. 2026 (branch data) |
 | D06 | สถานีอัตโนมัติ TMD (AWS) ย้อนหลัง | ทุกกลุ่ม | กรมอุตุนิยมวิทยา | สถานี | 10 ปี | รายชั่วโมง | 📨 ต้องขอ |  | ใช้สร้าง HI รายชั่วโมงและเทียบเกณฑ์ trigger |
 | D07 | [Tmax/Tmin รายวันจากเทอร์โมมิเตอร์ สถานีอุตุฯ (NOAA GSOD)](https://www.ncei.noaa.gov/data/global-summary-of-the-day/access/) | ทุกกลุ่ม | NOAA NCEI (จาก TMD) | สถานี (8) | 2016–2025* | รายวัน | ✅ ใช้แล้ว | NB05 | *ถึง 24 ส.ค. 2025; โหลดจาก NCEI โดยตรง; ใช้ Tmax/Tmin สำหรับวันร้อน/คืนร้อน/คลื่นความร้อน |
-| D08 | [อุณหภูมิ/ความชื้นรายชั่วโมง NOAA ISD (synop TMD)](https://noaa-global-hourly-pds.s3.amazonaws.com/) | ทุกกลุ่ม | NOAA NCEI (จาก TMD) | สถานี (9) | 2016–2025* | 1–3 ชม. | ✅ ใช้แล้ว | NB05 | *ถึง 24 ส.ค. 2025; ใช้คำนวณ Heat Index ช่วงบ่ายจริง |
-| D09 | [METAR สนามบินดอนเมือง/สุวรรณภูมิ](https://mesonet.agron.iastate.edu/request/download.phtml?network=TH__ASOS) | ทุกกลุ่ม | TMD/บวท. → Iowa Environmental Mesonet | สถานี (2) | 2016–ปัจจุบัน | 30–60 นาที | ✅ ใช้แล้ว | NB05 | แหล่งเปิดเดียวที่มีฤดูร้อน 2026 ครบ; IEM ระบุพิกัด VTBS ผิด แก้แล้ว |
+| D08 | [อุณหภูมิ/ความชื้นรายชั่วโมง NOAA ISD (synop TMD)](https://noaa-global-hourly-pds.s3.amazonaws.com/) | ทุกกลุ่ม | NOAA NCEI (จาก TMD) | สถานี (9) | 2016–2025* | 1–3 ชม. | ✅ ใช้แล้ว | NB05 | *ถึง 24 ส.ค. 2025; ใช้คำนวณ Heat Index ช่วงบ่ายจริง + ความเร็ว/ทิศลม (ฟิลด์ WND) |
+| D09 | [METAR สนามบินดอนเมือง/สุวรรณภูมิ](https://mesonet.agron.iastate.edu/request/download.phtml?network=TH__ASOS) | ทุกกลุ่ม | TMD/บวท. → Iowa Environmental Mesonet | สถานี (2) | 2016–ปัจจุบัน | 30–60 นาที | ✅ ใช้แล้ว | NB05 | แหล่งเปิดเดียวที่มีฤดูร้อน 2026 ครบ; IEM ระบุพิกัด VTBS ผิด แก้แล้ว; ใช้ลม (sknt/drct) เป็นทิศลมหลักของเมือง |
 | D10 | [อุณหภูมิ/ความชื้น/PM2.5 รายชั่วโมง เครือข่าย กทม. + คพ. (Air4Thai)](https://air4thai.com/forweb/getHistoryData.php) | ทุกกลุ่ม | คพ. / สำนักสิ่งแวดล้อม กทม. | สถานี (70 มี T+RH 56) | ~60 วันล่าสุด | 1 ชม. | ✅ ใช้แล้ว | NB05 | API เก็บย้อนหลังแค่ ~2 เดือน → NB05 สะสมทุกครั้งที่รัน; ย้อนหลังต้องขอ |
 | D11 | [ข้อมูลย้อนหลังสถานีคุณภาพอากาศ กทม./คพ. (Temp, RH) ก่อน ส.ค. 2026](https://data.bangkok.go.th/dataset/70) | ทุกกลุ่ม | คพ. / สำนักสิ่งแวดล้อม กทม. | สถานี (~70) | 2016–2026 | 1 ชม. | 📨 ต้องขอ |  | เครือข่ายวัดอุณหภูมิหนาแน่นที่สุดใน กทม. |
 | D12 | [โทรมาตรอุณหภูมิ/ความชื้น สสน. (ThaiWater)](https://www.thaiwater.net/) | ทุกกลุ่ม | สสน. | สถานี | - | - | 📨 ต้องขอ |  | API สาธารณะมีเฉพาะฝน |
@@ -25,82 +25,83 @@
 | D15 | [LST กลางวัน + NDVI ฤดูร้อน (Landsat 8/9)](https://developers.google.com/earth-engine/datasets/catalog/LANDSAT_LC08_C02_T1_L2) | ทุกกลุ่ม | USGS/NASA | 30 ม. → แขวง/เขต/ชุมชน | 2017–2026 | 16 วัน | ✅ ใช้แล้ว | NB06 |  |
 | D16 | [LST กลางวัน/กลางคืน (MODIS Aqua)](https://developers.google.com/earth-engine/datasets/catalog/MODIS_061_MYD11A1) | ทุกกลุ่ม | NASA | 1 กม. | 2017–2026 | รายวัน | ✅ ใช้แล้ว | NB06 | ความร้อนกลางคืน = ตัวชี้วัดการฟื้นตัวของร่างกาย |
 | D17 | [Tmax/Td → Heat Index (ERA5-Land)](https://developers.google.com/earth-engine/datasets/catalog/ECMWF_ERA5_LAND_DAILY_AGGR) | ทุกกลุ่ม | ECMWF/Copernicus | ~9 กม. → เขต | 2017–2026 | รายวัน | ✅ ใช้แล้ว | NB06 | ต่อฤดูร้อน 2026 ที่ ISD ไม่มี |
-| D18 | [ดัชนีพืชพรรณ H3 ของ กทม.](https://cpudgiportal.bangkok.go.th/arcgis/rest/services/Hosted/NDVI/FeatureServer/0?f=pjson) | ทุกกลุ่ม | กทม. | H3 hexagon | 2025 | - | 🟡 เปิดแต่ยังไม่ใช้ |  | ใช้เทียบกับ NDVI จาก GEE |
+| D18 | [ความสูงชั้นผสมอากาศ + ลม → ดัชนีการระบายอากาศ (ERA5)](https://developers.google.com/earth-engine/datasets/catalog/ECMWF_ERA5_HOURLY) | ทุกกลุ่ม | ECMWF/Copernicus | ~28 กม. → ระดับเมือง | 2016–2026 | รายชั่วโมง | ✅ ใช้แล้ว | NB06 | VI = ความสูงชั้นผสม × ลมในชั้นผสม (m²/s); แยกรายเขตไม่ได้ |
+| D19 | [ดัชนีพืชพรรณ H3 ของ กทม.](https://cpudgiportal.bangkok.go.th/arcgis/rest/services/Hosted/NDVI/FeatureServer/0?f=pjson) | ทุกกลุ่ม | กทม. | H3 hexagon | 2025 | - | 🟡 เปิดแต่ยังไม่ใช้ |  | ใช้เทียบกับ NDVI จาก GEE |
 
 ## สภาพแวดล้อมเมือง
 
 | id | ชุดข้อมูล (ลิงก์) | กลุ่มเป้าหมาย | หน่วยงาน | ระดับพื้นที่ | ช่วงเวลา | ความถี่ | สถานะ | NB | หมายเหตุ |
 |---|---|---|---|---|---|---|---|---|---|
-| D19 | [สิ่งปลูกสร้าง/ต้นไม้ (Dynamic World)](https://developers.google.com/earth-engine/datasets/catalog/GOOGLE_DYNAMICWORLD_V1) | ทุกกลุ่ม | Google/WRI | 10 ม. | 2025 | รายภาพ | ✅ ใช้แล้ว | NB06 |  |
-| D20 | [ความสูง/ความหนาแน่นอาคาร (Open Buildings 2.5D)](https://developers.google.com/earth-engine/datasets/catalog/GOOGLE_Research_open-buildings-temporal_v1) | ทุกกลุ่ม | Google Research | 4 ม. | 2016–2023 | รายปี | ✅ ใช้แล้ว | NB06 |  |
-| D21 | [อาคาร 3 มิติ กทม.](https://cpudgiportal.bangkok.go.th/arcgis/rest/services/Hosted/BUILDING_3D_15JUN2026/SceneServer?f=pjson) | ทุกกลุ่ม | สำนักการวางผังฯ กทม. | อาคาร | 2026 | - | 🟡 เปิดแต่ยังไม่ใช้ |  | ใช้ระบุชนิดหลังคา/อาคารของครัวเรือน sentinel |
-| D22 | [ผังการใช้ประโยชน์ที่ดิน / การใช้ที่ดินปัจจุบัน](https://data.bangkok.go.th/dataset/lup_polygon) | ทุกกลุ่ม | สำนักการวางผังฯ กทม. | แปลง | 2556/ร่างใหม่ | - | 🟡 เปิดแต่ยังไม่ใช้ |  |  |
-| D23 | [พื้นที่สีเขียวรายเขต (7/9 ประเภท)](https://data.bangkok.go.th/dataset/parkinbangkok) | ทุกกลุ่ม | สำนักสิ่งแวดล้อม กทม. | เขต | 2569 | รายปี | ✅ ใช้แล้ว | NB04 | รวมป่าชายเลน (บางขุนเทียนสูงผิดปกติ) |
-| D24 | [ต้นไม้ล้านต้น (ความหนาแน่นรายเขต)](https://cpudgiportal.bangkok.go.th/arcgis/rest/services/OKR2568/HighValueDataset/FeatureServer/5?f=pjson) | ทุกกลุ่ม | สำนักการวางผังฯ กทม. | เขต | 2568 | - | ✅ ใช้แล้ว | NB04 |  |
-| D25 | [สวนสาธารณะหลัก](https://cpudgiportal.bangkok.go.th/arcgis/rest/services/PUBLIC_PARK/FeatureServer/0?f=pjson) | ทุกกลุ่ม | สำนักสิ่งแวดล้อม กทม. | จุด | - | - | ✅ ใช้แล้ว | NB04 |  |
+| D20 | [สิ่งปลูกสร้าง/ต้นไม้ (Dynamic World)](https://developers.google.com/earth-engine/datasets/catalog/GOOGLE_DYNAMICWORLD_V1) | ทุกกลุ่ม | Google/WRI | 10 ม. | 2025 | รายภาพ | ✅ ใช้แล้ว | NB06 |  |
+| D21 | [ความสูง/ความหนาแน่นอาคาร (Open Buildings 2.5D)](https://developers.google.com/earth-engine/datasets/catalog/GOOGLE_Research_open-buildings-temporal_v1) | ทุกกลุ่ม | Google Research | 4 ม. | 2016–2023 | รายปี | ✅ ใช้แล้ว | NB06 | ใช้คำนวณการระบายอากาศของเมือง: λp, λf (ถ่วงทิศลมฤดูร้อน), z0 |
+| D22 | [อาคาร 3 มิติ กทม.](https://cpudgiportal.bangkok.go.th/arcgis/rest/services/Hosted/BUILDING_3D_15JUN2026/SceneServer?f=pjson) | ทุกกลุ่ม | สำนักการวางผังฯ กทม. | อาคาร | 2026 | - | 🟡 เปิดแต่ยังไม่ใช้ |  | ใช้ระบุชนิดหลังคา/อาคารของครัวเรือน sentinel |
+| D23 | [ผังการใช้ประโยชน์ที่ดิน / การใช้ที่ดินปัจจุบัน](https://data.bangkok.go.th/dataset/lup_polygon) | ทุกกลุ่ม | สำนักการวางผังฯ กทม. | แปลง | 2556/ร่างใหม่ | - | 🟡 เปิดแต่ยังไม่ใช้ |  |  |
+| D24 | [พื้นที่สีเขียวรายเขต (7/9 ประเภท)](https://data.bangkok.go.th/dataset/parkinbangkok) | ทุกกลุ่ม | สำนักสิ่งแวดล้อม กทม. | เขต | 2569 | รายปี | ✅ ใช้แล้ว | NB04 | รวมป่าชายเลน (บางขุนเทียนสูงผิดปกติ) |
+| D25 | [ต้นไม้ล้านต้น (ความหนาแน่นรายเขต)](https://cpudgiportal.bangkok.go.th/arcgis/rest/services/OKR2568/HighValueDataset/FeatureServer/5?f=pjson) | ทุกกลุ่ม | สำนักการวางผังฯ กทม. | เขต | 2568 | - | ✅ ใช้แล้ว | NB04 |  |
+| D26 | [สวนสาธารณะหลัก](https://cpudgiportal.bangkok.go.th/arcgis/rest/services/PUBLIC_PARK/FeatureServer/0?f=pjson) | ทุกกลุ่ม | สำนักสิ่งแวดล้อม กทม. | จุด | - | - | ✅ ใช้แล้ว | NB04 |  |
 
 ## ขอบเขต/ชุมชน
 
 | id | ชุดข้อมูล (ลิงก์) | กลุ่มเป้าหมาย | หน่วยงาน | ระดับพื้นที่ | ช่วงเวลา | ความถี่ | สถานะ | NB | หมายเหตุ |
 |---|---|---|---|---|---|---|---|---|---|
-| D26 | [ขอบเขต 50 เขต / 180 แขวง](https://cpudgiportal.bangkok.go.th/arcgis/rest/services/risk_bkk/RISK_ADMIN_BMA_District/FeatureServer/0?f=pjson) | ทุกกลุ่ม | สำนักการวางผังฯ กทม. | เขต/แขวง | 2560 | - | ✅ ใช้แล้ว | NB01 |  |
-| D27 | [พื้นที่รับผิดชอบ ศบส.](https://cpudgiportal.bangkok.go.th/arcgis/rest/services/ThematicUrbanData/พื้นที่รับผิดชอบของศูนย์บริการสาธารณสุข/FeatureServer/0?f=pjson) | ทุกกลุ่ม | สำนักอนามัย กทม. | polygon (183) | - | - | ✅ ใช้แล้ว | NB01 | ใช้กำหนดเส้นทางส่งต่อ |
-| D28 | [ที่ตั้งชุมชนจดทะเบียน](https://data.bangkok.go.th/dataset/chumchon) | ชุมชนเปราะบาง | กทม. | จุด (2,017) | 2566 | - | ✅ ใช้แล้ว | NB01 | 1 จุดพิกัดผิด (0,0) |
-| D29 | [ขอบเขตชุมชน (ตรวจสอบแล้ว)](https://cpudgiportal.bangkok.go.th/arcgis/rest/services/RISK_ADMIN_ขอบเขตชุมชน_ตรวจสอบแล้ว_/FeatureServer?f=pjson) | ชุมชนเปราะบาง | กทม. | polygon | - | - | 📨 ต้องขอ |  | service ปิด query |
-| D30 | [ชุมชนที่ยังไม่จดทะเบียน (survey)](https://cpudgiportal.bangkok.go.th/arcgis/rest/services/Hosted/ีืUnregistered_Communiities_View/FeatureServer/0?f=pjson) | ชุมชนเปราะบาง | กทม. | polygon (331) | 2569 | - | ✅ ใช้แล้ว | NB01 |  |
-| D31 | [รายชื่อชุมชน ประเภท ประชากร](https://data.bangkok.go.th/dataset/soc_626755a649135) | ชุมชนเปราะบาง | สำนักพัฒนาสังคม กทม. | ชุมชน | 2565–2567 | รายปี | ✅ ใช้แล้ว | NB03 |  |
-| D32 | [ผลประเมินชุมชนแออัด (ซ้อมแผน)](https://data.bangkok.go.th/dataset/01sed_kr_drill) | ชุมชนเปราะบาง | สยป. กทม. | ชุมชน | 2568 | - | 🟡 เปิดแต่ยังไม่ใช้ |  | ข้อมูลไม่ครบหลายแถว (#VALUE!) |
+| D27 | [ขอบเขต 50 เขต / 180 แขวง](https://cpudgiportal.bangkok.go.th/arcgis/rest/services/risk_bkk/RISK_ADMIN_BMA_District/FeatureServer/0?f=pjson) | ทุกกลุ่ม | สำนักการวางผังฯ กทม. | เขต/แขวง | 2560 | - | ✅ ใช้แล้ว | NB01 |  |
+| D28 | [พื้นที่รับผิดชอบ ศบส.](https://cpudgiportal.bangkok.go.th/arcgis/rest/services/ThematicUrbanData/พื้นที่รับผิดชอบของศูนย์บริการสาธารณสุข/FeatureServer/0?f=pjson) | ทุกกลุ่ม | สำนักอนามัย กทม. | polygon (183) | - | - | ✅ ใช้แล้ว | NB01 | ใช้กำหนดเส้นทางส่งต่อ |
+| D29 | [ที่ตั้งชุมชนจดทะเบียน](https://data.bangkok.go.th/dataset/chumchon) | ชุมชนเปราะบาง | กทม. | จุด (2,017) | 2566 | - | ✅ ใช้แล้ว | NB01 | 1 จุดพิกัดผิด (0,0) |
+| D30 | [ขอบเขตชุมชน (ตรวจสอบแล้ว)](https://cpudgiportal.bangkok.go.th/arcgis/rest/services/RISK_ADMIN_ขอบเขตชุมชน_ตรวจสอบแล้ว_/FeatureServer?f=pjson) | ชุมชนเปราะบาง | กทม. | polygon | - | - | 📨 ต้องขอ |  | service ปิด query |
+| D31 | [ชุมชนที่ยังไม่จดทะเบียน (survey)](https://cpudgiportal.bangkok.go.th/arcgis/rest/services/Hosted/ีืUnregistered_Communiities_View/FeatureServer/0?f=pjson) | ชุมชนเปราะบาง | กทม. | polygon (331) | 2569 | - | ✅ ใช้แล้ว | NB01 |  |
+| D32 | [รายชื่อชุมชน ประเภท ประชากร](https://data.bangkok.go.th/dataset/soc_626755a649135) | ชุมชนเปราะบาง | สำนักพัฒนาสังคม กทม. | ชุมชน | 2565–2567 | รายปี | ✅ ใช้แล้ว | NB03 |  |
+| D33 | [ผลประเมินชุมชนแออัด (ซ้อมแผน)](https://data.bangkok.go.th/dataset/01sed_kr_drill) | ชุมชนเปราะบาง | สยป. กทม. | ชุมชน | 2568 | - | 🟡 เปิดแต่ยังไม่ใช้ |  | ข้อมูลไม่ครบหลายแถว (#VALUE!) |
 
 ## ประชากร/อายุ
 
 | id | ชุดข้อมูล (ลิงก์) | กลุ่มเป้าหมาย | หน่วยงาน | ระดับพื้นที่ | ช่วงเวลา | ความถี่ | สถานะ | NB | หมายเหตุ |
 |---|---|---|---|---|---|---|---|---|---|
-| D33 | [ประชากรรายอายุ (0–100+) × เพศ](https://stat.bora.dopa.go.th/new_stat/webPage/statByAgeMonth.php) | ผู้สูงอายุ/เด็ก | กรมการปกครอง | เขต/แขวง | 2559–2568 | รายเดือน | ✅ ใช้แล้ว | NB02 | ประชากรตามทะเบียน ไม่รวมประชากรแฝง |
-| D34 | [ประชากรรายอายุ 100 ม. (WorldPop)](https://developers.google.com/earth-engine/datasets/catalog/WorldPop_GP_100m_pop_age_sex) | ผู้สูงอายุ/เด็ก | WorldPop | 100 ม. | 2020 | - | ✅ ใช้แล้ว | NB06 | ใช้กระจายเชิงพื้นที่ภายในเขต |
-| D35 | [ผู้สูงอายุรับเบี้ยยังชีพ](https://data.bangkok.go.th/dataset/elders) | ผู้สูงอายุ | สำนักพัฒนาสังคม กทม. | เขต | 2561–2566 | รายเดือน | ✅ ใช้แล้ว | NB03 |  |
-| D36 | [ชมรมผู้สูงอายุ](https://data.bangkok.go.th/dataset/elderly_club) | ผู้สูงอายุ | สำนักพัฒนาสังคม กทม. | เขต | 2568 | รายปี | 🟡 เปิดแต่ยังไม่ใช้ |  | ช่องทางเข้าถึงชุมชน/สื่อสารคำเตือน |
-| D37 | [ผู้สูงอายุอยู่ลำพัง / ครัวเรือนผู้สูงอายุ](https://www.nso.go.th/) | ผู้สูงอายุ | สำนักงานสถิติแห่งชาติ | จังหวัด (เขต ต้องขอ) | 2563 | 10 ปี | 📨 ต้องขอ |  | ตัวชี้วัดสำคัญในข้อเสนอ — ไม่มีข้อมูลเปิดระดับเขต |
-| D38 | [โรงเรียนสังกัด กทม. / ศูนย์เด็กเล็ก](https://cpudgiportal.bangkok.go.th/arcgis/rest/services/BMA_SCHOOL?f=pjson) | เด็ก | สำนักการศึกษา กทม. | จุด | - | - | 🟡 เปิดแต่ยังไม่ใช้ |  | เด็กสัมผัสความร้อนช่วงพักกลางวัน/กิจกรรมกลางแจ้ง |
+| D34 | [ประชากรรายอายุ (0–100+) × เพศ](https://stat.bora.dopa.go.th/new_stat/webPage/statByAgeMonth.php) | ผู้สูงอายุ/เด็ก | กรมการปกครอง | เขต/แขวง | 2559–2568 | รายเดือน | ✅ ใช้แล้ว | NB02 | ประชากรตามทะเบียน ไม่รวมประชากรแฝง |
+| D35 | [ประชากรรายอายุ 100 ม. (WorldPop)](https://developers.google.com/earth-engine/datasets/catalog/WorldPop_GP_100m_pop_age_sex) | ผู้สูงอายุ/เด็ก | WorldPop | 100 ม. | 2020 | - | ✅ ใช้แล้ว | NB06 | ใช้กระจายเชิงพื้นที่ภายในเขต |
+| D36 | [ผู้สูงอายุรับเบี้ยยังชีพ](https://data.bangkok.go.th/dataset/elders) | ผู้สูงอายุ | สำนักพัฒนาสังคม กทม. | เขต | 2561–2566 | รายเดือน | ✅ ใช้แล้ว | NB03 |  |
+| D37 | [ชมรมผู้สูงอายุ](https://data.bangkok.go.th/dataset/elderly_club) | ผู้สูงอายุ | สำนักพัฒนาสังคม กทม. | เขต | 2568 | รายปี | 🟡 เปิดแต่ยังไม่ใช้ |  | ช่องทางเข้าถึงชุมชน/สื่อสารคำเตือน |
+| D38 | [ผู้สูงอายุอยู่ลำพัง / ครัวเรือนผู้สูงอายุ](https://www.nso.go.th/) | ผู้สูงอายุ | สำนักงานสถิติแห่งชาติ | จังหวัด (เขต ต้องขอ) | 2563 | 10 ปี | 📨 ต้องขอ |  | ตัวชี้วัดสำคัญในข้อเสนอ — ไม่มีข้อมูลเปิดระดับเขต |
+| D39 | [โรงเรียนสังกัด กทม. / ศูนย์เด็กเล็ก](https://cpudgiportal.bangkok.go.th/arcgis/rest/services/BMA_SCHOOL?f=pjson) | เด็ก | สำนักการศึกษา กทม. | จุด | - | - | 🟡 เปิดแต่ยังไม่ใช้ |  | เด็กสัมผัสความร้อนช่วงพักกลางวัน/กิจกรรมกลางแจ้ง |
 
 ## สุขภาพ/ภาวะพึ่งพิง
 
 | id | ชุดข้อมูล (ลิงก์) | กลุ่มเป้าหมาย | หน่วยงาน | ระดับพื้นที่ | ช่วงเวลา | ความถี่ | สถานะ | NB | หมายเหตุ |
 |---|---|---|---|---|---|---|---|---|---|
-| D39 | [ผู้ป่วยติดบ้าน/ติดเตียง/ติดสังคม (รายงาน ศบส.)](https://data.bangkok.go.th/dataset/homeward_data) | ติดบ้าน/ติดเตียง | กองการพยาบาลสาธารณสุข กทม. | แขวง | 2569 | รายเดือน | ✅ ใช้แล้ว | NB03 |  |
-| D40 | [ทะเบียน Home Health Care / LTC (ADL)](https://cpudgiportal.bangkok.go.th/arcgis/rest/services/risk_bkk/RISK_ADMIN_BedriddenPatient01_02032569/FeatureServer/0?f=pjson) | ติดบ้าน/ติดเตียง | สำนักอนามัย กทม. | รายบุคคล → เขต | 2569 | - | ✅ ใช้แล้ว (เฉพาะยอดรวม) | NB03 | ⚠️ ข้อมูลรายบุคคลเปิดสาธารณะ — ใช้เฉพาะ outStatistics |
-| D41 | [คนพิการที่มีบัตร แยกประเภทความพิการ](https://data.bangkok.go.th/dataset/disabled_id_card) | คนพิการ | สำนักพัฒนาสังคม กทม. | เขต | 2568 | รายปี | ✅ ใช้แล้ว | NB03 |  |
-| D42 | [ผู้รับเบี้ยความพิการ](https://data.bangkok.go.th/dataset/disabledperson) | คนพิการ | สำนักพัฒนาสังคม กทม. | เขต | 2564–2569 | รายเดือน | ✅ ใช้แล้ว | NB03 |  |
-| D43 | [ผลคัดกรองเสี่ยง DM/HT/ไขมัน/อ้วน/ซึมเศร้า](https://data.bangkok.go.th/dataset/screening_risk_disease) | โรคประจำตัว | สำนักการแพทย์ กทม. | เขต | 2567 | รายเดือน | ✅ ใช้แล้ว | NB03 | ผู้มารับบริการ ไม่ใช่ความชุก |
-| D44 | [ผู้ป่วยความดัน/เบาหวาน รพ. สังกัด กทม.](https://data.bangkok.go.th/dataset/msd007) | โรคประจำตัว | สำนักการแพทย์ กทม. | โรงพยาบาล | 2564–2567 | รายเดือน | 🟡 เปิดแต่ยังไม่ใช้ |  | ระดับโรงพยาบาล ไม่ใช่พื้นที่ |
-| D45 | [ความชุก NCD / ADL ผู้สูงอายุรายแขวง (HDC / ทะเบียน ศบส.)](https://hdc.moph.go.th/) | โรคประจำตัว | สำนักอนามัย / สป.สธ. | แขวง | - | - | 📨 ต้องขอ |  | กทม. ส่งข้อมูลเข้า HDC ไม่ครบ ต้องขอจาก ศบส. |
-| D46 | [ผู้ป่วย Heat stroke รพ. สังกัด กทม.](https://data.bangkok.go.th/dataset/heat-stroke) | ทุกกลุ่ม | สยป. กทม. | โรงพยาบาล | ไม่ระบุปี | - | ✅ ใช้แล้ว | NB03 | 18 ราย ไม่มีวันที่ |
-| D47 | ผู้ป่วย/ผู้เสียชีวิตรายวัน ICD-10 T67, X30 (ความร้อน) | ทุกกลุ่ม | สปสช. / สนย. / รพ. | รพ./เขต | 10 ปี | รายวัน | 📨 ต้องขอ |  | จำเป็นต่อการกำหนด trigger และตรวจ HVI |
-| D48 | [เฝ้าระวังฮีทสโตรก/หมดสติขณะออกกำลังกาย](https://data.go.th/dataset/gdpublish-ddc-dncd-03) | ทุกกลุ่ม | กรมควบคุมโรค | เหตุการณ์ | 2566– | - | 📥 ดาวน์โหลดเอง |  | ทั่วประเทศ กรองเฉพาะ กทม. |
-| D49 | [บริการการแพทย์ฉุกเฉิน (ALS/BLS) ตามรหัสอาการ](https://data.bangkok.go.th/dataset/ems_service_als) | ทุกกลุ่ม | สำนักการแพทย์ กทม. | โซน EMS | 2567–2569 | รายเดือน | 🟡 เปิดแต่ยังไม่ใช้ |  | อาจใช้เป็น outcome ระดับเมือง (รหัส CBD ที่สัมพันธ์ความร้อน) |
+| D40 | [ผู้ป่วยติดบ้าน/ติดเตียง/ติดสังคม (รายงาน ศบส.)](https://data.bangkok.go.th/dataset/homeward_data) | ติดบ้าน/ติดเตียง | กองการพยาบาลสาธารณสุข กทม. | แขวง | 2569 | รายเดือน | ✅ ใช้แล้ว | NB03 |  |
+| D41 | [ทะเบียน Home Health Care / LTC (ADL)](https://cpudgiportal.bangkok.go.th/arcgis/rest/services/risk_bkk/RISK_ADMIN_BedriddenPatient01_02032569/FeatureServer/0?f=pjson) | ติดบ้าน/ติดเตียง | สำนักอนามัย กทม. | รายบุคคล → เขต | 2569 | - | ✅ ใช้แล้ว (เฉพาะยอดรวม) | NB03 | ⚠️ ข้อมูลรายบุคคลเปิดสาธารณะ — ใช้เฉพาะ outStatistics |
+| D42 | [คนพิการที่มีบัตร แยกประเภทความพิการ](https://data.bangkok.go.th/dataset/disabled_id_card) | คนพิการ | สำนักพัฒนาสังคม กทม. | เขต | 2568 | รายปี | ✅ ใช้แล้ว | NB03 |  |
+| D43 | [ผู้รับเบี้ยความพิการ](https://data.bangkok.go.th/dataset/disabledperson) | คนพิการ | สำนักพัฒนาสังคม กทม. | เขต | 2564–2569 | รายเดือน | ✅ ใช้แล้ว | NB03 |  |
+| D44 | [ผลคัดกรองเสี่ยง DM/HT/ไขมัน/อ้วน/ซึมเศร้า](https://data.bangkok.go.th/dataset/screening_risk_disease) | โรคประจำตัว | สำนักการแพทย์ กทม. | เขต | 2567 | รายเดือน | ✅ ใช้แล้ว | NB03 | ผู้มารับบริการ ไม่ใช่ความชุก |
+| D45 | [ผู้ป่วยความดัน/เบาหวาน รพ. สังกัด กทม.](https://data.bangkok.go.th/dataset/msd007) | โรคประจำตัว | สำนักการแพทย์ กทม. | โรงพยาบาล | 2564–2567 | รายเดือน | 🟡 เปิดแต่ยังไม่ใช้ |  | ระดับโรงพยาบาล ไม่ใช่พื้นที่ |
+| D46 | [ความชุก NCD / ADL ผู้สูงอายุรายแขวง (HDC / ทะเบียน ศบส.)](https://hdc.moph.go.th/) | โรคประจำตัว | สำนักอนามัย / สป.สธ. | แขวง | - | - | 📨 ต้องขอ |  | กทม. ส่งข้อมูลเข้า HDC ไม่ครบ ต้องขอจาก ศบส. |
+| D47 | [ผู้ป่วย Heat stroke รพ. สังกัด กทม.](https://data.bangkok.go.th/dataset/heat-stroke) | ทุกกลุ่ม | สยป. กทม. | โรงพยาบาล | ไม่ระบุปี | - | ✅ ใช้แล้ว | NB03 | 18 ราย ไม่มีวันที่ |
+| D48 | ผู้ป่วย/ผู้เสียชีวิตรายวัน ICD-10 T67, X30 (ความร้อน) | ทุกกลุ่ม | สปสช. / สนย. / รพ. | รพ./เขต | 10 ปี | รายวัน | 📨 ต้องขอ |  | จำเป็นต่อการกำหนด trigger และตรวจ HVI |
+| D49 | [เฝ้าระวังฮีทสโตรก/หมดสติขณะออกกำลังกาย](https://data.go.th/dataset/gdpublish-ddc-dncd-03) | ทุกกลุ่ม | กรมควบคุมโรค | เหตุการณ์ | 2566– | - | 📥 ดาวน์โหลดเอง |  | ทั่วประเทศ กรองเฉพาะ กทม. |
+| D50 | [บริการการแพทย์ฉุกเฉิน (ALS/BLS) ตามรหัสอาการ](https://data.bangkok.go.th/dataset/ems_service_als) | ทุกกลุ่ม | สำนักการแพทย์ กทม. | โซน EMS | 2567–2569 | รายเดือน | 🟡 เปิดแต่ยังไม่ใช้ |  | อาจใช้เป็น outcome ระดับเมือง (รหัส CBD ที่สัมพันธ์ความร้อน) |
 
 ## ศักยภาพปรับตัว/บริการ
 
 | id | ชุดข้อมูล (ลิงก์) | กลุ่มเป้าหมาย | หน่วยงาน | ระดับพื้นที่ | ช่วงเวลา | ความถี่ | สถานะ | NB | หมายเหตุ |
 |---|---|---|---|---|---|---|---|---|---|
-| D50 | [ห้องหลบร้อน (ความจุ/เวลาเปิด)](https://cpudgiportal.bangkok.go.th/arcgis/rest/services/Hosted/Cool_500m/FeatureServer/0?f=pjson) | ทุกกลุ่ม | กทม. | จุด (313) | 2569 | รายฤดู | ✅ ใช้แล้ว | NB04 |  |
-| D51 | [จุดหลบร้อน (โรงเรียน/วัด)](https://cpudgiportal.bangkok.go.th/arcgis/rest/services/Hosted/Rest_500m/FeatureServer/0?f=pjson) | ทุกกลุ่ม | กทม. | จุด (279) | 2569 | รายฤดู | ✅ ใช้แล้ว | NB04 |  |
-| D52 | [ศูนย์บริการสาธารณสุข](https://data.bangkok.go.th/dataset/phc_2025) | ทุกกลุ่ม | สำนักอนามัย กทม. | จุด (69) | 2568 | - | ✅ ใช้แล้ว | NB04 |  |
-| D53 | [โรงพยาบาล กทม./รัฐ/เอกชน](https://cpudgiportal.bangkok.go.th/arcgis/rest/services/ด้านสาธารณสุข/FeatureServer?f=pjson) | ทุกกลุ่ม | กทม. | จุด (136) | - | - | ✅ ใช้แล้ว | NB04 |  |
-| D54 | [ตู้น้ำดื่มฟรี](https://data.bangkok.go.th/dataset/free-drinking-water) | ทุกกลุ่ม | สำนักงานสุขาภิบาลสิ่งแวดล้อม | จุด (207) | 2569 | - | ✅ ใช้แล้ว | NB04 |  |
-| D55 | [อาสาสมัครสาธารณสุข (อสส.)](https://data.bangkok.go.th/dataset/volunteer) | ทุกกลุ่ม | กองสร้างเสริมสุขภาพ กทม. | แขวง (ศบส.) | 2569 | รายปี | ✅ ใช้แล้ว | NB03 | กลไกหลักของ HEAT-SAFE |
-| D56 | ผู้ลงทะเบียนบัตรสวัสดิการแห่งรัฐ | รายได้น้อย | กระทรวงการคลัง | เขต | 2565– | - | 📨 ต้องขอ |  | ตัวชี้วัดรายได้น้อยในข้อเสนอ |
-| D57 | [คนจนเป้าหมาย (TPMAP)](https://www.tpmap.in.th/) | รายได้น้อย | สศช. | เขต/แขวง | 2560– | รายปี | 📥 ดาวน์โหลดเอง |  | ต้อง login |
+| D51 | [ห้องหลบร้อน (ความจุ/เวลาเปิด)](https://cpudgiportal.bangkok.go.th/arcgis/rest/services/Hosted/Cool_500m/FeatureServer/0?f=pjson) | ทุกกลุ่ม | กทม. | จุด (313) | 2569 | รายฤดู | ✅ ใช้แล้ว | NB04 |  |
+| D52 | [จุดหลบร้อน (โรงเรียน/วัด)](https://cpudgiportal.bangkok.go.th/arcgis/rest/services/Hosted/Rest_500m/FeatureServer/0?f=pjson) | ทุกกลุ่ม | กทม. | จุด (279) | 2569 | รายฤดู | ✅ ใช้แล้ว | NB04 |  |
+| D53 | [ศูนย์บริการสาธารณสุข](https://data.bangkok.go.th/dataset/phc_2025) | ทุกกลุ่ม | สำนักอนามัย กทม. | จุด (69) | 2568 | - | ✅ ใช้แล้ว | NB04 |  |
+| D54 | [โรงพยาบาล กทม./รัฐ/เอกชน](https://cpudgiportal.bangkok.go.th/arcgis/rest/services/ด้านสาธารณสุข/FeatureServer?f=pjson) | ทุกกลุ่ม | กทม. | จุด (136) | - | - | ✅ ใช้แล้ว | NB04 |  |
+| D55 | [ตู้น้ำดื่มฟรี](https://data.bangkok.go.th/dataset/free-drinking-water) | ทุกกลุ่ม | สำนักงานสุขาภิบาลสิ่งแวดล้อม | จุด (207) | 2569 | - | ✅ ใช้แล้ว | NB04 |  |
+| D56 | [อาสาสมัครสาธารณสุข (อสส.)](https://data.bangkok.go.th/dataset/volunteer) | ทุกกลุ่ม | กองสร้างเสริมสุขภาพ กทม. | แขวง (ศบส.) | 2569 | รายปี | ✅ ใช้แล้ว | NB03 | กลไกหลักของ HEAT-SAFE |
+| D57 | ผู้ลงทะเบียนบัตรสวัสดิการแห่งรัฐ | รายได้น้อย | กระทรวงการคลัง | เขต | 2565– | - | 📨 ต้องขอ |  | ตัวชี้วัดรายได้น้อยในข้อเสนอ |
+| D58 | [คนจนเป้าหมาย (TPMAP)](https://www.tpmap.in.th/) | รายได้น้อย | สศช. | เขต/แขวง | 2560– | รายปี | 📥 ดาวน์โหลดเอง |  | ต้อง login |
 
 ## อาชีพกลางแจ้ง
 
 | id | ชุดข้อมูล (ลิงก์) | กลุ่มเป้าหมาย | หน่วยงาน | ระดับพื้นที่ | ช่วงเวลา | ความถี่ | สถานะ | NB | หมายเหตุ |
 |---|---|---|---|---|---|---|---|---|---|
-| D58 | [ผู้ค้าหาบเร่-แผงลอยในจุดผ่อนผัน](https://data.bangkok.go.th/dataset/ced37) | ทำงานกลางแจ้ง | สำนักเทศกิจ กทม. | จุด → เขต | 2568 | รายปี | ✅ ใช้แล้ว | NB03 |  |
-| D59 | [พื้นที่ทำการค้า/หาบเร่ 2567](https://data.bangkok.go.th/dataset/hawkercenter) | ทำงานกลางแจ้ง | สำนักการวางผังฯ กทม. | polygon | 2567 | - | 🟡 เปิดแต่ยังไม่ใช้ |  |  |
-| D60 | ไรเดอร์ส่งอาหาร/พัสดุ | ทำงานกลางแจ้ง | แพลตฟอร์ม (Grab, LINE MAN ฯลฯ) | - | - | - | ❌ ไม่มี |  | ขอความร่วมมือแพลตฟอร์ม หรือสำรวจตามจุดรอรับงาน |
-| D61 | [แรงงานนอกระบบ (เพศ/อายุ/อาชีพ)](https://catalogapi.nso.go.th/api/index?table=OS_02_0007_02) | ทำงานกลางแจ้ง | สำนักงานสถิติแห่งชาติ | จังหวัด | 2559–2568 | รายปี | 📥 ดาวน์โหลดเอง |  | API บล็อกการดึงจากเครื่องนี้ (WAF) |
-| D62 | [ผู้ประกันตนมาตรา 40](https://data.go.th/dataset/sso-insured-section-40) | ทำงานกลางแจ้ง | สำนักงานประกันสังคม | จังหวัด | 2560–2569 | รายเดือน | 📥 ดาวน์โหลดเอง |  |  |
-| D63 | [อาคารกำลังก่อสร้าง / ใบอนุญาตก่อสร้าง (proxy แรงงานก่อสร้าง)](https://cpudgiportal.bangkok.go.th/arcgis/rest/services/risk_bkk/RISK_ADMIN_BldgUnderCon2569_23092568/FeatureServer?f=pjson) | ทำงานกลางแจ้ง | สำนักการโยธา กทม. | จุด/เขต | 2569 | รายปี | 🟡 เปิดแต่ยังไม่ใช้ |  |  |
-| D64 | [ทะเบียนเกษตรกร](https://data.go.th/dataset/farmer1) | เกษตรกร | กรมส่งเสริมการเกษตร | จังหวัด | ล่าสุด | รายปี | 📨 ต้องขอ |  | ระดับเขตต้องขอจากสำนักงานเกษตรกรุงเทพมหานคร (หนองจอก ลาดกระบัง คลองสามวา ฯลฯ) |
-| D65 | [พื้นที่เกษตร (สัดส่วน crops/grass)](https://developers.google.com/earth-engine/datasets/catalog/GOOGLE_DYNAMICWORLD_V1) | เกษตรกร | Google/WRI | 10 ม. | 2025 | - | ✅ ใช้แล้ว | NB06 | proxy พื้นที่ที่มีเกษตรกรทำงานกลางแจ้ง |
-| D66 | แรงงานต่างด้าวรายเขต | แรงงานข้ามชาติ | กรมการจัดหางาน | เขต | - | - | 📨 ต้องขอ |  | อุปสรรคภาษาในการรับคำเตือน |
+| D59 | [ผู้ค้าหาบเร่-แผงลอยในจุดผ่อนผัน](https://data.bangkok.go.th/dataset/ced37) | ทำงานกลางแจ้ง | สำนักเทศกิจ กทม. | จุด → เขต | 2568 | รายปี | ✅ ใช้แล้ว | NB03 |  |
+| D60 | [พื้นที่ทำการค้า/หาบเร่ 2567](https://data.bangkok.go.th/dataset/hawkercenter) | ทำงานกลางแจ้ง | สำนักการวางผังฯ กทม. | polygon | 2567 | - | 🟡 เปิดแต่ยังไม่ใช้ |  |  |
+| D61 | ไรเดอร์ส่งอาหาร/พัสดุ | ทำงานกลางแจ้ง | แพลตฟอร์ม (Grab, LINE MAN ฯลฯ) | - | - | - | ❌ ไม่มี |  | ขอความร่วมมือแพลตฟอร์ม หรือสำรวจตามจุดรอรับงาน |
+| D62 | [แรงงานนอกระบบ (เพศ/อายุ/อาชีพ)](https://catalogapi.nso.go.th/api/index?table=OS_02_0007_02) | ทำงานกลางแจ้ง | สำนักงานสถิติแห่งชาติ | จังหวัด | 2559–2568 | รายปี | 📥 ดาวน์โหลดเอง |  | API บล็อกการดึงจากเครื่องนี้ (WAF) |
+| D63 | [ผู้ประกันตนมาตรา 40](https://data.go.th/dataset/sso-insured-section-40) | ทำงานกลางแจ้ง | สำนักงานประกันสังคม | จังหวัด | 2560–2569 | รายเดือน | 📥 ดาวน์โหลดเอง |  |  |
+| D64 | [อาคารกำลังก่อสร้าง / ใบอนุญาตก่อสร้าง (proxy แรงงานก่อสร้าง)](https://cpudgiportal.bangkok.go.th/arcgis/rest/services/risk_bkk/RISK_ADMIN_BldgUnderCon2569_23092568/FeatureServer?f=pjson) | ทำงานกลางแจ้ง | สำนักการโยธา กทม. | จุด/เขต | 2569 | รายปี | 🟡 เปิดแต่ยังไม่ใช้ |  |  |
+| D65 | [ทะเบียนเกษตรกร](https://data.go.th/dataset/farmer1) | เกษตรกร | กรมส่งเสริมการเกษตร | จังหวัด | ล่าสุด | รายปี | 📨 ต้องขอ |  | ระดับเขตต้องขอจากสำนักงานเกษตรกรุงเทพมหานคร (หนองจอก ลาดกระบัง คลองสามวา ฯลฯ) |
+| D66 | [พื้นที่เกษตร (สัดส่วน crops/grass)](https://developers.google.com/earth-engine/datasets/catalog/GOOGLE_DYNAMICWORLD_V1) | เกษตรกร | Google/WRI | 10 ม. | 2025 | - | ✅ ใช้แล้ว | NB06 | proxy พื้นที่ที่มีเกษตรกรทำงานกลางแจ้ง |
+| D67 | แรงงานต่างด้าวรายเขต | แรงงานข้ามชาติ | กรมการจัดหางาน | เขต | - | - | 📨 ต้องขอ |  | อุปสรรคภาษาในการรับคำเตือน |
