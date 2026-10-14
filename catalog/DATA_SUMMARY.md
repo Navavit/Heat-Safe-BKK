@@ -1,6 +1,6 @@
 # ตารางสรุปข้อมูลผลลัพธ์ (Data Summary) — HEAT-SAFE Bangkok Baseline
 
-สร้างอัตโนมัติจาก `notebooks/NB00_data_catalog.ipynb` เมื่อ 2026-10-14 11:53
+สร้างอัตโนมัติจาก `notebooks/NB00_data_catalog.ipynb` เมื่อ 2026-10-14 12:25
 
 ## ตัวเลขสำคัญ
 
@@ -28,13 +28,17 @@
 | ภัยความร้อน | LST กลางวัน ฤดูร้อน ระดับเขต (ต่ำสุด–สูงสุด) | 38.3–45.6 °C | `gee_district_summary.csv` |
 | ภัยความร้อน | LST กลางคืน ฤดูร้อน ระดับเขต (ต่ำสุด–สูงสุด) | 24.5–26.4 °C | `gee_district_summary.csv` |
 | ภัยความร้อน | % ผู้สูงอายุในพิกเซลร้อนจัด (≥P90) | 15.1% | `gee_district_summary.csv` |
+| ลมและการระบายอากาศ | ทิศลมหลักฤดูร้อน (สนามบิน 2 แห่ง) | S (55% ของชั่วโมงที่มีลม) | `wind_prevailing_hotseason.json` |
+| ลมและการระบายอากาศ | ลมเฉลี่ยฤดูร้อน สถานีกรุงเทพฯ / ดอนเมือง | 0.9 / 3.3 m/s · ลมสงบ 43% / 4% | `station_wind_hotseason.csv` |
+| ลมและการระบายอากาศ | VI ช่วงบ่าย ฤดูร้อน (มัธยฐาน) | 4,461 m²/s · กลางคืน 1,404 m²/s | `ventilation_daily_city.csv` |
+| ลมและการระบายอากาศ | % วัน VI ต่ำ ฤดูร้อน / ต.ค.–ม.ค. | 15% / 42% | `ventilation_daily_city.csv` |
+| ลมและการระบายอากาศ | λf ฤดูร้อน ระดับเขต (ต่ำสุด–สูงสุด) | 0.02 (หนองจอก) – 0.36 (บางรัก) | `baseline_district.csv` |
 | HVI (ร่าง) | 5 เขต HVI สูงสุด | บางซื่อ, บางกอกน้อย, ดุสิต, สายไหม, บางพลัด | `hvi_district.csv` |
 
 ## ไฟล์ข้อมูลใน `data/processed/`
 
 | ไฟล์ | NB | หน่วย | แถว | คอลัมน์ | ช่วงเวลา | คำอธิบาย |
 |---|---|---|---|---|---|---|
-| `data/processed/hvi_scenario_ventilation.csv` |  |  | 50 | 7 |  |  |
 | `data/processed/bkk_admin.gpkg [communities]` | NB01 | เขต/แขวง/ศบส./ชุมชน | 2,017 | 5 |  | ขอบเขตการปกครอง พื้นที่รับผิดชอบ ศบส. จุดชุมชน ชุมชนไม่จดทะเบียน |
 | `data/processed/bkk_admin.gpkg [communities_unregistered]` | NB01 | เขต/แขวง/ศบส./ชุมชน | 331 | 7 |  | ขอบเขตการปกครอง พื้นที่รับผิดชอบ ศบส. จุดชุมชน ชุมชนไม่จดทะเบียน |
 | `data/processed/bkk_admin.gpkg [districts]` | NB01 | เขต/แขวง/ศบส./ชุมชน | 50 | 4 |  | ขอบเขตการปกครอง พื้นที่รับผิดชอบ ศบส. จุดชุมชน ชุมชนไม่จดทะเบียน |
@@ -83,5 +87,6 @@
 | `data/processed/candidate_communities.csv` | NB07 | ชุมชน | 50 | 12 |  | ชุมชนผู้สมัคร (ร่าง) ใน 10 เขต HVI สูงสุด |
 | `data/processed/hvi_district.csv` | NB07 | เขต | 50 | 8 |  | คะแนน HVI รายมิติ อันดับ และเสถียรภาพ |
 | `data/processed/hvi_indicators_used.csv` | NB07 | - | 17 | 3 |  | ตัวชี้วัดและทิศทางที่ใช้ใน HVI |
+| `data/processed/hvi_scenario_ventilation.csv` | NB07 | เขต | 50 | 7 |  | HVI ทางเลือกที่รวม λf (การระบายอากาศของเมือง) — เทียบอันดับกับ HVI หลัก |
 
 คำอธิบายรายคอลัมน์ของตาราง baseline: [`data/processed/baseline_data_dictionary.csv`](../data/processed/baseline_data_dictionary.csv) · ทุกตารางรวมในไฟล์เดียว: [`catalog/data_catalog.xlsx`](data_catalog.xlsx)

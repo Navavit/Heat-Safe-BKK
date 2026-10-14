@@ -1,5 +1,4 @@
 file,notebook,unit,rows,columns,period,description,size_kb,fields
-data/processed/hvi_scenario_ventilation.csv,,,50,7,,,4,"dcode, dname, hvi, hvi_rank, hvi_vent, hvi_vent_rank, rank_change"
 data/processed/bkk_admin.gpkg [communities],NB01,เขต/แขวง/ศบส./ชุมชน,2017,5,,ขอบเขตการปกครอง พื้นที่รับผิดชอบ ศบส. จุดชุมชน ชุมชนไม่จดทะเบียน,1376,"comm_name, comm_type, dcode, scode, coord_ok"
 data/processed/bkk_admin.gpkg [communities_unregistered],NB01,เขต/แขวง/ศบส./ชุมชน,331,7,,ขอบเขตการปกครอง พื้นที่รับผิดชอบ ศบส. จุดชุมชน ชุมชนไม่จดทะเบียน,1376,"residence_status, district, com_house, residence_period, land_type02, issue_prob, com_name"
 data/processed/bkk_admin.gpkg [districts],NB01,เขต/แขวง/ศบส./ชุมชน,50,4,,ขอบเขตการปกครอง พื้นที่รับผิดชอบ ศบส. จุดชุมชน ชุมชนไม่จดทะเบียน,1376,"dcode, dname, dname_en, area_km2"
@@ -48,3 +47,4 @@ data/processed/baseline_district.gpkg [baseline_district],NB07,เขต,50,98,,
 data/processed/candidate_communities.csv,NB07,ชุมชน,50,12,,ชุมชนผู้สมัคร (ร่าง) ใน 10 เขต HVI สูงสุด,18,"hvi_rank, dname, comm_name, comm_type, comm_score, dist_cool_any_m, nearest_cool_any, dist_phc_m, nearest_phc, lst_recent, modis_night, ndvi_recent"
 data/processed/hvi_district.csv,NB07,เขต,50,8,,คะแนน HVI รายมิติ อันดับ และเสถียรภาพ,6,"dcode, dname, hazard_exposure, sensitivity, adaptive_capacity, hvi, hvi_rank, top10_stability"
 data/processed/hvi_indicators_used.csv,NB07,-,17,3,,ตัวชี้วัดและทิศทางที่ใช้ใน HVI,1,"domain, indicator, direction"
+data/processed/hvi_scenario_ventilation.csv,NB07,เขต,50,7,,HVI ทางเลือกที่รวม λf (การระบายอากาศของเมือง) — เทียบอันดับกับ HVI หลัก,4,"dcode, dname, hvi, hvi_rank, hvi_vent, hvi_vent_rank, rank_change"

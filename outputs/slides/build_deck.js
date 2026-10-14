@@ -196,9 +196,9 @@ function sectionSlide(title, desc, section) {
 }
 
 // equation table: rows = [indicator, equationRuns(or string), inputs]
-function eqTable(slide, rows, y, colW, fontSize) {
+function eqTable(slide, rows, y, colW, fontSize, heads) {
   const fs = fontSize || 14;
-  const head = ["ตัวชี้วัด", "สมการ / วิธีคำนวณ", "ข้อมูลที่ใช้ (แหล่ง)"].map((t) => ({
+  const head = (heads || ["ตัวชี้วัด", "สมการ / วิธีคำนวณ", "ข้อมูลที่ใช้ (แหล่ง)"]).map((t) => ({
     text: t, options: { bold: true, color: HEX.lt1, fill: { color: HEX.dk1 }, fontSize: fs },
   }));
   const body = rows.map((r, i) => [
@@ -427,6 +427,26 @@ s = content(`ลิงก์แหล่งข้อมูลต้นทาง:
 }
 source(s, "คลิกชื่อชุดข้อมูลเพื่อเปิดเว็บต้นทาง · ชั้นข้อมูล GIS กทม. ลิงก์ไปที่ metadata (?f=pjson) เพราะหน้า HTML ของ server ปิดอยู่ · GEE ลิงก์ไปหน้า Data Catalog · รายละเอียดเต็ม: catalog/DATA_CATALOG.md");
 s.addNotes("ทุกชุดข้อมูลที่ใช้ในการทำ baseline คลิกไปที่แหล่งต้นทางได้ รายการนี้อ่านจาก catalog/data_catalog.csv ตอนสร้างสไลด์ จึงตรงกับ catalog และ README เสมอ");
+
+// =====================================================================
+// FEATURES (ตัวแปรของแต่ละ notebook — นับจาก catalog/data_features.csv)
+// =====================================================================
+{
+  const FEAT = readCsv(path.join(ROOT, "catalog/data_features.csv")).filter((r) => !r.file.includes(".gpkg ["));   // ไม่นับชั้น gpkg ที่ซ้ำกับ csv
+  const nbStat = (nb) => { const f = FEAT.filter((r) => r.notebook === nb); return `${new Set(f.map((r) => r.file)).size} ไฟล์ · ${f.length} ตัวแปร`; };
+  s = content(`ตัวแปร (features) ที่ได้: ${FEAT.length.toLocaleString("en-US")} ตัวแปรใน ${new Set(FEAT.map((r) => r.file)).size} ไฟล์`, "บทนำ");
+  eqTable(s, [
+    ["NB01 ขอบเขต", "รหัส/ชื่อเขต แขวง (ไทย/อังกฤษ) · พื้นที่ · ขอบเขต ศบส. · ชุมชน: ชื่อ ประเภท พิกัด", nbStat("NB01")],
+    ["NB02 ประชากร", "ชาย/หญิง รายอายุ 0–100+ ปี 2559–2568 · % 0–4, 0–14, 60+, 70+, 80+ · ดัชนีผู้สูงอายุ · อัตราพึ่งพิง", nbStat("NB02")],
+    ["NB03 กลุ่มเปราะบาง", "ติดบ้าน/ติดเตียง/ติดสังคม · คนพิการแยกประเภท · เบี้ยยังชีพ · คัดกรอง NCD · อสส. · ชุมชนแออัด · หาบเร่ · heat stroke", nbStat("NB03")],
+    ["NB04 การเข้าถึง", "ระยะชุมชน → ที่หลบร้อน ศบส. รพ. ตู้น้ำ สวน · ความจุที่หลบร้อน · % ชุมชนเข้าถึง 300/500/1,000 ม. · พื้นที่สีเขียว", nbStat("NB04")],
+    ["NB05 สถานี + ลม", "อุณหภูมิ ความชื้น จุดน้ำค้าง Heat Index ระดับสี PM2.5 ลม (ความเร็ว/ทิศ) รายชั่วโมง → รายวัน → ฤดูร้อน · แนวโน้ม · คลื่นความร้อน", nbStat("NB05")],
+    ["NB06 GEE", "LST กลางวัน/คืน · NDVI · สิ่งปลูกสร้าง/ต้นไม้ · ความสูงอาคาร λp λf z0 · ผู้สูงอายุในพิกเซลร้อน · ERA5 HI · VI การระบายอากาศ", nbStat("NB06")],
+    ["NB07 Baseline + HVI", "ตาราง 50 เขต (รวมทุกตัวชี้วัด) · คะแนน 3 มิติ · HVI · อันดับ · เสถียรภาพ · ชุมชนผู้สมัคร · HVI ทางเลือก + λf", nbStat("NB07")],
+  ], 1.35, [2.6, 7.0, 2.533], 13, ["ขั้น / notebook", "ตัวแปรหลักที่ได้", "ไฟล์ผลลัพธ์"]);
+  source(s, "รายละเอียดทุกตัวแปร (คำอธิบาย หน่วย ชนิด % มีค่า ช่วงค่า): catalog/DATA_FEATURES.md · ตัวแปรที่ดึงจากแหล่งต้นทาง: คอลัมน์ ตัวแปรที่ใช้ ใน DATA_CATALOG.md");
+  s.addNotes("สรุปว่าแต่ละขั้นของ pipeline ได้ตัวแปรอะไร จำนวนนับจากพจนานุกรมตัวแปรที่ NB00 สร้างอัตโนมัติ ไม่รวมชั้น GeoPackage ที่ซ้ำกับไฟล์ CSV");
+}
 
 // =====================================================================
 // METHODS

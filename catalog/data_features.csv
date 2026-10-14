@@ -1,0 +1,706 @@
+file,notebook,column,description,unit,dtype,non_null_pct,range_or_examples
+access_community.csv,NB04,comm_name,ชื่อชุมชน,,str,100.0,"1,981 ค่า เช่น ชุมชนธนินธร 2, ชุมชนหรรษา 79, ชุมชนร่วมใจรักคลองเปรมประชากร, ชุมชนวัดดงมูลเหล็ก"
+access_community.csv,NB04,comm_type,ประเภทชุมชน (แออัด/ชานเมือง/เมือง/อาคารสูง/หมู่บ้านจัดสรร/เคหะ),,str,100.0,"5 ค่า เช่น ชุมชนเมือง, ชุมชนแออัด, ชุมชนชานเมือง, ชุมชนอาคารสูง"
+access_community.csv,NB04,dcode,รหัสเขต (4 หลัก),,int64,100.0,"1,001 – 1,050"
+access_community.csv,NB04,scode,รหัสแขวง 6 หลัก,,int64,100.0,1.001e+05 – 1.05e+05
+access_community.csv,NB04,dist_cool_any_m,ระยะถึงห้อง/จุดหลบร้อนที่ใกล้ที่สุด (เส้นตรง),ม.,float64,100.0,8 – 1.236e+04
+access_community.csv,NB04,nearest_cool_any,ชื่อห้อง/จุดหลบร้อนที่ใกล้ที่สุด,,str,100.0,"464 ค่า เช่น สวนหย่อมหน้ากองบังคับการตำรวจนครบาล 2, โรงเรียนวัดอุดมรังสี, ศูนย์นันทนาการอัมพวา, ศูนย์บร"
+access_community.csv,NB04,dist_cool_room_m,ระยะถึงห้องหลบร้อนที่ใกล้ที่สุด,ม.,float64,100.0,36 – 1.47e+04
+access_community.csv,NB04,nearest_cool_room,ชื่อห้องหลบร้อนที่ใกล้ที่สุด,,str,100.0,"284 ค่า เช่น โรงเรียนพหลโยธิน(พ่วงเจริญอุปถัมภ์), โรงเรียนวัดอุดมรังสี, ศูนย์นันทนาการอัมพวา, ศูนย์บริก"
+access_community.csv,NB04,dist_phc_m,ระยะถึง ศบส. ที่ใกล้ที่สุด,ม.,float64,100.0,53 – 1.611e+04
+access_community.csv,NB04,nearest_phc,ชื่อ ศบส. ที่ใกล้ที่สุด,,str,100.0,"69 ค่า เช่น ศูนย์บริการสาธารณสุข 60 รสสุคนธ์ มโนชญากร, ศูนย์บริการสาธารณสุข 48 นาควัชระอุทิศ, ศูนย์บริ"
+access_community.csv,NB04,dist_hospital_m,ระยะถึงโรงพยาบาลที่ใกล้ที่สุด,ม.,float64,100.0,33 – 1.161e+04
+access_community.csv,NB04,nearest_hospital,ชื่อโรงพยาบาลที่ใกล้ที่สุด,,str,100.0,"125 ค่า เช่น โรงพยาบาลบี.แคร์.เมดิคอลเซ็นเตอร์, โรงพยาบาลวิชัยเวช อินเตอร์เนชั่นแนล หนองแขม, โรงพยาบาลธ"
+access_community.csv,NB04,dist_water_m,ระยะถึงตู้น้ำดื่มฟรีที่ใกล้ที่สุด,ม.,float64,100.0,41 – 1.258e+04
+access_community.csv,NB04,nearest_water,ชื่อตู้น้ำที่ใกล้ที่สุด,,str,100.0,"186 ค่า เช่น ศูนย์นันทนาการดอนเมือง, อาคารสำนักงานเขตหนองแแขม (จุดบริการประชาชน ชั้น 1)  , ศูนย์บริการส"
+access_community.csv,NB04,dist_park_m,ระยะถึงสวนสาธารณะที่ใกล้ที่สุด,ม.,float64,100.0,56 – 1.754e+04
+access_community.csv,NB04,nearest_park,ชื่อสวนที่ใกล้ที่สุด,,str,100.0,"47 ค่า เช่น สวนรมณีย์ทุ่งสีกัน, สวนบางแคภิรมย์, สวนสิรินธรา พฤกษาพรรณ, สนามหลวง"
+access_community.gpkg [access_community],NB04,comm_name,ชื่อชุมชน,,str,100.0,"1,981 ค่า เช่น ชุมชนธนินธร 2, ชุมชนหรรษา 79, ชุมชนร่วมใจรักคลองเปรมประชากร, ชุมชนวัดดงมูลเหล็ก"
+access_community.gpkg [access_community],NB04,comm_type,ประเภทชุมชน (แออัด/ชานเมือง/เมือง/อาคารสูง/หมู่บ้านจัดสรร/เคหะ),,str,100.0,"5 ค่า เช่น ชุมชนเมือง, ชุมชนแออัด, ชุมชนชานเมือง, ชุมชนอาคารสูง"
+access_community.gpkg [access_community],NB04,dcode,รหัสเขต (4 หลัก),,str,100.0,"50 ค่า เช่น 1036, 1023, 1020, 1005"
+access_community.gpkg [access_community],NB04,scode,รหัสแขวง 6 หลัก,,str,100.0,"159 ค่า เช่น 103605, 102302, 103602, 102005"
+access_community.gpkg [access_community],NB04,dist_cool_any_m,ระยะถึงห้อง/จุดหลบร้อนที่ใกล้ที่สุด (เส้นตรง),ม.,float64,100.0,8 – 1.236e+04
+access_community.gpkg [access_community],NB04,nearest_cool_any,ชื่อห้อง/จุดหลบร้อนที่ใกล้ที่สุด,,str,100.0,"464 ค่า เช่น สวนหย่อมหน้ากองบังคับการตำรวจนครบาล 2, โรงเรียนวัดอุดมรังสี, ศูนย์นันทนาการอัมพวา, ศูนย์บร"
+access_community.gpkg [access_community],NB04,dist_cool_room_m,ระยะถึงห้องหลบร้อนที่ใกล้ที่สุด,ม.,float64,100.0,36 – 1.47e+04
+access_community.gpkg [access_community],NB04,nearest_cool_room,ชื่อห้องหลบร้อนที่ใกล้ที่สุด,,str,100.0,"284 ค่า เช่น โรงเรียนพหลโยธิน(พ่วงเจริญอุปถัมภ์), โรงเรียนวัดอุดมรังสี, ศูนย์นันทนาการอัมพวา, ศูนย์บริก"
+access_community.gpkg [access_community],NB04,dist_phc_m,ระยะถึง ศบส. ที่ใกล้ที่สุด,ม.,float64,100.0,53 – 1.611e+04
+access_community.gpkg [access_community],NB04,nearest_phc,ชื่อ ศบส. ที่ใกล้ที่สุด,,str,100.0,"69 ค่า เช่น ศูนย์บริการสาธารณสุข 60 รสสุคนธ์ มโนชญากร, ศูนย์บริการสาธารณสุข 48 นาควัชระอุทิศ, ศูนย์บริ"
+access_community.gpkg [access_community],NB04,dist_hospital_m,ระยะถึงโรงพยาบาลที่ใกล้ที่สุด,ม.,float64,100.0,33 – 1.161e+04
+access_community.gpkg [access_community],NB04,nearest_hospital,ชื่อโรงพยาบาลที่ใกล้ที่สุด,,str,100.0,"125 ค่า เช่น โรงพยาบาลบี.แคร์.เมดิคอลเซ็นเตอร์, โรงพยาบาลวิชัยเวช อินเตอร์เนชั่นแนล หนองแขม, โรงพยาบาลธ"
+access_community.gpkg [access_community],NB04,dist_water_m,ระยะถึงตู้น้ำดื่มฟรีที่ใกล้ที่สุด,ม.,float64,100.0,41 – 1.258e+04
+access_community.gpkg [access_community],NB04,nearest_water,ชื่อตู้น้ำที่ใกล้ที่สุด,,str,100.0,"186 ค่า เช่น ศูนย์นันทนาการดอนเมือง, อาคารสำนักงานเขตหนองแแขม (จุดบริการประชาชน ชั้น 1)  , ศูนย์บริการส"
+access_community.gpkg [access_community],NB04,dist_park_m,ระยะถึงสวนสาธารณะที่ใกล้ที่สุด,ม.,float64,100.0,56 – 1.754e+04
+access_community.gpkg [access_community],NB04,nearest_park,ชื่อสวนที่ใกล้ที่สุด,,str,100.0,"47 ค่า เช่น สวนรมณีย์ทุ่งสีกัน, สวนบางแคภิรมย์, สวนสิรินธรา พฤกษาพรรณ, สนามหลวง"
+access_district.csv,NB04,dcode,รหัสเขต (4 หลัก),,int64,100.0,"1,001 – 1,050"
+access_district.csv,NB04,dname,ชื่อเขต,,str,100.0,"50 ค่า เช่น พระนคร, ดุสิต, หนองจอก, บางรัก"
+access_district.csv,NB04,area_km2,พื้นที่เขต,ตร.กม.,float64,100.0,1.414 – 237.1
+access_district.csv,NB04,cool_point,จุดหลบร้อน,แห่ง,int64,100.0,0 – 37
+access_district.csv,NB04,cool_room,ห้องหลบร้อน,แห่ง,int64,100.0,2 – 21
+access_district.csv,NB04,hospital_bma,โรงพยาบาลสังกัด กทม.,แห่ง,int64,100.0,0 – 1
+access_district.csv,NB04,hospital_gov,โรงพยาบาลรัฐ (ไม่ใช่ กทม.),แห่ง,int64,100.0,0 – 10
+access_district.csv,NB04,hospital_private,โรงพยาบาลเอกชน,แห่ง,int64,100.0,0 – 9
+access_district.csv,NB04,park,สวนสาธารณะ,แห่ง,int64,100.0,0 – 3
+access_district.csv,NB04,phc,ศูนย์บริการสาธารณสุข,แห่ง,int64,100.0,1 – 3
+access_district.csv,NB04,water,ตู้น้ำดื่มฟรี,จุด,int64,100.0,1 – 13
+access_district.csv,NB04,cool_capacity,ความจุพื้นที่หลบร้อน (เฉพาะที่ระบุ),ที่,float64,100.0,"5 – 1,221"
+access_district.csv,NB04,hospital_beds,จำนวนเตียง รพ. (กทม./รัฐ/เอกชน),เตียง,float64,100.0,"0 – 5,926"
+access_district.csv,NB04,green_m2_per_person,พื้นที่สีเขียวต่อคน,ตร.ม./คน,float64,100.0,0.53 – 262.5
+access_district.csv,NB04,green_pct_area,พื้นที่สีเขียว % ของพื้นที่เขต,%,float64,100.0,0.69 – 40.27
+access_district.csv,NB04,trees_planted,ต้นไม้ที่ปลูก (โครงการล้านต้น),ต้น,int64,100.0,"6,706 – 2.163e+05"
+access_district.csv,NB04,trees_per_km2,ต้นไม้ที่ปลูก (โครงการล้านต้น) ต่อ ตร.กม.,ต้น/ตร.กม.,float64,100.0,"183.1 – 5,877"
+access_district.csv,NB04,pop_age_known,ประชากรตามทะเบียนที่ระบุอายุ,คน,int64,100.0,1.739e+04 – 2.133e+05
+access_district.csv,NB04,age60p,ประชากรอายุ 60 ปีขึ้นไป,คน,int64,100.0,"6,523 – 4.912e+04"
+access_district.csv,NB04,cool_sites,ห้อง + จุดหลบร้อน,แห่ง,int64,100.0,4 – 58
+access_district.csv,NB04,cool_sites_per10k_60p,"ห้อง/จุดหลบร้อน ต่อผู้สูงอายุ 10,000 คน","ต่อ 10,000",float64,100.0,1.118 – 15.71
+access_district.csv,NB04,cool_capacity_per1k_60p,"ความจุพื้นที่หลบร้อน ต่อผู้สูงอายุ 1,000 คน","ที่/1,000",float64,100.0,0.3374 – 51.86
+access_district.csv,NB04,phc_per100k,"ศบส. ต่อประชากร 100,000 คน","ต่อ 100,000",float64,100.0,0.4688 – 5.856
+access_district.csv,NB04,beds_per1k,"เตียงโรงพยาบาลต่อประชากร 1,000 คน","ต่อ 1,000",float64,100.0,0 – 106.2
+access_district.csv,NB04,pct_comm_cool_300m,% ชุมชนมีที่หลบร้อนในระยะ 300 ม.,%,float64,100.0,0 – 82.35
+access_district.csv,NB04,pct_comm_cool_500m,% ชุมชนที่มีพื้นที่หลบร้อนในระยะ 500 ม. (เส้นตรง),%,float64,100.0,0 – 100
+access_district.csv,NB04,pct_comm_cool_1000m,% ชุมชนมีที่หลบร้อนในระยะ 1 กม.,%,float64,100.0,27.85 – 100
+access_district.csv,NB04,median_comm_dist_cool_m,ระยะมัธยฐานจากชุมชนถึงที่หลบร้อน,ม.,float64,100.0,"170.5 – 1,606"
+access_district.csv,NB04,median_comm_dist_phc_m,ระยะมัธยฐานจากชุมชนถึง ศบส. ที่ใกล้ที่สุด,ม.,float64,100.0,"510.5 – 6,108"
+baseline_data_dictionary.csv,NB07,column,ชื่อคอลัมน์,,str,100.0,"92 ค่า เช่น dcode, dname, area_km2, pop_age_known"
+baseline_data_dictionary.csv,NB07,description,คำอธิบาย,,str,100.0,"67 ค่า เช่น รหัสเขต (4 หลัก), ชื่อเขต, พื้นที่เขต, ประชากรตามทะเบียนที่ระบุอายุ"
+baseline_data_dictionary.csv,NB07,unit,หน่วย,,str,66.3,"19 ค่า เช่น ตร.กม., คน, คน/ตร.กม., %"
+baseline_data_dictionary.csv,NB07,source,แหล่งข้อมูล,,str,71.7,"24 ค่า เช่น สำนักการวางผังฯ กทม., คำนวณจากขอบเขต (EPSG:32647), DOPA, กองการพยาบาลสาธารณสุข กทม."
+baseline_data_dictionary.csv,NB07,period,ช่วงเวลา,,str,68.5,"20 ค่า เช่น 2560, ธ.ค. 2568, 2568, 2559→2568"
+baseline_data_dictionary.csv,NB07,in_table,อยู่ในตาราง baseline หรือไม่,จริง/เท็จ,bool,100.0,จริง 100%
+baseline_district.csv,NB07,dcode,รหัสเขต (4 หลัก),,int64,100.0,"1,001 – 1,050"
+baseline_district.csv,NB07,dname,ชื่อเขต,,str,100.0,"50 ค่า เช่น พระนคร, ดุสิต, หนองจอก, บางรัก"
+baseline_district.csv,NB07,dname_en,ชื่อเขตภาษาอังกฤษ,,str,100.0,"50 ค่า เช่น Phra Nakhon, Dusit, Nong Chok, Bang Rak"
+baseline_district.csv,NB07,area_km2,พื้นที่เขต,ตร.กม.,float64,100.0,1.414 – 237.1
+baseline_district.csv,NB07,pop_age_known,ประชากรตามทะเบียนที่ระบุอายุ,คน,int64,100.0,1.739e+04 – 2.133e+05
+baseline_district.csv,NB07,age0_4,ประชากรอายุ 0–4 ปี,คน,int64,100.0,"284 – 8,114"
+baseline_district.csv,NB07,age0_14,ประชากรอายุ 0–14 ปี,คน,int64,100.0,"1,296 – 3.084e+04"
+baseline_district.csv,NB07,age15_59,ประชากรอายุ 15–59 ปี,คน,int64,100.0,"9,574 – 1.455e+05"
+baseline_district.csv,NB07,age60p,ประชากรอายุ 60 ปีขึ้นไป,คน,int64,100.0,"6,523 – 4.912e+04"
+baseline_district.csv,NB07,age70p,ประชากรอายุ 70 ปีขึ้นไป,คน,int64,100.0,"3,646 – 2.169e+04"
+baseline_district.csv,NB07,age80p,ประชากรอายุ 80 ปีขึ้นไป,คน,int64,100.0,"1,296 – 8,081"
+baseline_district.csv,NB07,pct_age0_4,สัดส่วนเด็ก 0–4 ปี,%,float64,100.0,1.621 – 4.352
+baseline_district.csv,NB07,pct_age0_14,สัดส่วนเด็ก 0–14 ปี,%,float64,100.0,7.451 – 16.05
+baseline_district.csv,NB07,pct_age60p,สัดส่วนผู้สูงอายุ 60+,%,float64,100.0,16.15 – 37.5
+baseline_district.csv,NB07,pct_age70p,สัดส่วนผู้สูงอายุ 70+,%,float64,100.0,6.054 – 20.96
+baseline_district.csv,NB07,pct_age80p,สัดส่วนผู้สูงอายุ 80+,%,float64,100.0,1.655 – 9.508
+baseline_district.csv,NB07,ageing_index,ดัชนีผู้สูงอายุ (60+ / 0–14 × 100),,float64,100.0,100.6 – 503.3
+baseline_district.csv,NB07,old_dependency,อัตราพึ่งพิงวัยสูงอายุ (60+ / 15–59 × 100),,float64,100.0,23.81 – 68.13
+baseline_district.csv,NB07,female_60p,ผู้สูงอายุหญิง 60+,คน,int64,100.0,"3,788 – 2.923e+04"
+baseline_district.csv,NB07,chg_pct_age60p_10y,สัดส่วน 60+ ที่เพิ่มขึ้นใน 10 ปี,จุด %,float64,100.0,4.891 – 11.76
+baseline_district.csv,NB07,homebound,ผู้ป่วยติดบ้าน (รายงาน ศบส.),คน,int64,100.0,6 – 279
+baseline_district.csv,NB07,bedbound,ผู้ป่วยติดเตียง (รายงาน ศบส.),คน,int64,100.0,5 – 216
+baseline_district.csv,NB07,socialbound,ผู้สูงอายุติดสังคม (รายงาน ศบส.),คน,int64,100.0,"9 – 2,574"
+baseline_district.csv,NB07,hhc_homebound,ติดบ้านในทะเบียน HHC/LTC (นับฝั่ง server),คน,int64,100.0,7 – 259
+baseline_district.csv,NB07,hhc_bedbound,ติดเตียงในทะเบียน HHC/LTC (นับฝั่ง server),คน,int64,100.0,4 – 213
+baseline_district.csv,NB07,disabled_total,คนพิการที่มีบัตร,คน,int64,100.0,"406 – 4,936"
+baseline_district.csv,NB07,dis_move,คนพิการทางการเคลื่อนไหว,คน,int64,100.0,"125 – 2,324"
+baseline_district.csv,NB07,dis_sight,คนพิการทางการเห็น,คน,int64,100.0,19 – 219
+baseline_district.csv,NB07,dis_hear,คนพิการทางการได้ยิน,คน,int64,100.0,"135 – 1,048"
+baseline_district.csv,NB07,dis_mind,คนพิการทางจิตใจ/พฤติกรรม,คน,int64,100.0,39 – 413
+baseline_district.csv,NB07,dis_brain,คนพิการทางสติปัญญา/การเรียนรู้,คน,int64,100.0,21 – 400
+baseline_district.csv,NB07,disabled_allowance,ผู้รับเบี้ยความพิการ,คน,int64,100.0,"374 – 5,531"
+baseline_district.csv,NB07,elder_allowance,ผู้สูงอายุรับเบี้ยยังชีพ,คน,float64,100.0,"5,411 – 3.682e+04"
+baseline_district.csv,NB07,ncd_screened,ผู้ได้รับการคัดกรอง NCD,คน,int64,100.0,"189 – 3,237"
+baseline_district.csv,NB07,pct_risk_dm,เสี่ยงเบาหวาน (% ของผู้ถูกคัดกรอง),%,float64,100.0,1.411 – 15.81
+baseline_district.csv,NB07,pct_risk_ht,เสี่ยงความดันโลหิตสูง (% ของผู้ถูกคัดกรอง),%,float64,100.0,33.69 – 56.05
+baseline_district.csv,NB07,vhv,อาสาสมัครสาธารณสุข (อสส.),คน,int64,100.0,47 – 930
+baseline_district.csv,NB07,vhv_avg_age,อายุเฉลี่ยของ อสส.,ปี,float64,100.0,59 – 73
+baseline_district.csv,NB07,n_communities,จำนวนชุมชนจดทะเบียน,แห่ง,int64,100.0,12 – 99
+baseline_district.csv,NB07,slum_pop,ประชากรชุมชนแออัด,คน,float64,100.0,0 – 8.798e+04
+baseline_district.csv,NB07,n_slum,จำนวนชุมชนแออัด,แห่ง,float64,92.0,1 – 47
+baseline_district.csv,NB07,hawker_points,จุดผ่อนผันหาบเร่-แผงลอย,จุด,float64,28.0,1 – 8
+baseline_district.csv,NB07,hawker_vendors,ผู้ค้าหาบเร่ในจุดผ่อนผัน,ราย,float64,28.0,0 – 972
+baseline_district.csv,NB07,homebound_bedbound_per1k_60p,"ติดบ้าน+ติดเตียง ต่อผู้สูงอายุ 1,000 คน","ต่อ 1,000",float64,100.0,1.686 – 13.46
+baseline_district.csv,NB07,hhc_per1k_60p,"ทะเบียน HHC/LTC (ติดบ้าน+ติดเตียง) ต่อผู้สูงอายุ 1,000 คน","ต่อ 1,000",float64,100.0,1.686 – 13.73
+baseline_district.csv,NB07,disabled_per1k,"คนพิการมีบัตร ต่อประชากร 1,000 คน","ต่อ 1,000",float64,100.0,12.5 – 31.53
+baseline_district.csv,NB07,elder_allowance_pct_60p,สัดส่วนผู้สูงอายุที่รับเบี้ยยังชีพ,%,float64,100.0,50.7 – 82.95
+baseline_district.csv,NB07,vhv_per1k_60p,"อสส. ต่อผู้สูงอายุ 1,000 คน","ต่อ 1,000",float64,100.0,2.908 – 25.19
+baseline_district.csv,NB07,slum_pop_pct,ประชากรชุมชนแออัด / ประชากรตามทะเบียน (ตัวเศษ-ตัวส่วนต่างแหล่ง อาจเกิน 100% ในเขตชั้นใน),%,float64,100.0,0 – 95.46
+baseline_district.csv,NB07,hawker_per10k,"ผู้ค้าหาบเร่ ต่อประชากร 10,000 คน","ต่อ 10,000",float64,100.0,0 – 260.4
+baseline_district.csv,NB07,cool_point,จุดหลบร้อน,แห่ง,int64,100.0,0 – 37
+baseline_district.csv,NB07,cool_room,ห้องหลบร้อน,แห่ง,int64,100.0,2 – 21
+baseline_district.csv,NB07,hospital_bma,โรงพยาบาลสังกัด กทม.,แห่ง,int64,100.0,0 – 1
+baseline_district.csv,NB07,hospital_gov,โรงพยาบาลรัฐ (ไม่ใช่ กทม.),แห่ง,int64,100.0,0 – 10
+baseline_district.csv,NB07,hospital_private,โรงพยาบาลเอกชน,แห่ง,int64,100.0,0 – 9
+baseline_district.csv,NB07,park,สวนสาธารณะ,แห่ง,int64,100.0,0 – 3
+baseline_district.csv,NB07,phc,ศูนย์บริการสาธารณสุข,แห่ง,int64,100.0,1 – 3
+baseline_district.csv,NB07,water,ตู้น้ำดื่มฟรี,จุด,int64,100.0,1 – 13
+baseline_district.csv,NB07,cool_capacity,ความจุพื้นที่หลบร้อน (เฉพาะที่ระบุ),ที่,float64,100.0,"5 – 1,221"
+baseline_district.csv,NB07,hospital_beds,จำนวนเตียง รพ. (กทม./รัฐ/เอกชน),เตียง,float64,100.0,"0 – 5,926"
+baseline_district.csv,NB07,green_m2_per_person,พื้นที่สีเขียวต่อคน,ตร.ม./คน,float64,100.0,0.53 – 262.5
+baseline_district.csv,NB07,green_pct_area,พื้นที่สีเขียว % ของพื้นที่เขต,%,float64,100.0,0.69 – 40.27
+baseline_district.csv,NB07,trees_planted,ต้นไม้ที่ปลูก (โครงการล้านต้น),ต้น,int64,100.0,"6,706 – 2.163e+05"
+baseline_district.csv,NB07,trees_per_km2,ต้นไม้ที่ปลูก (โครงการล้านต้น) ต่อ ตร.กม.,ต้น/ตร.กม.,float64,100.0,"183.1 – 5,877"
+baseline_district.csv,NB07,cool_sites,ห้อง + จุดหลบร้อน,แห่ง,int64,100.0,4 – 58
+baseline_district.csv,NB07,cool_sites_per10k_60p,"ห้อง/จุดหลบร้อน ต่อผู้สูงอายุ 10,000 คน","ต่อ 10,000",float64,100.0,1.118 – 15.71
+baseline_district.csv,NB07,cool_capacity_per1k_60p,"ความจุพื้นที่หลบร้อน ต่อผู้สูงอายุ 1,000 คน","ที่/1,000",float64,100.0,0.3374 – 51.86
+baseline_district.csv,NB07,phc_per100k,"ศบส. ต่อประชากร 100,000 คน","ต่อ 100,000",float64,100.0,0.4688 – 5.856
+baseline_district.csv,NB07,beds_per1k,"เตียงโรงพยาบาลต่อประชากร 1,000 คน","ต่อ 1,000",float64,100.0,0 – 106.2
+baseline_district.csv,NB07,pct_comm_cool_300m,% ชุมชนมีที่หลบร้อนในระยะ 300 ม.,%,float64,100.0,0 – 82.35
+baseline_district.csv,NB07,pct_comm_cool_500m,% ชุมชนที่มีพื้นที่หลบร้อนในระยะ 500 ม. (เส้นตรง),%,float64,100.0,0 – 100
+baseline_district.csv,NB07,pct_comm_cool_1000m,% ชุมชนมีที่หลบร้อนในระยะ 1 กม.,%,float64,100.0,27.85 – 100
+baseline_district.csv,NB07,median_comm_dist_cool_m,ระยะมัธยฐานจากชุมชนถึงที่หลบร้อน,ม.,float64,100.0,"170.5 – 1,606"
+baseline_district.csv,NB07,median_comm_dist_phc_m,ระยะมัธยฐานจากชุมชนถึง ศบส. ที่ใกล้ที่สุด,ม.,float64,100.0,"510.5 – 6,108"
+baseline_district.csv,NB07,lst_pop60_weighted,LST ถ่วงน้ำหนักด้วยผู้สูงอายุ,°C,float64,100.0,41.73 – 45.9
+baseline_district.csv,NB07,pct_pop60_in_hot,% ผู้สูงอายุในพิกเซล LST ≥ P90,%,float64,100.0,0.1673 – 48.8
+baseline_district.csv,NB07,lst_recent,"อุณหภูมิพื้นผิวกลางวัน ฤดูร้อน (Landsat, ค่ามัธยฐานหลายปี)",°C,float64,100.0,38.3 – 45.62
+baseline_district.csv,NB07,ndvi_recent,NDVI ฤดูร้อน,,float64,100.0,0.1431 – 0.4538
+baseline_district.csv,NB07,dw_built,สัดส่วนสิ่งปลูกสร้าง,0–1,float64,100.0,0.2437 – 0.6906
+baseline_district.csv,NB07,dw_trees,สัดส่วนต้นไม้,0–1,float64,100.0,0.02873 – 0.1668
+baseline_district.csv,NB07,bldg_presence,ความน่าจะเป็นที่มีอาคารเฉลี่ย (Open Buildings),0–1,float64,100.0,0.05275 – 0.438
+baseline_district.csv,NB07,bldg_height,ความสูงอาคารเฉลี่ย,ม.,float64,100.0,0.3601 – 8.528
+baseline_district.csv,NB07,modis_day,อุณหภูมิพื้นผิวกลางวัน 13:30 ฤดูร้อน,°C,float64,100.0,35.95 – 41.72
+baseline_district.csv,NB07,modis_night,อุณหภูมิพื้นผิวกลางคืน 01:30 ฤดูร้อน,°C,float64,100.0,24.51 – 26.41
+baseline_district.csv,NB07,lambda_p,สัดส่วนพื้นที่หลังคาอาคาร λp,0–1,float64,100.0,0.0491 – 0.5053
+baseline_district.csv,NB07,lf_hot,ดัชนีพื้นที่หน้าตัดรับลม λf ถ่วงทิศลมฤดูร้อน (สูง = ระบายอากาศไม่ดี),ม²/ม²,float64,100.0,0.01768 – 0.3572
+baseline_district.csv,NB07,lf_ns,λf สำหรับลมแนวเหนือ–ใต้,ม²/ม²,float64,100.0,0.01544 – 0.3176
+baseline_district.csv,NB07,lf_ew,λf สำหรับลมแนวตะวันออก–ตะวันตก,ม²/ม²,float64,100.0,0.0169 – 0.3284
+baseline_district.csv,NB07,bldg_h_mean,ความสูงเฉลี่ยของอาคาร (เฉพาะพื้นที่อาคาร),ม.,float64,100.0,5.231 – 22.17
+baseline_district.csv,NB07,zd,ความสูงระนาบแทนที่ zd (Macdonald 1998),ม.,float64,100.0,0.6422 – 11.56
+baseline_district.csv,NB07,z0,ความขรุขระของพื้นผิว z0 (Macdonald 1998; สูง = ลมถูกหน่วงมาก),ม.,float64,100.0,0.07858 – 2.575
+baseline_district.csv,NB07,pop_density_km2,ความหนาแน่นประชากรตามทะเบียน,คน/ตร.กม.,float64,100.0,786.4 – 1.347e+04
+baseline_district.csv,NB07,hazard_exposure,คะแนนมิติภัย/การสัมผัส (0–1),0–1,float64,100.0,0.08994 – 0.7991
+baseline_district.csv,NB07,sensitivity,คะแนนมิติความไว (0–1),0–1,float64,100.0,0.2698 – 0.5863
+baseline_district.csv,NB07,adaptive_capacity,คะแนนมิติการขาดศักยภาพการปรับตัว (0–1),0–1,float64,100.0,0.3275 – 0.7824
+baseline_district.csv,NB07,hvi,HVI ฉบับร่าง (เฉลี่ย 3 มิติ),0–1,float64,100.0,0.4004 – 0.6554
+baseline_district.csv,NB07,hvi_rank,อันดับ HVI (1 = เปราะบางที่สุด),อันดับ,int64,100.0,1 – 50
+baseline_district.csv,NB07,top10_stability,สัดส่วนการทดสอบตัดตัวชี้วัดที่เขตยังอยู่ top-10,0–1,float64,100.0,0 – 1
+baseline_district.gpkg [baseline_district],NB07,dcode,รหัสเขต (4 หลัก),,str,100.0,"50 ค่า เช่น 1001, 1002, 1003, 1004"
+baseline_district.gpkg [baseline_district],NB07,dname,ชื่อเขต,,str,100.0,"50 ค่า เช่น พระนคร, ดุสิต, หนองจอก, บางรัก"
+baseline_district.gpkg [baseline_district],NB07,dname_en,ชื่อเขตภาษาอังกฤษ,,str,100.0,"50 ค่า เช่น Phra Nakhon, Dusit, Nong Chok, Bang Rak"
+baseline_district.gpkg [baseline_district],NB07,area_km2,พื้นที่เขต,ตร.กม.,float64,100.0,1.414 – 237.1
+baseline_district.gpkg [baseline_district],NB07,pop_age_known,ประชากรตามทะเบียนที่ระบุอายุ,คน,int64,100.0,1.739e+04 – 2.133e+05
+baseline_district.gpkg [baseline_district],NB07,age0_4,ประชากรอายุ 0–4 ปี,คน,int64,100.0,"284 – 8,114"
+baseline_district.gpkg [baseline_district],NB07,age0_14,ประชากรอายุ 0–14 ปี,คน,int64,100.0,"1,296 – 3.084e+04"
+baseline_district.gpkg [baseline_district],NB07,age15_59,ประชากรอายุ 15–59 ปี,คน,int64,100.0,"9,574 – 1.455e+05"
+baseline_district.gpkg [baseline_district],NB07,age60p,ประชากรอายุ 60 ปีขึ้นไป,คน,int64,100.0,"6,523 – 4.912e+04"
+baseline_district.gpkg [baseline_district],NB07,age70p,ประชากรอายุ 70 ปีขึ้นไป,คน,int64,100.0,"3,646 – 2.169e+04"
+baseline_district.gpkg [baseline_district],NB07,age80p,ประชากรอายุ 80 ปีขึ้นไป,คน,int64,100.0,"1,296 – 8,081"
+baseline_district.gpkg [baseline_district],NB07,pct_age0_4,สัดส่วนเด็ก 0–4 ปี,%,float64,100.0,1.621 – 4.352
+baseline_district.gpkg [baseline_district],NB07,pct_age0_14,สัดส่วนเด็ก 0–14 ปี,%,float64,100.0,7.451 – 16.05
+baseline_district.gpkg [baseline_district],NB07,pct_age60p,สัดส่วนผู้สูงอายุ 60+,%,float64,100.0,16.15 – 37.5
+baseline_district.gpkg [baseline_district],NB07,pct_age70p,สัดส่วนผู้สูงอายุ 70+,%,float64,100.0,6.054 – 20.96
+baseline_district.gpkg [baseline_district],NB07,pct_age80p,สัดส่วนผู้สูงอายุ 80+,%,float64,100.0,1.655 – 9.508
+baseline_district.gpkg [baseline_district],NB07,ageing_index,ดัชนีผู้สูงอายุ (60+ / 0–14 × 100),,float64,100.0,100.6 – 503.3
+baseline_district.gpkg [baseline_district],NB07,old_dependency,อัตราพึ่งพิงวัยสูงอายุ (60+ / 15–59 × 100),,float64,100.0,23.81 – 68.13
+baseline_district.gpkg [baseline_district],NB07,female_60p,ผู้สูงอายุหญิง 60+,คน,int64,100.0,"3,788 – 2.923e+04"
+baseline_district.gpkg [baseline_district],NB07,chg_pct_age60p_10y,สัดส่วน 60+ ที่เพิ่มขึ้นใน 10 ปี,จุด %,float64,100.0,4.891 – 11.76
+baseline_district.gpkg [baseline_district],NB07,homebound,ผู้ป่วยติดบ้าน (รายงาน ศบส.),คน,int64,100.0,6 – 279
+baseline_district.gpkg [baseline_district],NB07,bedbound,ผู้ป่วยติดเตียง (รายงาน ศบส.),คน,int64,100.0,5 – 216
+baseline_district.gpkg [baseline_district],NB07,socialbound,ผู้สูงอายุติดสังคม (รายงาน ศบส.),คน,int64,100.0,"9 – 2,574"
+baseline_district.gpkg [baseline_district],NB07,hhc_homebound,ติดบ้านในทะเบียน HHC/LTC (นับฝั่ง server),คน,int64,100.0,7 – 259
+baseline_district.gpkg [baseline_district],NB07,hhc_bedbound,ติดเตียงในทะเบียน HHC/LTC (นับฝั่ง server),คน,int64,100.0,4 – 213
+baseline_district.gpkg [baseline_district],NB07,disabled_total,คนพิการที่มีบัตร,คน,int64,100.0,"406 – 4,936"
+baseline_district.gpkg [baseline_district],NB07,dis_move,คนพิการทางการเคลื่อนไหว,คน,int64,100.0,"125 – 2,324"
+baseline_district.gpkg [baseline_district],NB07,dis_sight,คนพิการทางการเห็น,คน,int64,100.0,19 – 219
+baseline_district.gpkg [baseline_district],NB07,dis_hear,คนพิการทางการได้ยิน,คน,int64,100.0,"135 – 1,048"
+baseline_district.gpkg [baseline_district],NB07,dis_mind,คนพิการทางจิตใจ/พฤติกรรม,คน,int64,100.0,39 – 413
+baseline_district.gpkg [baseline_district],NB07,dis_brain,คนพิการทางสติปัญญา/การเรียนรู้,คน,int64,100.0,21 – 400
+baseline_district.gpkg [baseline_district],NB07,disabled_allowance,ผู้รับเบี้ยความพิการ,คน,int64,100.0,"374 – 5,531"
+baseline_district.gpkg [baseline_district],NB07,elder_allowance,ผู้สูงอายุรับเบี้ยยังชีพ,คน,float64,100.0,"5,411 – 3.682e+04"
+baseline_district.gpkg [baseline_district],NB07,ncd_screened,ผู้ได้รับการคัดกรอง NCD,คน,int64,100.0,"189 – 3,237"
+baseline_district.gpkg [baseline_district],NB07,pct_risk_dm,เสี่ยงเบาหวาน (% ของผู้ถูกคัดกรอง),%,float64,100.0,1.411 – 15.81
+baseline_district.gpkg [baseline_district],NB07,pct_risk_ht,เสี่ยงความดันโลหิตสูง (% ของผู้ถูกคัดกรอง),%,float64,100.0,33.69 – 56.05
+baseline_district.gpkg [baseline_district],NB07,vhv,อาสาสมัครสาธารณสุข (อสส.),คน,int64,100.0,47 – 930
+baseline_district.gpkg [baseline_district],NB07,vhv_avg_age,อายุเฉลี่ยของ อสส.,ปี,float64,100.0,59 – 73
+baseline_district.gpkg [baseline_district],NB07,n_communities,จำนวนชุมชนจดทะเบียน,แห่ง,int64,100.0,12 – 99
+baseline_district.gpkg [baseline_district],NB07,slum_pop,ประชากรชุมชนแออัด,คน,float64,100.0,0 – 8.798e+04
+baseline_district.gpkg [baseline_district],NB07,n_slum,จำนวนชุมชนแออัด,แห่ง,float64,92.0,1 – 47
+baseline_district.gpkg [baseline_district],NB07,hawker_points,จุดผ่อนผันหาบเร่-แผงลอย,จุด,float64,28.0,1 – 8
+baseline_district.gpkg [baseline_district],NB07,hawker_vendors,ผู้ค้าหาบเร่ในจุดผ่อนผัน,ราย,float64,28.0,0 – 972
+baseline_district.gpkg [baseline_district],NB07,homebound_bedbound_per1k_60p,"ติดบ้าน+ติดเตียง ต่อผู้สูงอายุ 1,000 คน","ต่อ 1,000",float64,100.0,1.686 – 13.46
+baseline_district.gpkg [baseline_district],NB07,hhc_per1k_60p,"ทะเบียน HHC/LTC (ติดบ้าน+ติดเตียง) ต่อผู้สูงอายุ 1,000 คน","ต่อ 1,000",float64,100.0,1.686 – 13.73
+baseline_district.gpkg [baseline_district],NB07,disabled_per1k,"คนพิการมีบัตร ต่อประชากร 1,000 คน","ต่อ 1,000",float64,100.0,12.5 – 31.53
+baseline_district.gpkg [baseline_district],NB07,elder_allowance_pct_60p,สัดส่วนผู้สูงอายุที่รับเบี้ยยังชีพ,%,float64,100.0,50.7 – 82.95
+baseline_district.gpkg [baseline_district],NB07,vhv_per1k_60p,"อสส. ต่อผู้สูงอายุ 1,000 คน","ต่อ 1,000",float64,100.0,2.908 – 25.19
+baseline_district.gpkg [baseline_district],NB07,slum_pop_pct,ประชากรชุมชนแออัด / ประชากรตามทะเบียน (ตัวเศษ-ตัวส่วนต่างแหล่ง อาจเกิน 100% ในเขตชั้นใน),%,float64,100.0,0 – 95.46
+baseline_district.gpkg [baseline_district],NB07,hawker_per10k,"ผู้ค้าหาบเร่ ต่อประชากร 10,000 คน","ต่อ 10,000",float64,100.0,0 – 260.4
+baseline_district.gpkg [baseline_district],NB07,cool_point,จุดหลบร้อน,แห่ง,int64,100.0,0 – 37
+baseline_district.gpkg [baseline_district],NB07,cool_room,ห้องหลบร้อน,แห่ง,int64,100.0,2 – 21
+baseline_district.gpkg [baseline_district],NB07,hospital_bma,โรงพยาบาลสังกัด กทม.,แห่ง,int64,100.0,0 – 1
+baseline_district.gpkg [baseline_district],NB07,hospital_gov,โรงพยาบาลรัฐ (ไม่ใช่ กทม.),แห่ง,int64,100.0,0 – 10
+baseline_district.gpkg [baseline_district],NB07,hospital_private,โรงพยาบาลเอกชน,แห่ง,int64,100.0,0 – 9
+baseline_district.gpkg [baseline_district],NB07,park,สวนสาธารณะ,แห่ง,int64,100.0,0 – 3
+baseline_district.gpkg [baseline_district],NB07,phc,ศูนย์บริการสาธารณสุข,แห่ง,int64,100.0,1 – 3
+baseline_district.gpkg [baseline_district],NB07,water,ตู้น้ำดื่มฟรี,จุด,int64,100.0,1 – 13
+baseline_district.gpkg [baseline_district],NB07,cool_capacity,ความจุพื้นที่หลบร้อน (เฉพาะที่ระบุ),ที่,float64,100.0,"5 – 1,221"
+baseline_district.gpkg [baseline_district],NB07,hospital_beds,จำนวนเตียง รพ. (กทม./รัฐ/เอกชน),เตียง,float64,100.0,"0 – 5,926"
+baseline_district.gpkg [baseline_district],NB07,green_m2_per_person,พื้นที่สีเขียวต่อคน,ตร.ม./คน,float64,100.0,0.53 – 262.5
+baseline_district.gpkg [baseline_district],NB07,green_pct_area,พื้นที่สีเขียว % ของพื้นที่เขต,%,float64,100.0,0.69 – 40.27
+baseline_district.gpkg [baseline_district],NB07,trees_planted,ต้นไม้ที่ปลูก (โครงการล้านต้น),ต้น,int64,100.0,"6,706 – 2.163e+05"
+baseline_district.gpkg [baseline_district],NB07,trees_per_km2,ต้นไม้ที่ปลูก (โครงการล้านต้น) ต่อ ตร.กม.,ต้น/ตร.กม.,float64,100.0,"183.1 – 5,877"
+baseline_district.gpkg [baseline_district],NB07,cool_sites,ห้อง + จุดหลบร้อน,แห่ง,int64,100.0,4 – 58
+baseline_district.gpkg [baseline_district],NB07,cool_sites_per10k_60p,"ห้อง/จุดหลบร้อน ต่อผู้สูงอายุ 10,000 คน","ต่อ 10,000",float64,100.0,1.118 – 15.71
+baseline_district.gpkg [baseline_district],NB07,cool_capacity_per1k_60p,"ความจุพื้นที่หลบร้อน ต่อผู้สูงอายุ 1,000 คน","ที่/1,000",float64,100.0,0.3374 – 51.86
+baseline_district.gpkg [baseline_district],NB07,phc_per100k,"ศบส. ต่อประชากร 100,000 คน","ต่อ 100,000",float64,100.0,0.4688 – 5.856
+baseline_district.gpkg [baseline_district],NB07,beds_per1k,"เตียงโรงพยาบาลต่อประชากร 1,000 คน","ต่อ 1,000",float64,100.0,0 – 106.2
+baseline_district.gpkg [baseline_district],NB07,pct_comm_cool_300m,% ชุมชนมีที่หลบร้อนในระยะ 300 ม.,%,float64,100.0,0 – 82.35
+baseline_district.gpkg [baseline_district],NB07,pct_comm_cool_500m,% ชุมชนที่มีพื้นที่หลบร้อนในระยะ 500 ม. (เส้นตรง),%,float64,100.0,0 – 100
+baseline_district.gpkg [baseline_district],NB07,pct_comm_cool_1000m,% ชุมชนมีที่หลบร้อนในระยะ 1 กม.,%,float64,100.0,27.85 – 100
+baseline_district.gpkg [baseline_district],NB07,median_comm_dist_cool_m,ระยะมัธยฐานจากชุมชนถึงที่หลบร้อน,ม.,float64,100.0,"170.5 – 1,606"
+baseline_district.gpkg [baseline_district],NB07,median_comm_dist_phc_m,ระยะมัธยฐานจากชุมชนถึง ศบส. ที่ใกล้ที่สุด,ม.,float64,100.0,"510.5 – 6,108"
+baseline_district.gpkg [baseline_district],NB07,lst_pop60_weighted,LST ถ่วงน้ำหนักด้วยผู้สูงอายุ,°C,float64,100.0,41.73 – 45.9
+baseline_district.gpkg [baseline_district],NB07,pct_pop60_in_hot,% ผู้สูงอายุในพิกเซล LST ≥ P90,%,float64,100.0,0.1673 – 48.8
+baseline_district.gpkg [baseline_district],NB07,lst_recent,"อุณหภูมิพื้นผิวกลางวัน ฤดูร้อน (Landsat, ค่ามัธยฐานหลายปี)",°C,float64,100.0,38.3 – 45.62
+baseline_district.gpkg [baseline_district],NB07,ndvi_recent,NDVI ฤดูร้อน,,float64,100.0,0.1431 – 0.4538
+baseline_district.gpkg [baseline_district],NB07,dw_built,สัดส่วนสิ่งปลูกสร้าง,0–1,float64,100.0,0.2437 – 0.6906
+baseline_district.gpkg [baseline_district],NB07,dw_trees,สัดส่วนต้นไม้,0–1,float64,100.0,0.02873 – 0.1668
+baseline_district.gpkg [baseline_district],NB07,bldg_presence,ความน่าจะเป็นที่มีอาคารเฉลี่ย (Open Buildings),0–1,float64,100.0,0.05275 – 0.438
+baseline_district.gpkg [baseline_district],NB07,bldg_height,ความสูงอาคารเฉลี่ย,ม.,float64,100.0,0.3601 – 8.528
+baseline_district.gpkg [baseline_district],NB07,modis_day,อุณหภูมิพื้นผิวกลางวัน 13:30 ฤดูร้อน,°C,float64,100.0,35.95 – 41.72
+baseline_district.gpkg [baseline_district],NB07,modis_night,อุณหภูมิพื้นผิวกลางคืน 01:30 ฤดูร้อน,°C,float64,100.0,24.51 – 26.41
+baseline_district.gpkg [baseline_district],NB07,lambda_p,สัดส่วนพื้นที่หลังคาอาคาร λp,0–1,float64,100.0,0.0491 – 0.5053
+baseline_district.gpkg [baseline_district],NB07,lf_hot,ดัชนีพื้นที่หน้าตัดรับลม λf ถ่วงทิศลมฤดูร้อน (สูง = ระบายอากาศไม่ดี),ม²/ม²,float64,100.0,0.01768 – 0.3572
+baseline_district.gpkg [baseline_district],NB07,lf_ns,λf สำหรับลมแนวเหนือ–ใต้,ม²/ม²,float64,100.0,0.01544 – 0.3176
+baseline_district.gpkg [baseline_district],NB07,lf_ew,λf สำหรับลมแนวตะวันออก–ตะวันตก,ม²/ม²,float64,100.0,0.0169 – 0.3284
+baseline_district.gpkg [baseline_district],NB07,bldg_h_mean,ความสูงเฉลี่ยของอาคาร (เฉพาะพื้นที่อาคาร),ม.,float64,100.0,5.231 – 22.17
+baseline_district.gpkg [baseline_district],NB07,zd,ความสูงระนาบแทนที่ zd (Macdonald 1998),ม.,float64,100.0,0.6422 – 11.56
+baseline_district.gpkg [baseline_district],NB07,z0,ความขรุขระของพื้นผิว z0 (Macdonald 1998; สูง = ลมถูกหน่วงมาก),ม.,float64,100.0,0.07858 – 2.575
+baseline_district.gpkg [baseline_district],NB07,pop_density_km2,ความหนาแน่นประชากรตามทะเบียน,คน/ตร.กม.,float64,100.0,786.4 – 1.347e+04
+baseline_district.gpkg [baseline_district],NB07,hazard_exposure,คะแนนมิติภัย/การสัมผัส (0–1),0–1,float64,100.0,0.08994 – 0.7991
+baseline_district.gpkg [baseline_district],NB07,sensitivity,คะแนนมิติความไว (0–1),0–1,float64,100.0,0.2698 – 0.5863
+baseline_district.gpkg [baseline_district],NB07,adaptive_capacity,คะแนนมิติการขาดศักยภาพการปรับตัว (0–1),0–1,float64,100.0,0.3275 – 0.7824
+baseline_district.gpkg [baseline_district],NB07,hvi,HVI ฉบับร่าง (เฉลี่ย 3 มิติ),0–1,float64,100.0,0.4004 – 0.6554
+baseline_district.gpkg [baseline_district],NB07,hvi_rank,อันดับ HVI (1 = เปราะบางที่สุด),อันดับ,int64,100.0,1 – 50
+baseline_district.gpkg [baseline_district],NB07,top10_stability,สัดส่วนการทดสอบตัดตัวชี้วัดที่เขตยังอยู่ top-10,0–1,float64,100.0,0 – 1
+bkk_admin.gpkg [districts],NB01,dcode,รหัสเขต (4 หลัก),,str,100.0,"50 ค่า เช่น 1001, 1002, 1003, 1004"
+bkk_admin.gpkg [districts],NB01,dname,ชื่อเขต,,str,100.0,"50 ค่า เช่น พระนคร, ดุสิต, หนองจอก, บางรัก"
+bkk_admin.gpkg [districts],NB01,dname_en,ชื่อเขตภาษาอังกฤษ,,str,100.0,"50 ค่า เช่น Phra Nakhon, Dusit, Nong Chok, Bang Rak"
+bkk_admin.gpkg [districts],NB01,area_km2,พื้นที่เขต,ตร.กม.,float64,100.0,1.414 – 237.1
+bkk_admin.gpkg [subdistricts],NB01,scode,รหัสแขวง 6 หลัก,,str,100.0,"180 ค่า เช่น 100101, 100102, 100103, 100104"
+bkk_admin.gpkg [subdistricts],NB01,sname,ชื่อแขวง,,str,100.0,"178 ค่า เช่น พระบรมมหาราชวัง, วังบูรพาภิรมย์, วัดราชบพิธ, สำราญราษฎร์"
+bkk_admin.gpkg [subdistricts],NB01,sname_en,ชื่อแขวงภาษาอังกฤษ,,str,100.0,"178 ค่า เช่น Phraborom Maharatchawang, Wang Burapha Phirom, Wat Ratchabophit, Samran Rat"
+bkk_admin.gpkg [subdistricts],NB01,dcode,รหัสเขต (4 หลัก),,str,100.0,"50 ค่า เช่น 1001, 1002, 1003, 1004"
+bkk_admin.gpkg [subdistricts],NB01,dname,ชื่อเขต,,str,100.0,"50 ค่า เช่น พระนคร, ดุสิต, หนองจอก, บางรัก"
+bkk_admin.gpkg [subdistricts],NB01,dname_en,ชื่อเขตภาษาอังกฤษ,,str,100.0,"50 ค่า เช่น Phra Nakhon, Dusit, Nong Chok, Bang Rak"
+bkk_admin.gpkg [subdistricts],NB01,area_km2,พื้นที่เขต,ตร.กม.,float64,100.0,0.1495 – 79.23
+bkk_admin.gpkg [phc_catchment],NB01,scode,รหัสแขวง 6 หลัก,,str,100.0,"180 ค่า เช่น 101301, 101602, 100206, 104503"
+bkk_admin.gpkg [phc_catchment],NB01,dcode,รหัสเขต (4 หลัก),,str,100.0,"50 ค่า เช่น 1013, 1016, 1002, 1045"
+bkk_admin.gpkg [phc_catchment],NB01,phc_no,เลขที่ ศบส.,,int32,100.0,1 – 69
+bkk_admin.gpkg [phc_catchment],NB01,phc_name,ชื่อศูนย์บริการสาธารณสุข,,str,100.0,"69 ค่า เช่น ศูนย์บริการสาธารณสุข 13, ศูนย์บริการสาธารณสุข 33, ศูนย์บริการสาธารณสุข 38, ศูนย์บริการสาธา"
+bkk_admin.gpkg [communities],NB01,comm_name,ชื่อชุมชน,,str,100.0,"1,982 ค่า เช่น ชุมชนธนินธร 2, ชุมชนหรรษา 79, ชุมชนร่วมใจรักคลองเปรมประชากร, ชุมชนวัดดงมูลเหล็ก"
+bkk_admin.gpkg [communities],NB01,comm_type,ประเภทชุมชน (แออัด/ชานเมือง/เมือง/อาคารสูง/หมู่บ้านจัดสรร/เคหะ),,str,100.0,"5 ค่า เช่น ชุมชนเมือง, ชุมชนแออัด, ชุมชนชานเมือง, ชุมชนอาคารสูง"
+bkk_admin.gpkg [communities],NB01,dcode,รหัสเขต (4 หลัก),,str,100.0,"50 ค่า เช่น 1036, 1023, 1020, 1005"
+bkk_admin.gpkg [communities],NB01,scode,รหัสแขวง 6 หลัก,,str,100.0,"159 ค่า เช่น 103605, 102302, 103602, 102005"
+bkk_admin.gpkg [communities],NB01,coord_ok,พิกัดชุมชนอยู่ใน กทม. หรือไม่,จริง/เท็จ,bool,100.0,จริง 100%
+bkk_admin.gpkg [communities_unregistered],NB01,residence_status,สถานะการอยู่อาศัย,,str,100.0,"20 ค่า เช่น เช่าที่ดินรัฐ, เช่าที่ดินเอกชน, อยู่บนที่ดินตนเอง, บุกรุกที่รัฐ"
+bkk_admin.gpkg [communities_unregistered],NB01,district,ชื่อเขตตามแหล่งข้อมูล,,str,100.0,"49 ค่า เช่น เขตหลักสี่, เขตบางบอน, เขตประเวศ, เขตทุ่งครุ"
+bkk_admin.gpkg [communities_unregistered],NB01,com_house,จำนวนบ้านในชุมชนไม่จดทะเบียน,หลัง,int32,100.0,"0 – 4,025"
+bkk_admin.gpkg [communities_unregistered],NB01,residence_period,ระยะเวลาที่อยู่อาศัย,,str,100.0,"1<, >5, 1-5"
+bkk_admin.gpkg [communities_unregistered],NB01,land_type02,ประเภทที่ดินที่ตั้งชุมชน,,str,29.9,"18 ค่า เช่น กรมชลประทาน, การรถไฟแห่งประเทศไทย, ลำรางสาธารณะ, สำนักงานทรัพย์สินพระมหากษัตริย์"
+bkk_admin.gpkg [communities_unregistered],NB01,issue_prob,ปัญหาของชุมชน (จากการสำรวจ),,str,90.0,"94 ค่า เช่น ขาดการศึกษา,ยาเสพติด, อาชีพ,หนี้นอกระบบ,สิ่งแวดล้อม,ภัยพิบัติ, อาชีพ,สิ่งแวดล้อม,ยาเสพติด,"
+bkk_admin.gpkg [communities_unregistered],NB01,com_name,ชื่อชุมชนไม่จดทะเบียน,,str,100.0,"279 ค่า เช่น ทดสอบ 01, ริมคลองบางบอน5, บางบอน5 ซอย6, ซอยเอกชัย51"
+candidate_communities.csv,NB07,hvi_rank,อันดับ HVI (1 = เปราะบางที่สุด),อันดับ,int64,100.0,1 – 10
+candidate_communities.csv,NB07,dname,ชื่อเขต,,str,100.0,"10 ค่า เช่น บางซื่อ, บางกอกน้อย, ดุสิต, สายไหม"
+candidate_communities.csv,NB07,comm_name,ชื่อชุมชน,,str,100.0,"50 ค่า เช่น ชุมชนวัดสร้อยทอง, ชุมชนหลังตลาดศรีเขมา, ชุมชนพัฒนาประชาราษฎร์ 30, ชุมชนซอยสีน้ำเงิน 1"
+candidate_communities.csv,NB07,comm_type,ประเภทชุมชน (แออัด/ชานเมือง/เมือง/อาคารสูง/หมู่บ้านจัดสรร/เคหะ),,str,100.0,"ชุมชนแออัด, ชุมชนเมือง"
+candidate_communities.csv,NB07,comm_score,"คะแนนชุมชนผู้สมัคร (0–1, สูง = ควรพิจารณาก่อน)",0–1,float64,100.0,0.5512 – 0.7107
+candidate_communities.csv,NB07,dist_cool_any_m,ระยะถึงห้อง/จุดหลบร้อนที่ใกล้ที่สุด (เส้นตรง),ม.,float64,100.0,"77 – 2,419"
+candidate_communities.csv,NB07,nearest_cool_any,ชื่อห้อง/จุดหลบร้อนที่ใกล้ที่สุด,,str,100.0,"29 ค่า เช่น สวนป่าวัดมัชณันติการาม, ศูนย์บริการสาธารณสุข 3 บางซื่อ, ศูนย์บริการสาธารณสุข 30 บางกอกน้อย"
+candidate_communities.csv,NB07,dist_phc_m,ระยะถึง ศบส. ที่ใกล้ที่สุด,ม.,float64,100.0,"182 – 4,060"
+candidate_communities.csv,NB07,nearest_phc,ชื่อ ศบส. ที่ใกล้ที่สุด,,str,100.0,"20 ค่า เช่น ศูนย์บริการสาธารณสุข 38 จี๊ด - ทองคำ บําเพ็ญ, ศูนย์บริการสาธารณสุข 19 วงศ์สว่าง, ศูนย์บริก"
+candidate_communities.csv,NB07,lst_recent,"อุณหภูมิพื้นผิวกลางวัน ฤดูร้อน (Landsat, ค่ามัธยฐานหลายปี)",°C,float64,100.0,41.23 – 47.3
+candidate_communities.csv,NB07,modis_night,อุณหภูมิพื้นผิวกลางคืน 01:30 ฤดูร้อน,°C,float64,100.0,25.77 – 26.69
+candidate_communities.csv,NB07,ndvi_recent,NDVI ฤดูร้อน,,float64,100.0,0.145 – 0.4538
+district_lookup.csv,NB01,dcode,รหัสเขต (4 หลัก),,int64,100.0,"1,001 – 1,050"
+district_lookup.csv,NB01,dname,ชื่อเขต,,str,100.0,"50 ค่า เช่น พระนคร, ดุสิต, หนองจอก, บางรัก"
+district_lookup.csv,NB01,dname_en,ชื่อเขตภาษาอังกฤษ,,str,100.0,"50 ค่า เช่น Phra Nakhon, Dusit, Nong Chok, Bang Rak"
+district_lookup.csv,NB01,area_km2,พื้นที่เขต,ตร.กม.,float64,100.0,1.414 – 237.1
+era5_hotseason_daily.csv,NB06,date,วันที่ (เวลาท้องถิ่น),,str,100.0,"920 ค่า เช่น 2017-03-01, 2017-03-02, 2017-03-03, 2017-03-04"
+era5_hotseason_daily.csv,NB06,dcode,รหัสเขต (4 หลัก),,int64,100.0,"1,001 – 1,050"
+era5_hotseason_daily.csv,NB06,dewp,อุณหภูมิจุดน้ำค้าง,°C,float64,100.0,13.33 – 26.37
+era5_hotseason_daily.csv,NB06,tmax,อุณหภูมิสูงสุดรายวัน (ISD = GSOD เทอร์โมมิเตอร์),°C,float64,100.0,23.14 – 39.65
+era5_hotseason_daily.csv,NB06,tmin,อุณหภูมิต่ำสุดรายวัน,°C,float64,100.0,19.71 – 30.34
+era5_hotseason_daily.csv,NB06,hi_max,Heat Index สูงสุดของวัน,°C,float64,100.0,23.06 – 48.96
+gee_community.csv,NB06,cid,รหัสชุมชนภายใน (ลำดับแถว),,int64,100.0,"0 – 2,015"
+gee_community.csv,NB06,comm_name,ชื่อชุมชน,,str,100.0,"1,981 ค่า เช่น ชุมชนธนินธร 2, ชุมชนหรรษา 79, ชุมชนร่วมใจรักคลองเปรมประชากร, ชุมชนวัดดงมูลเหล็ก"
+gee_community.csv,NB06,comm_type,ประเภทชุมชน (แออัด/ชานเมือง/เมือง/อาคารสูง/หมู่บ้านจัดสรร/เคหะ),,str,100.0,"5 ค่า เช่น ชุมชนเมือง, ชุมชนแออัด, ชุมชนชานเมือง, ชุมชนอาคารสูง"
+gee_community.csv,NB06,dcode,รหัสเขต (4 หลัก),,int64,100.0,"1,001 – 1,050"
+gee_community.csv,NB06,scode,รหัสแขวง 6 หลัก,,int64,100.0,1.001e+05 – 1.05e+05
+gee_community.csv,NB06,bldg_height,ความสูงอาคารเฉลี่ย,ม.,float64,100.0,0.001248 – 14.53
+gee_community.csv,NB06,dw_built,สัดส่วนสิ่งปลูกสร้าง,0–1,float64,100.0,0.03523 – 0.7379
+gee_community.csv,NB06,dw_trees,สัดส่วนต้นไม้,0–1,float64,100.0,0.0248 – 0.3195
+gee_community.csv,NB06,lst_recent,"อุณหภูมิพื้นผิวกลางวัน ฤดูร้อน (Landsat, ค่ามัธยฐานหลายปี)",°C,float64,100.0,33.06 – 48.37
+gee_community.csv,NB06,modis_night,อุณหภูมิพื้นผิวกลางคืน 01:30 ฤดูร้อน,°C,float64,99.8,24.04 – 27.39
+gee_community.csv,NB06,ndvi_recent,NDVI ฤดูร้อน,,float64,100.0,-0.07201 – 0.6203
+gee_district_summary.csv,NB06,dcode,รหัสเขต (4 หลัก),,int64,100.0,"1,001 – 1,050"
+gee_district_summary.csv,NB06,pop,ประชากรจาก WorldPop,คน,float64,100.0,1.642e+04 – 3.886e+05
+gee_district_summary.csv,NB06,pop60,ผู้สูงอายุ 60+ จาก WorldPop,คน,float64,100.0,"3,739 – 6.342e+04"
+gee_district_summary.csv,NB06,pop0_4,เด็ก 0–4 ปี จาก WorldPop,คน,float64,100.0,374.9 – 1.562e+04
+gee_district_summary.csv,NB06,pop60_in_hot,ผู้สูงอายุ 60+ ในพิกเซล LST ≥ P90,คน,float64,100.0,17.96 – 1.7e+04
+gee_district_summary.csv,NB06,pop_in_hot,ประชากรในพิกเซล LST ≥ P90,คน,float64,100.0,83.61 – 1.302e+05
+gee_district_summary.csv,NB06,pop60_x_lst,Σ ผู้สูงอายุ × LST (ใช้คำนวณ LST ถ่วงน้ำหนัก),คน·°C,float64,100.0,1.636e+05 – 2.826e+06
+gee_district_summary.csv,NB06,lst_pop60_weighted,LST ถ่วงน้ำหนักด้วยผู้สูงอายุ,°C,float64,100.0,41.73 – 45.9
+gee_district_summary.csv,NB06,pct_pop60_in_hot,% ผู้สูงอายุในพิกเซล LST ≥ P90,%,float64,100.0,0.1673 – 48.8
+gee_district_summary.csv,NB06,lst_recent,"อุณหภูมิพื้นผิวกลางวัน ฤดูร้อน (Landsat, ค่ามัธยฐานหลายปี)",°C,float64,100.0,38.3 – 45.62
+gee_district_summary.csv,NB06,ndvi_recent,NDVI ฤดูร้อน,,float64,100.0,0.1431 – 0.4538
+gee_district_summary.csv,NB06,dw_built,สัดส่วนสิ่งปลูกสร้าง,0–1,float64,100.0,0.2437 – 0.6906
+gee_district_summary.csv,NB06,dw_trees,สัดส่วนต้นไม้,0–1,float64,100.0,0.02873 – 0.1668
+gee_district_summary.csv,NB06,bldg_presence,ความน่าจะเป็นที่มีอาคารเฉลี่ย (Open Buildings),0–1,float64,100.0,0.05275 – 0.438
+gee_district_summary.csv,NB06,bldg_height,ความสูงอาคารเฉลี่ย,ม.,float64,100.0,0.3601 – 8.528
+gee_district_summary.csv,NB06,modis_day,อุณหภูมิพื้นผิวกลางวัน 13:30 ฤดูร้อน,°C,float64,100.0,35.95 – 41.72
+gee_district_summary.csv,NB06,modis_night,อุณหภูมิพื้นผิวกลางคืน 01:30 ฤดูร้อน,°C,float64,100.0,24.51 – 26.41
+gee_district_summary.csv,NB06,lambda_p,สัดส่วนพื้นที่หลังคาอาคาร λp,0–1,float64,100.0,0.0491 – 0.5053
+gee_district_summary.csv,NB06,lf_hot,ดัชนีพื้นที่หน้าตัดรับลม λf ถ่วงทิศลมฤดูร้อน (สูง = ระบายอากาศไม่ดี),ม²/ม²,float64,100.0,0.01768 – 0.3572
+gee_district_summary.csv,NB06,lf_ns,λf สำหรับลมแนวเหนือ–ใต้,ม²/ม²,float64,100.0,0.01544 – 0.3176
+gee_district_summary.csv,NB06,lf_ew,λf สำหรับลมแนวตะวันออก–ตะวันตก,ม²/ม²,float64,100.0,0.0169 – 0.3284
+gee_district_summary.csv,NB06,bldg_h_mean,ความสูงเฉลี่ยของอาคาร (เฉพาะพื้นที่อาคาร),ม.,float64,100.0,5.231 – 22.17
+gee_district_summary.csv,NB06,zd,ความสูงระนาบแทนที่ zd (Macdonald 1998),ม.,float64,100.0,0.6422 – 11.56
+gee_district_summary.csv,NB06,z0,ความขรุขระของพื้นผิว z0 (Macdonald 1998; สูง = ลมถูกหน่วงมาก),ม.,float64,100.0,0.07858 – 2.575
+gee_subdistrict_annual.csv,NB06,dcode,รหัสเขต (4 หลัก),,int64,100.0,"1,001 – 1,050"
+gee_subdistrict_annual.csv,NB06,lst_landsat,LST กลางวัน Landsat (ค่ามัธยฐานฤดูร้อน),°C,float64,100.0,33.75 – 48.62
+gee_subdistrict_annual.csv,NB06,ndvi_landsat,NDVI Landsat ฤดูร้อน,,float64,100.0,0.09413 – 0.5605
+gee_subdistrict_annual.csv,NB06,scode,รหัสแขวง 6 หลัก,,int64,100.0,1.001e+05 – 1.05e+05
+gee_subdistrict_annual.csv,NB06,year,ปี ค.ศ.,,int64,100.0,"2,017 – 2,026"
+gee_subdistrict_annual.csv,NB06,landsat_scenes,จำนวนภาพ Landsat ฤดูร้อนของปี,ภาพ,int64,100.0,8 – 20
+gee_subdistrict_annual.csv,NB06,modis_day,อุณหภูมิพื้นผิวกลางวัน 13:30 ฤดูร้อน,°C,float64,100.0,33.27 – 44.18
+gee_subdistrict_annual.csv,NB06,modis_night,อุณหภูมิพื้นผิวกลางคืน 01:30 ฤดูร้อน,°C,float64,100.0,23.17 – 27.57
+gee_subdistrict_static.csv,NB06,dcode,รหัสเขต (4 หลัก),,int64,100.0,"1,001 – 1,050"
+gee_subdistrict_static.csv,NB06,lst_recent,"อุณหภูมิพื้นผิวกลางวัน ฤดูร้อน (Landsat, ค่ามัธยฐานหลายปี)",°C,float64,100.0,35.64 – 46.45
+gee_subdistrict_static.csv,NB06,ndvi_recent,NDVI ฤดูร้อน,,float64,100.0,0.125 – 0.4852
+gee_subdistrict_static.csv,NB06,scode,รหัสแขวง 6 หลัก,,int64,100.0,1.001e+05 – 1.05e+05
+gee_subdistrict_static.csv,NB06,dw_built,สัดส่วนสิ่งปลูกสร้าง,0–1,float64,100.0,0.1773 – 0.6996
+gee_subdistrict_static.csv,NB06,dw_crops,สัดส่วนพื้นที่เกษตร (Dynamic World),0–1,float64,100.0,0.03292 – 0.2536
+gee_subdistrict_static.csv,NB06,dw_grass,สัดส่วนหญ้า (Dynamic World),0–1,float64,100.0,0.0311 – 0.1055
+gee_subdistrict_static.csv,NB06,dw_trees,สัดส่วนต้นไม้,0–1,float64,100.0,0.02733 – 0.1866
+gee_subdistrict_static.csv,NB06,dw_water,สัดส่วนแหล่งน้ำ (Dynamic World),0–1,float64,100.0,0.03968 – 0.4004
+gee_subdistrict_static.csv,NB06,bldg_height,ความสูงอาคารเฉลี่ย,ม.,float64,100.0,0.1428 – 11.55
+gee_subdistrict_static.csv,NB06,bldg_presence,ความน่าจะเป็นที่มีอาคารเฉลี่ย (Open Buildings),0–1,float64,100.0,0.02515 – 0.4693
+gee_subdistrict_static.csv,NB06,pop,ประชากรจาก WorldPop,คน,float64,100.0,"2,098 – 2.135e+05"
+gee_subdistrict_static.csv,NB06,pop0_4,เด็ก 0–4 ปี จาก WorldPop,คน,float64,100.0,"47.53 – 9,535"
+gee_subdistrict_static.csv,NB06,pop60,ผู้สูงอายุ 60+ จาก WorldPop,คน,float64,100.0,498.2 – 2.55e+04
+gee_subdistrict_static.csv,NB06,pop60_in_hot,ผู้สูงอายุ 60+ ในพิกเซล LST ≥ P90,คน,float64,100.0,"0 – 8,895"
+gee_subdistrict_static.csv,NB06,pop60_x_lst,Σ ผู้สูงอายุ × LST (ใช้คำนวณ LST ถ่วงน้ำหนัก),คน·°C,float64,100.0,2.223e+04 – 1.154e+06
+gee_subdistrict_static.csv,NB06,pop_in_hot,ประชากรในพิกเซล LST ≥ P90,คน,float64,100.0,0 – 6.806e+04
+gee_subdistrict_static.csv,NB06,lst_pop60_weighted,LST ถ่วงน้ำหนักด้วยผู้สูงอายุ,°C,float64,100.0,40.27 – 46.64
+gee_subdistrict_static.csv,NB06,pct_pop60_in_hot,% ผู้สูงอายุในพิกเซล LST ≥ P90,%,float64,100.0,0 – 62.92
+gee_subdistrict_static.csv,NB06,pct_pop_in_hot,% ประชากรในพิกเซล LST ≥ P90,%,float64,100.0,0 – 63.39
+gee_subdistrict_ventilation.csv,NB06,dcode,รหัสเขต (4 หลัก),,int64,100.0,"1,001 – 1,050"
+gee_subdistrict_ventilation.csv,NB06,h_area,ความสูงอาคารเฉลี่ยทั้งพื้นที่ (รวมพื้นที่ไม่มีอาคาร = 0),ม.,float64,100.0,0.1007 – 8.352
+gee_subdistrict_ventilation.csv,NB06,lambda_p,สัดส่วนพื้นที่หลังคาอาคาร λp,0–1,float64,100.0,0.0218 – 0.5534
+gee_subdistrict_ventilation.csv,NB06,lf_ew,λf สำหรับลมแนวตะวันออก–ตะวันตก,ม²/ม²,float64,100.0,0.006542 – 0.421
+gee_subdistrict_ventilation.csv,NB06,lf_hot,ดัชนีพื้นที่หน้าตัดรับลม λf ถ่วงทิศลมฤดูร้อน (สูง = ระบายอากาศไม่ดี),ม²/ม²,float64,100.0,0.00824 – 0.4417
+gee_subdistrict_ventilation.csv,NB06,lf_ns,λf สำหรับลมแนวเหนือ–ใต้,ม²/ม²,float64,100.0,0.007784 – 0.3974
+gee_subdistrict_ventilation.csv,NB06,scode,รหัสแขวง 6 หลัก,,int64,100.0,1.001e+05 – 1.05e+05
+gee_subdistrict_ventilation.csv,NB06,area_km2,พื้นที่เขต,ตร.กม.,float64,100.0,0.1495 – 79.23
+gee_subdistrict_ventilation.csv,NB06,bldg_h_mean,ความสูงเฉลี่ยของอาคาร (เฉพาะพื้นที่อาคาร),ม.,float64,100.0,4.617 – 28.01
+gee_subdistrict_ventilation.csv,NB06,zd,ความสูงระนาบแทนที่ zd (Macdonald 1998),ม.,float64,100.0,0.2449 – 14.4
+gee_subdistrict_ventilation.csv,NB06,z0,ความขรุขระของพื้นผิว z0 (Macdonald 1998; สูง = ลมถูกหน่วงมาก),ม.,float64,100.0,0.01299 – 4.068
+gsod_daily.parquet,NB05,station_id,"รหัสสถานี (เครือข่าย:รหัส เช่น ISD:48455, METAR:VTBD, A4T:bkp…)",,str,100.0,"6 ค่า เช่น ISD:48419, ISD:48429, ISD:48453, ISD:48454"
+gsod_daily.parquet,NB05,date,วันที่ (เวลาท้องถิ่น),,datetime64[us],100.0,2016-01-01 – 2025-08-24
+gsod_daily.parquet,NB05,tmax_gsod,Tmax จาก GSOD,°C,float64,100.0,19.22 – 42.78
+gsod_daily.parquet,NB05,tmin_gsod,Tmin จาก GSOD,°C,float64,100.0,13.5 – 31.72
+gsod_daily.parquet,NB05,tmean_gsod,Tmean จาก GSOD,°C,float64,100.0,16.72 – 35.78
+gsod_daily.parquet,NB05,dewp_gsod,จุดน้ำค้างเฉลี่ย GSOD,°C,float64,100.0,6.056 – 28.28
+heatstroke_bma_hospitals.csv,NB03,id,รหัสแถวของแหล่งข้อมูล,,int64,100.0,1 – 10
+heatstroke_bma_hospitals.csv,NB03,hospital_name,ชื่อโรงพยาบาล,,str,100.0,"10 ค่า เช่น โรงพยาบาลกลาง, โรงพยาบาลตากสิน, โรงพยาบาลเจริญกรุงประชารักษ์, โรงพยาบาลราชพิพัฒน์"
+heatstroke_bma_hospitals.csv,NB03,male_6_14,ผู้ป่วย heat stroke ชาย อายุ 6–14 ปี,ราย,float64,100.0,0 – 1
+heatstroke_bma_hospitals.csv,NB03,male_16_30,ผู้ป่วย heat stroke ชาย อายุ 16–30 ปี,ราย,float64,100.0,0 – 3
+heatstroke_bma_hospitals.csv,NB03,male_31_45,ผู้ป่วย heat stroke ชาย อายุ 31–45 ปี,ราย,float64,100.0,0 – 3
+heatstroke_bma_hospitals.csv,NB03,male_46_59,ผู้ป่วย heat stroke ชาย อายุ 46–59 ปี,ราย,float64,100.0,0 – 1
+heatstroke_bma_hospitals.csv,NB03,male_60_up,ผู้ป่วย heat stroke ชาย อายุ 60–ขึ้นไป ปี,ราย,float64,100.0,0 – 1
+heatstroke_bma_hospitals.csv,NB03,female_6_14,ผู้ป่วย heat stroke หญิง อายุ 6–14 ปี,ราย,float64,100.0,0 – 0
+heatstroke_bma_hospitals.csv,NB03,female_16_30,ผู้ป่วย heat stroke หญิง อายุ 16–30 ปี,ราย,float64,100.0,0 – 0
+heatstroke_bma_hospitals.csv,NB03,female_31_45,ผู้ป่วย heat stroke หญิง อายุ 31–45 ปี,ราย,float64,100.0,0 – 0
+heatstroke_bma_hospitals.csv,NB03,female_46_59,ผู้ป่วย heat stroke หญิง อายุ 46–59 ปี,ราย,float64,100.0,0 – 0
+heatstroke_bma_hospitals.csv,NB03,female_60_up,ผู้ป่วย heat stroke หญิง อายุ 60–ขึ้นไป ปี,ราย,float64,100.0,0 – 0
+heatstroke_bma_hospitals.csv,NB03,year,ปี ค.ศ.,,float64,0.0,
+heatstroke_bma_hospitals.csv,NB03,cases,ผู้ป่วย heat stroke รวม,ราย,float64,100.0,0 – 5
+heatwave_events.csv,NB05,station_id,"รหัสสถานี (เครือข่าย:รหัส เช่น ISD:48455, METAR:VTBD, A4T:bkp…)",,str,100.0,"7 ค่า เช่น ISD:48419, ISD:48429, ISD:48453, ISD:48455"
+heatwave_events.csv,NB05,name,ชื่อสถานที่/สถานี,,str,100.0,"7 ค่า เช่น ปทุมธานี สกษ., สนามบินสุวรรณภูมิ, กรุงเทพฯ บางนา สกษ., กรุงเทพมหานคร"
+heatwave_events.csv,NB05,start,วันเริ่มเหตุการณ์,,str,100.0,"34 ค่า เช่น 2016-05-09, 2020-03-09, 2023-05-05, 2024-04-17"
+heatwave_events.csv,NB05,end,วันสิ้นสุดเหตุการณ์,,str,100.0,"35 ค่า เช่น 2016-05-11, 2020-03-11, 2023-05-07, 2024-04-22"
+heatwave_events.csv,NB05,days,จำนวนวัน (ที่มีข้อมูล / ของเหตุการณ์),วัน,int64,100.0,3 – 22
+heatwave_events.csv,NB05,tmax_peak,Tmax สูงสุดในเหตุการณ์,°C,float64,100.0,37.8 – 42.8
+heatwave_events.csv,NB05,hi_peak,HI สูงสุดในเหตุการณ์,°C,float64,100.0,41 – 52.2
+heatwave_events.csv,NB05,tmax_p95,เกณฑ์ P95 ของ Tmax ฤดูร้อนของสถานี,°C,float64,100.0,37 – 40
+hvi_district.csv,NB07,dcode,รหัสเขต (4 หลัก),,int64,100.0,"1,001 – 1,050"
+hvi_district.csv,NB07,dname,ชื่อเขต,,str,100.0,"50 ค่า เช่น พระนคร, ดุสิต, หนองจอก, บางรัก"
+hvi_district.csv,NB07,hazard_exposure,คะแนนมิติภัย/การสัมผัส (0–1),0–1,float64,100.0,0.08994 – 0.7991
+hvi_district.csv,NB07,sensitivity,คะแนนมิติความไว (0–1),0–1,float64,100.0,0.2698 – 0.5863
+hvi_district.csv,NB07,adaptive_capacity,คะแนนมิติการขาดศักยภาพการปรับตัว (0–1),0–1,float64,100.0,0.3275 – 0.7824
+hvi_district.csv,NB07,hvi,HVI ฉบับร่าง (เฉลี่ย 3 มิติ),0–1,float64,100.0,0.4004 – 0.6554
+hvi_district.csv,NB07,hvi_rank,อันดับ HVI (1 = เปราะบางที่สุด),อันดับ,int64,100.0,1 – 50
+hvi_district.csv,NB07,top10_stability,สัดส่วนการทดสอบตัดตัวชี้วัดที่เขตยังอยู่ top-10,0–1,float64,100.0,0 – 1
+hvi_indicators_used.csv,NB07,domain,มิติของ HVI,,str,100.0,"hazard_exposure, sensitivity, adaptive_capacity"
+hvi_indicators_used.csv,NB07,indicator,ตัวชี้วัด,,str,100.0,"17 ค่า เช่น lst_recent, modis_night, dw_built, ndvi_recent"
+hvi_indicators_used.csv,NB07,direction,"ทิศทาง (+1 ค่าสูง = เปราะบาง, −1 กลับกัน)",,int64,100.0,-1 – 1
+hvi_scenario_ventilation.csv,NB07,dcode,รหัสเขต (4 หลัก),,int64,100.0,"1,001 – 1,050"
+hvi_scenario_ventilation.csv,NB07,dname,ชื่อเขต,,str,100.0,"50 ค่า เช่น พระนคร, ดุสิต, หนองจอก, บางรัก"
+hvi_scenario_ventilation.csv,NB07,hvi,HVI ฉบับร่าง (เฉลี่ย 3 มิติ),0–1,float64,100.0,0.4004 – 0.6554
+hvi_scenario_ventilation.csv,NB07,hvi_rank,อันดับ HVI (1 = เปราะบางที่สุด),อันดับ,int64,100.0,1 – 50
+hvi_scenario_ventilation.csv,NB07,hvi_vent,HVI ทางเลือกที่รวม λf ในมิติภัย,0–1,float64,100.0,0.389 – 0.638
+hvi_scenario_ventilation.csv,NB07,hvi_vent_rank,อันดับ HVI ทางเลือก,อันดับ,int64,100.0,1 – 50
+hvi_scenario_ventilation.csv,NB07,rank_change,อันดับที่เปลี่ยน (+ = เปราะบางขึ้นเมื่อรวม λf),อันดับ,int64,100.0,-7 – 8
+pop_age_long.parquet,NB02,year_be,ปี พ.ศ.,,int64,100.0,"2,559 – 2,568"
+pop_age_long.parquet,NB02,level,ระดับพื้นที่ของแถว (กทม./เขต/แขวง),,str,100.0,"province, district, subdistrict"
+pop_age_long.parquet,NB02,dname,ชื่อเขต,,str,99.6,"50 ค่า เช่น พระนคร, ดุสิต, หนองจอก, บางรัก"
+pop_age_long.parquet,NB02,sname,ชื่อแขวง,,str,77.9,"180 ค่า เช่น พระบรมมหาราชวัง, วังบูรพาภิรมย์, วัดราชบพิธ, สำราญราษฎร์"
+pop_age_long.parquet,NB02,age,อายุ (ปี; 101 = 100 ปีขึ้นไป),ปี,int64,100.0,0 – 101
+pop_age_long.parquet,NB02,male,ประชากรชาย,คน,int64,100.0,0 – 4.65e+04
+pop_age_long.parquet,NB02,female,ประชากรหญิง,คน,int64,100.0,0 – 5.086e+04
+pop_age_long.parquet,NB02,total,ประชากรรวม,คน,int64,100.0,0 – 9.361e+04
+pop_age_long.parquet,NB02,year,ปี ค.ศ.,,int64,100.0,"2,016 – 2,025"
+pop_age_long.parquet,NB02,dcode,รหัสเขต (4 หลัก),,str,99.6,"50 ค่า เช่น 1001, 1002, 1003, 1004"
+pop_age_long.parquet,NB02,scode,รหัสแขวง 6 หลัก,,str,77.6,"180 ค่า เช่น 100101, 100102, 100103, 100104"
+pop_indicators_district.csv,NB02,year_be,ปี พ.ศ.,,int64,100.0,"2,559 – 2,568"
+pop_indicators_district.csv,NB02,year,ปี ค.ศ.,,int64,100.0,"2,016 – 2,025"
+pop_indicators_district.csv,NB02,dcode,รหัสเขต (4 หลัก),,int64,100.0,"1,001 – 1,050"
+pop_indicators_district.csv,NB02,dname,ชื่อเขต,,str,100.0,"50 ค่า เช่น พระนคร, ดุสิต, หนองจอก, บางรัก"
+pop_indicators_district.csv,NB02,pop_age_known,ประชากรตามทะเบียนที่ระบุอายุ,คน,int64,100.0,1.739e+04 – 2.133e+05
+pop_indicators_district.csv,NB02,age0_4,ประชากรอายุ 0–4 ปี,คน,int64,100.0,284 – 1.114e+04
+pop_indicators_district.csv,NB02,age0_14,ประชากรอายุ 0–14 ปี,คน,int64,100.0,"1,296 – 3.599e+04"
+pop_indicators_district.csv,NB02,age15_59,ประชากรอายุ 15–59 ปี,คน,int64,100.0,"9,574 – 1.46e+05"
+pop_indicators_district.csv,NB02,age60p,ประชากรอายุ 60 ปีขึ้นไป,คน,int64,100.0,"6,270 – 4.912e+04"
+pop_indicators_district.csv,NB02,age70p,ประชากรอายุ 70 ปีขึ้นไป,คน,int64,100.0,"2,766 – 2.169e+04"
+pop_indicators_district.csv,NB02,age80p,ประชากรอายุ 80 ปีขึ้นไป,คน,int64,100.0,"992 – 8,081"
+pop_indicators_district.csv,NB02,pct_age0_4,สัดส่วนเด็ก 0–4 ปี,%,float64,100.0,1.621 – 6.259
+pop_indicators_district.csv,NB02,pct_age0_14,สัดส่วนเด็ก 0–14 ปี,%,float64,100.0,7.451 – 20.83
+pop_indicators_district.csv,NB02,pct_age60p,สัดส่วนผู้สูงอายุ 60+,%,float64,100.0,9.938 – 37.5
+pop_indicators_district.csv,NB02,pct_age70p,สัดส่วนผู้สูงอายุ 70+,%,float64,100.0,3.653 – 20.96
+pop_indicators_district.csv,NB02,pct_age80p,สัดส่วนผู้สูงอายุ 80+,%,float64,100.0,1.052 – 9.508
+pop_indicators_district.csv,NB02,ageing_index,ดัชนีผู้สูงอายุ (60+ / 0–14 × 100),,float64,100.0,49.38 – 503.3
+pop_indicators_district.csv,NB02,old_dependency,อัตราพึ่งพิงวัยสูงอายุ (60+ / 15–59 × 100),,float64,100.0,14.01 – 68.13
+pop_indicators_district.csv,NB02,female_60p,ผู้สูงอายุหญิง 60+,คน,int64,100.0,"3,555 – 2.923e+04"
+pop_indicators_subdistrict.csv,NB02,year_be,ปี พ.ศ.,,int64,100.0,"2,559 – 2,568"
+pop_indicators_subdistrict.csv,NB02,year,ปี ค.ศ.,,int64,100.0,"2,016 – 2,025"
+pop_indicators_subdistrict.csv,NB02,dcode,รหัสเขต (4 หลัก),,int64,100.0,"1,001 – 1,050"
+pop_indicators_subdistrict.csv,NB02,dname,ชื่อเขต,,str,100.0,"50 ค่า เช่น พระนคร, ดุสิต, หนองจอก, บางรัก"
+pop_indicators_subdistrict.csv,NB02,scode,รหัสแขวง 6 หลัก,,int64,100.0,1.001e+05 – 1.05e+05
+pop_indicators_subdistrict.csv,NB02,sname,ชื่อแขวง,,str,100.0,"178 ค่า เช่น พระบรมมหาราชวัง, วังบูรพาภิรมย์, วัดราชบพิธ, สำราญราษฎร์"
+pop_indicators_subdistrict.csv,NB02,pop_age_known,ประชากรตามทะเบียนที่ระบุอายุ,คน,int64,100.0,"1,535 – 1.241e+05"
+pop_indicators_subdistrict.csv,NB02,age0_4,ประชากรอายุ 0–4 ปี,คน,int64,100.0,"21 – 6,943"
+pop_indicators_subdistrict.csv,NB02,age0_14,ประชากรอายุ 0–14 ปี,คน,int64,100.0,104 – 2.352e+04
+pop_indicators_subdistrict.csv,NB02,age15_59,ประชากรอายุ 15–59 ปี,คน,int64,100.0,816 – 8.341e+04
+pop_indicators_subdistrict.csv,NB02,age60p,ประชากรอายุ 60 ปีขึ้นไป,คน,int64,100.0,234 – 2.452e+04
+pop_indicators_subdistrict.csv,NB02,age70p,ประชากรอายุ 70 ปีขึ้นไป,คน,int64,100.0,96 – 1.166e+04
+pop_indicators_subdistrict.csv,NB02,age80p,ประชากรอายุ 80 ปีขึ้นไป,คน,int64,100.0,"33 – 4,311"
+pop_indicators_subdistrict.csv,NB02,pct_age0_4,สัดส่วนเด็ก 0–4 ปี,%,float64,100.0,0.9912 – 7.032
+pop_indicators_subdistrict.csv,NB02,pct_age0_14,สัดส่วนเด็ก 0–14 ปี,%,float64,100.0,5.914 – 22.22
+pop_indicators_subdistrict.csv,NB02,pct_age60p,สัดส่วนผู้สูงอายุ 60+,%,float64,100.0,8.618 – 42.08
+pop_indicators_subdistrict.csv,NB02,pct_age70p,สัดส่วนผู้สูงอายุ 70+,%,float64,100.0,3.202 – 26.94
+pop_indicators_subdistrict.csv,NB02,pct_age80p,สัดส่วนผู้สูงอายุ 80+,%,float64,100.0,0.8904 – 13.73
+pop_indicators_subdistrict.csv,NB02,ageing_index,ดัชนีผู้สูงอายุ (60+ / 0–14 × 100),,float64,100.0,39.57 – 578.4
+pop_indicators_subdistrict.csv,NB02,old_dependency,อัตราพึ่งพิงวัยสูงอายุ (60+ / 15–59 × 100),,float64,100.0,12.12 – 84.02
+pop_indicators_subdistrict.csv,NB02,female_60p,ผู้สูงอายุหญิง 60+,คน,int64,100.0,137 – 1.435e+04
+resources.gpkg [cool_point],NB04,name,ชื่อสถานที่/สถานี,,str,100.0,"277 ค่า เช่น โรงเรียนวัดพระยาทำ, วัดสัมมาชัญญาวาส, โรงเรียนวัดใหม่พิเรนทร์, โรงเรียนวัดชัยมงคล"
+resources.gpkg [cool_point],NB04,dcode,รหัสเขต (4 หลัก),,str,100.0,"46 ค่า เช่น 1020, 1046, 1016, 1007"
+resources.gpkg [cool_point],NB04,kind,ประเภทสถานที่,,str,100.0,cool_point
+resources.gpkg [cool_point],NB04,capacity,ความจุ (คน) ตามที่ระบุ,คน,float64,1.4,8 – 30
+resources.gpkg [cool_point],NB04,time,เวลา (รายชั่วโมง: เวลาท้องถิ่น) หรือเวลาเปิดบริการ (ชั้นสถานที่),,str,2.5,"7 ค่า เช่น 1. บริเวณอาคารเอนกประสงค์ ให้บริการในวันจันทร์ - วันศุกร์ ระหว่างวันที่ 1-3, 8-10 , 20-24 "
+resources.gpkg [cool_point],NB04,beds,จำนวนเตียง,เตียง,float64,0.0,
+resources.gpkg [cool_room],NB04,name,ชื่อสถานที่/สถานี,,str,100.0,"311 ค่า เช่น ห้องสมุดเพื่อการเรียนรู้เขตบางซื่อ, สำนักงานเขตพระโขนง, ศูนย์กีฬาเฉลิมพระเกียรติ, ศูนย์บริ"
+resources.gpkg [cool_room],NB04,dcode,รหัสเขต (4 หลัก),,str,100.0,"50 ค่า เช่น 1029, 1009, 1049, 1044"
+resources.gpkg [cool_room],NB04,kind,ประเภทสถานที่,,str,100.0,cool_room
+resources.gpkg [cool_room],NB04,capacity,ความจุ (คน) ตามที่ระบุ,คน,float64,84.7,5 – 920
+resources.gpkg [cool_room],NB04,time,เวลา (รายชั่วโมง: เวลาท้องถิ่น) หรือเวลาเปิดบริการ (ชั้นสถานที่),,str,99.7,"108 ค่า เช่น เปิดวันอังคาร - วันอาทิตย์ เวลา 10.00 - 15.00 น., 08.00 น. - 16.00 น. เฉพาะวันจันทร์ - วัน"
+resources.gpkg [cool_room],NB04,beds,จำนวนเตียง,เตียง,float64,0.0,
+resources.gpkg [hospital_bma],NB04,name,ชื่อสถานที่/สถานี,,str,100.0,"15 ค่า เช่น โรงพยาบาลเวชการุณรัศมิ์, โรงพยาบาลกลาง, โรงพยาบาลตากสิน, โรงพยาบาลนคราภิบาล"
+resources.gpkg [hospital_bma],NB04,dcode,รหัสเขต (4 หลัก),,str,100.0,"15 ค่า เช่น 1003, 1008, 1018, 1011"
+resources.gpkg [hospital_bma],NB04,kind,ประเภทสถานที่,,str,100.0,hospital_bma
+resources.gpkg [hospital_bma],NB04,capacity,ความจุ (คน) ตามที่ระบุ,คน,float64,0.0,
+resources.gpkg [hospital_bma],NB04,time,เวลา (รายชั่วโมง: เวลาท้องถิ่น) หรือเวลาเปิดบริการ (ชั้นสถานที่),,object,0.0,
+resources.gpkg [hospital_bma],NB04,beds,จำนวนเตียง,เตียง,float64,86.7,0 – 799
+resources.gpkg [hospital_gov],NB04,name,ชื่อสถานที่/สถานี,,str,100.0,"30 ค่า เช่น โรงพยาบาลภูมิพลอดุลยเดช, โรงพยาบาลและสถาบันประสาทวิทยา, โรงพยาบาลพระมงกุฏเกล้า, โรงพยาบาลร"
+resources.gpkg [hospital_gov],NB04,dcode,รหัสเขต (4 หลัก),,str,100.0,"15 ค่า เช่น 1042, 1037, 1048, 1026"
+resources.gpkg [hospital_gov],NB04,kind,ประเภทสถานที่,,str,100.0,hospital_gov
+resources.gpkg [hospital_gov],NB04,capacity,ความจุ (คน) ตามที่ระบุ,คน,float64,0.0,
+resources.gpkg [hospital_gov],NB04,time,เวลา (รายชั่วโมง: เวลาท้องถิ่น) หรือเวลาเปิดบริการ (ชั้นสถานที่),,object,0.0,
+resources.gpkg [hospital_gov],NB04,beds,จำนวนเตียง,เตียง,float64,100.0,"0 – 2,324"
+resources.gpkg [hospital_private],NB04,name,ชื่อสถานที่/สถานี,,str,100.0,"91 ค่า เช่น โรงพยาบาลมงกุฏวัฒนะ, โรงพยาบาลเซ็นทรัล เยอเนรัล, โรงพยาบาลวิภาวดี, โรงพยาบาล เมโย"
+resources.gpkg [hospital_private],NB04,dcode,รหัสเขต (4 หลัก),,str,100.0,"38 ค่า เช่น 1041, 1005, 1030, 1043"
+resources.gpkg [hospital_private],NB04,kind,ประเภทสถานที่,,str,100.0,hospital_private
+resources.gpkg [hospital_private],NB04,capacity,ความจุ (คน) ตามที่ระบุ,คน,float64,0.0,
+resources.gpkg [hospital_private],NB04,time,เวลา (รายชั่วโมง: เวลาท้องถิ่น) หรือเวลาเปิดบริการ (ชั้นสถานที่),,object,0.0,
+resources.gpkg [hospital_private],NB04,beds,จำนวนเตียง,เตียง,float64,100.0,3 – 538
+resources.gpkg [park],NB04,name,ชื่อสถานที่/สถานี,,str,100.0,"47 ค่า เช่น สวนวิชริเบญจทัศ, สวนสมเด็จพระนางเจ้าสิริกิติฯ, สวนจตุจักร, สวนลุมพินี"
+resources.gpkg [park],NB04,dcode,รหัสเขต (4 หลัก),,str,50.0,"16 ค่า เช่น 1030, 1007, 1001, 1027"
+resources.gpkg [park],NB04,kind,ประเภทสถานที่,,str,100.0,park
+resources.gpkg [park],NB04,capacity,ความจุ (คน) ตามที่ระบุ,คน,float64,0.0,
+resources.gpkg [park],NB04,time,เวลา (รายชั่วโมง: เวลาท้องถิ่น) หรือเวลาเปิดบริการ (ชั้นสถานที่),,object,0.0,
+resources.gpkg [park],NB04,beds,จำนวนเตียง,เตียง,float64,0.0,
+resources.gpkg [phc],NB04,name,ชื่อสถานที่/สถานี,,str,100.0,"69 ค่า เช่น ศูนย์บริการสาธารณสุข 1 สะพานมอญ, ศูนย์บริการสาธารณสุข 2 วัดมักกะสัน, ศูนย์บริการสาธารณสุข "
+resources.gpkg [phc],NB04,dcode,รหัสเขต (4 หลัก),,str,100.0,"50 ค่า เช่น 1001, 1037, 1029, 1026"
+resources.gpkg [phc],NB04,kind,ประเภทสถานที่,,str,100.0,phc
+resources.gpkg [phc],NB04,capacity,ความจุ (คน) ตามที่ระบุ,คน,float64,0.0,
+resources.gpkg [phc],NB04,time,เวลา (รายชั่วโมง: เวลาท้องถิ่น) หรือเวลาเปิดบริการ (ชั้นสถานที่),,object,0.0,
+resources.gpkg [phc],NB04,beds,จำนวนเตียง,เตียง,float64,0.0,
+resources.gpkg [water],NB04,name,ชื่อสถานที่/สถานี,,str,100.0,"207 ค่า เช่น ศูนย์บริการสาธารณสุข 1 สะพานมอญ, ศูนย์บริการสาธารณสุข 2 วัดมักกะสัน, ศูนย์บริการสาธารณสุข "
+resources.gpkg [water],NB04,dcode,รหัสเขต (4 หลัก),,str,100.0,"50 ค่า เช่น 1001, 1037, 1029, 1026"
+resources.gpkg [water],NB04,kind,ประเภทสถานที่,,str,100.0,water
+resources.gpkg [water],NB04,capacity,ความจุ (คน) ตามที่ระบุ,คน,float64,0.0,
+resources.gpkg [water],NB04,time,เวลา (รายชั่วโมง: เวลาท้องถิ่น) หรือเวลาเปิดบริการ (ชั้นสถานที่),,object,0.0,
+resources.gpkg [water],NB04,beds,จำนวนเตียง,เตียง,float64,0.0,
+station_daily.parquet,NB05,station_id,"รหัสสถานี (เครือข่าย:รหัส เช่น ISD:48455, METAR:VTBD, A4T:bkp…)",,str,100.0,"67 ค่า เช่น A4T:05t, A4T:12t, A4T:13t, A4T:14t"
+station_daily.parquet,NB05,network,เครือข่ายสถานี,,str,100.0,"Air4Thai (คพ.), กทม. (สำนักสิ่งแวดล้อม) via Air4Thai, NOAA ISD (TMD synop), METAR (IEM)"
+station_daily.parquet,NB05,date,วันที่ (เวลาท้องถิ่น),,datetime64[us],100.0,2016-01-01 – 2026-10-14
+station_daily.parquet,NB05,n,จำนวนค่าสังเกตในวัน (ISD ใช้เฉพาะรอบ synop),ค่า,int64,100.0,1 – 49
+station_daily.parquet,NB05,tmax,อุณหภูมิสูงสุดรายวัน (ISD = GSOD เทอร์โมมิเตอร์),°C,float64,99.8,19.22 – 42.78
+station_daily.parquet,NB05,tmin,อุณหภูมิต่ำสุดรายวัน,°C,float64,99.8,13.5 – 31.72
+station_daily.parquet,NB05,tmean,อุณหภูมิเฉลี่ยรายวัน,°C,float64,100.0,16.5 – 38
+station_daily.parquet,NB05,hi_max,Heat Index สูงสุดของวัน,°C,float64,88.8,18.8 – 78.33
+station_daily.parquet,NB05,rh_mean,ความชื้นเฉลี่ยรายวัน,%,float64,99.6,5 – 100
+station_daily.parquet,NB05,pm25_mean,PM2.5 เฉลี่ยรายวัน,µg/m³,float64,12.5,3.354 – 44.52
+station_daily.parquet,NB05,ws_mean,ความเร็วลมเฉลี่ย,m/s,float64,87.5,0 – 7.717
+station_daily.parquet,NB05,tmax_gsod,Tmax จาก GSOD,°C,float64,63.4,19.22 – 42.78
+station_daily.parquet,NB05,tmin_gsod,Tmin จาก GSOD,°C,float64,63.4,13.5 – 31.72
+station_daily.parquet,NB05,tmax_hourly,Tmax จากค่ารายชั่วโมง,°C,float64,89.1,19.3 – 41
+station_daily.parquet,NB05,tmin_hourly,Tmin จากค่ารายชั่วโมง,°C,float64,89.1,14 – 31.4
+station_daily.parquet,NB05,tmax_source,แหล่งของ tmax (GSOD/hourly),,str,100.0,"hourly, GSOD"
+station_daily.parquet,NB05,hi_level,"ระดับเตือนภัย กทม.: 0 < 27, 1 เขียว, 2 เหลือง, 3 ส้ม, 4 แดง",ระดับ,float64,88.8,0 – 4
+station_hotseason.csv,NB05,station_id,"รหัสสถานี (เครือข่าย:รหัส เช่น ISD:48455, METAR:VTBD, A4T:bkp…)",,str,100.0,"7 ค่า เช่น ISD:48419, ISD:48429, ISD:48453, ISD:48455"
+station_hotseason.csv,NB05,network,เครือข่ายสถานี,,str,100.0,"NOAA ISD (TMD synop), METAR (IEM)"
+station_hotseason.csv,NB05,year,ปี ค.ศ.,,int64,100.0,"2,016 – 2,026"
+station_hotseason.csv,NB05,days,จำนวนวัน (ที่มีข้อมูล / ของเหตุการณ์),วัน,int64,100.0,84 – 92
+station_hotseason.csv,NB05,tmax_mean,Tmax เฉลี่ยฤดูร้อน,°C,float64,100.0,33.09 – 38.56
+station_hotseason.csv,NB05,hi_max_mean,HI สูงสุดรายวัน เฉลี่ยฤดูร้อน,°C,float64,100.0,37.33 – 49.23
+station_hotseason.csv,NB05,d_hi_33,วัน HI ≥ 33 °C,วัน,int64,100.0,83 – 92
+station_hotseason.csv,NB05,d_hi_42,วัน HI ≥ 42 °C,วัน,int64,100.0,3 – 88
+station_hotseason.csv,NB05,d_hi_52,วัน HI ≥ 52 °C,วัน,int64,100.0,0 – 22
+station_hotseason.csv,NB05,d_green,วันระดับเขียว (เฝ้าระวัง),วัน,int64,100.0,0 – 6
+station_hotseason.csv,NB05,d_yellow,วันระดับเหลือง (เตือนภัย),วัน,int64,100.0,4 – 86
+station_hotseason.csv,NB05,d_orange,วันระดับส้ม (อันตราย),วัน,int64,100.0,3 – 78
+station_hotseason.csv,NB05,d_red,วันระดับแดง (อันตรายมาก),วัน,int64,100.0,0 – 22
+station_hotseason.csv,NB05,n_tmin_28,คืนที่ Tmin ≥ 28 °C,คืน,int64,100.0,0 – 68
+station_hourly.parquet,NB05,station_id,"รหัสสถานี (เครือข่าย:รหัส เช่น ISD:48455, METAR:VTBD, A4T:bkp…)",,str,100.0,"75 ค่า เช่น ISD:48419, ISD:48429, ISD:48453, ISD:48454"
+station_hourly.parquet,NB05,time,เวลา (รายชั่วโมง: เวลาท้องถิ่น) หรือเวลาเปิดบริการ (ชั้นสถานที่),,datetime64[us],100.0,2016-01-01 – 2026-10-14
+station_hourly.parquet,NB05,temp,อุณหภูมิอากาศ,°C,float64,97.4,14 – 41
+station_hourly.parquet,NB05,dewp,อุณหภูมิจุดน้ำค้าง,°C,float64,96.7,-17.31 – 35.5
+station_hourly.parquet,NB05,rh,ความชื้นสัมพัทธ์,%,float64,96.9,5 – 100
+station_hourly.parquet,NB05,ws,ความเร็วลมผิวพื้น,m/s,float64,85.8,0 – 24.7
+station_hourly.parquet,NB05,wd,ทิศที่ลมพัดมา (ว่างเมื่อลมสงบ),องศา,float64,74.6,0 – 360
+station_hourly.parquet,NB05,network,เครือข่ายสถานี,,str,100.0,"NOAA ISD (TMD synop), METAR (IEM), Air4Thai (คพ.), กทม. (สำนักสิ่งแวดล้อม) via Air4Thai"
+station_hourly.parquet,NB05,pm25,PM2.5 (Air4Thai),µg/m³,float64,14.0,0 – 165.4
+station_hourly.parquet,NB05,hi,Heat Index (NWS/Rothfusz),°C,float64,96.7,13.46 – 78.33
+station_hourly.parquet,NB05,hi_level,"ระดับเตือนภัย กทม.: 0 < 27, 1 เขียว, 2 เหลือง, 3 ส้ม, 4 แดง",ระดับ,float64,96.7,0 – 4
+station_inventory.csv,NB05,station_id,"รหัสสถานี (เครือข่าย:รหัส เช่น ISD:48455, METAR:VTBD, A4T:bkp…)",,str,100.0,"76 ค่า เช่น ISD:48419, ISD:48429, ISD:48453, ISD:48454"
+station_inventory.csv,NB05,network,เครือข่ายสถานี,,str,100.0,"NOAA ISD (TMD synop), METAR (IEM), Air4Thai (คพ.), กทม. (สำนักสิ่งแวดล้อม) via Air4Thai"
+station_inventory.csv,NB05,name,ชื่อสถานที่/สถานี,,str,100.0,"76 ค่า เช่น Pathumthani, Suvarnabhumi Inter Airport, Bang Na Agromet, Bangkok Port"
+station_inventory.csv,NB05,lat,ละติจูด,องศา,float64,100.0,13.6 – 14.1
+station_inventory.csv,NB05,lon,ลองจิจูด,องศา,float64,100.0,100.3 – 100.9
+station_inventory.csv,NB05,source_url,ลิงก์ข้อมูลต้นทางของสถานี,,str,100.0,"76 ค่า เช่น https://noaa-global-hourly-pds.s3.amazonaws.com/{year}/48419099999.csv, https://noaa-globa"
+station_inventory.csv,NB05,name_th,ชื่อสถานีภาษาไทย,,str,100.0,"76 ค่า เช่น ปทุมธานี สกษ., สนามบินสุวรรณภูมิ, กรุงเทพฯ บางนา สกษ., กรุงเทพฯ ท่าเรือคลองเตย"
+station_inventory.csv,NB05,first,วันแรกที่มีข้อมูล,,str,98.7,"2016-01-01 07:00:00, 2026-08-01 00:00:00"
+station_inventory.csv,NB05,last,วันสุดท้ายที่มีข้อมูล,,str,98.7,"2025-08-25 04:00:00, 2025-08-24 19:00:00, 2025-08-25 04:30:00, 2026-10-14 10:00:00"
+station_inventory.csv,NB05,n_hours,จำนวนค่ารายชั่วโมงที่มีอุณหภูมิ,ค่า,float64,98.7,0 – 1.946e+05
+station_inventory.csv,NB05,has_rh,มีความชื้น ≥ 50% ของค่า,จริง/เท็จ,object,98.7,"True, False"
+station_inventory.csv,NB05,has_gsod_daily,มี GSOD รายวัน,จริง/เท็จ,bool,100.0,จริง 8%
+station_inventory.csv,NB05,km_from_center,ระยะจากใจกลาง กทม.,กม.,float64,100.0,1.4 – 39.6
+station_inventory.csv,NB05,measures_temp_rh,วัดได้ทั้งอุณหภูมิและความชื้น,จริง/เท็จ,bool,100.0,จริง 83%
+station_inventory.csv,NB05,dcode,รหัสเขต (4 หลัก),,float64,88.2,"1,001 – 1,050"
+station_inventory.csv,NB05,dname,ชื่อเขต,,str,88.2,"48 ค่า เช่น บางนา, คลองเตย, วัฒนา, ดอนเมือง"
+station_inventory.csv,NB05,in_bangkok,อยู่ใน กทม.,จริง/เท็จ,bool,100.0,จริง 88%
+station_inventory.csv,NB05,km_to_bkk,ระยะถึงเส้นเขต กทม. (0 = อยู่ใน กทม.),กม.,float64,100.0,0 – 16
+station_inventory.csv,NB05,role,บทบาท: ใน กทม. / ปริมณฑล ≤ 10 กม. / สถานีอ้างอิงชานเมือง,,str,100.0,"สถานีอ้างอิงชานเมือง (ΔT เมือง–ชานเมือง), ปริมณฑล ≤ 10 กม., ใน กทม."
+station_inventory.csv,NB05,flag,หมายเหตุคุณภาพข้อมูล (ว่าง = ใช้ได้),,str,1.3,metadata ปน (ชลบุรี/สุวรรณภูมิ) — ไม่ใช้วิเคราะห์
+station_inventory.gpkg [station_inventory],NB05,station_id,"รหัสสถานี (เครือข่าย:รหัส เช่น ISD:48455, METAR:VTBD, A4T:bkp…)",,str,100.0,"76 ค่า เช่น ISD:48419, ISD:48429, ISD:48453, ISD:48454"
+station_inventory.gpkg [station_inventory],NB05,network,เครือข่ายสถานี,,str,100.0,"NOAA ISD (TMD synop), METAR (IEM), Air4Thai (คพ.), กทม. (สำนักสิ่งแวดล้อม) via Air4Thai"
+station_inventory.gpkg [station_inventory],NB05,name,ชื่อสถานที่/สถานี,,str,100.0,"76 ค่า เช่น Pathumthani, Suvarnabhumi Inter Airport, Bang Na Agromet, Bangkok Port"
+station_inventory.gpkg [station_inventory],NB05,lat,ละติจูด,องศา,float64,100.0,13.6 – 14.1
+station_inventory.gpkg [station_inventory],NB05,lon,ลองจิจูด,องศา,float64,100.0,100.3 – 100.9
+station_inventory.gpkg [station_inventory],NB05,source_url,ลิงก์ข้อมูลต้นทางของสถานี,,str,100.0,"76 ค่า เช่น https://noaa-global-hourly-pds.s3.amazonaws.com/{year}/48419099999.csv, https://noaa-globa"
+station_inventory.gpkg [station_inventory],NB05,name_th,ชื่อสถานีภาษาไทย,,str,100.0,"76 ค่า เช่น ปทุมธานี สกษ., สนามบินสุวรรณภูมิ, กรุงเทพฯ บางนา สกษ., กรุงเทพฯ ท่าเรือคลองเตย"
+station_inventory.gpkg [station_inventory],NB05,first,วันแรกที่มีข้อมูล,,datetime64[ms],98.7,2016-01-01 – 2026-08-01
+station_inventory.gpkg [station_inventory],NB05,last,วันสุดท้ายที่มีข้อมูล,,datetime64[ms],98.7,2025-08-24 – 2026-10-14
+station_inventory.gpkg [station_inventory],NB05,n_hours,จำนวนค่ารายชั่วโมงที่มีอุณหภูมิ,ค่า,float64,98.7,0 – 1.946e+05
+station_inventory.gpkg [station_inventory],NB05,has_rh,มีความชื้น ≥ 50% ของค่า,จริง/เท็จ,str,98.7,"True, False"
+station_inventory.gpkg [station_inventory],NB05,has_gsod_daily,มี GSOD รายวัน,จริง/เท็จ,bool,100.0,จริง 8%
+station_inventory.gpkg [station_inventory],NB05,km_from_center,ระยะจากใจกลาง กทม.,กม.,float64,100.0,1.4 – 39.6
+station_inventory.gpkg [station_inventory],NB05,measures_temp_rh,วัดได้ทั้งอุณหภูมิและความชื้น,จริง/เท็จ,bool,100.0,จริง 83%
+station_inventory.gpkg [station_inventory],NB05,dcode,รหัสเขต (4 หลัก),,str,88.2,"48 ค่า เช่น 1047, 1033, 1039, 1036"
+station_inventory.gpkg [station_inventory],NB05,dname,ชื่อเขต,,str,88.2,"48 ค่า เช่น บางนา, คลองเตย, วัฒนา, ดอนเมือง"
+station_inventory.gpkg [station_inventory],NB05,in_bangkok,อยู่ใน กทม.,จริง/เท็จ,bool,100.0,จริง 88%
+station_inventory.gpkg [station_inventory],NB05,km_to_bkk,ระยะถึงเส้นเขต กทม. (0 = อยู่ใน กทม.),กม.,float64,100.0,0 – 16
+station_inventory.gpkg [station_inventory],NB05,role,บทบาท: ใน กทม. / ปริมณฑล ≤ 10 กม. / สถานีอ้างอิงชานเมือง,,str,100.0,"สถานีอ้างอิงชานเมือง (ΔT เมือง–ชานเมือง), ปริมณฑล ≤ 10 กม., ใน กทม."
+station_inventory.gpkg [station_inventory],NB05,flag,หมายเหตุคุณภาพข้อมูล (ว่าง = ใช้ได้),,str,100.0,", metadata ปน (ชลบุรี/สุวรรณภูมิ) — ไม่ใช้วิเคราะห์"
+station_trends.csv,NB05,station_id,"รหัสสถานี (เครือข่าย:รหัส เช่น ISD:48455, METAR:VTBD, A4T:bkp…)",,str,100.0,"7 ค่า เช่น ISD:48419, ISD:48429, ISD:48453, ISD:48455"
+station_trends.csv,NB05,name,ชื่อสถานที่/สถานี,,str,100.0,"7 ค่า เช่น ปทุมธานี สกษ., สนามบินสุวรรณภูมิ, กรุงเทพฯ บางนา สกษ., กรุงเทพมหานคร"
+station_trends.csv,NB05,var,ตัวแปรที่ทดสอบแนวโน้ม,,str,100.0,"tmax_mean, hi_max_mean, d_hi_42, n_tmin_28"
+station_trends.csv,NB05,years,ช่วงปีของข้อมูล,,str,100.0,"2016–2025, 2016–2026"
+station_trends.csv,NB05,slope_per_decade,ความชัน Theil–Sen ต่อทศวรรษ,ต่อ 10 ปี,float64,100.0,-30 – 50
+station_trends.csv,NB05,kendall_tau,Kendall τ,,float64,100.0,-0.27 – 0.63
+station_trends.csv,NB05,p,ค่า p ของ Kendall,,float64,100.0,0.012 – 1
+station_wind_hotseason.csv,NB05,station_id,"รหัสสถานี (เครือข่าย:รหัส เช่น ISD:48455, METAR:VTBD, A4T:bkp…)",,str,100.0,"8 ค่า เช่น ISD:48419, ISD:48429, ISD:48453, ISD:48454"
+station_wind_hotseason.csv,NB05,hours,จำนวนชั่วโมงที่มีลม (ฤดูร้อน),ชม.,int64,100.0,"4,551 – 4.841e+04"
+station_wind_hotseason.csv,NB05,years,ช่วงปีของข้อมูล,,str,100.0,"2016–2025, 2016–2026"
+station_wind_hotseason.csv,NB05,ws_mean,ความเร็วลมเฉลี่ย,m/s,float64,100.0,0.92 – 4
+station_wind_hotseason.csv,NB05,ws_aft,ลมเฉลี่ย 13–16 น.,m/s,float64,100.0,1.51 – 4.84
+station_wind_hotseason.csv,NB05,ws_night,ลมเฉลี่ย 22–05 น.,m/s,float64,87.5,0.59 – 3.49
+station_wind_hotseason.csv,NB05,pct_calm,% ชั่วโมงลมสงบ (< 0.5 m/s),%,float64,100.0,0.63 – 42.78
+station_wind_hotseason.csv,NB05,prevailing,ทิศลมหลัก (ทิศที่ลมพัดมา),,str,100.0,S
+station_wind_hotseason.csv,NB05,name_th,ชื่อสถานีภาษาไทย,,str,100.0,"8 ค่า เช่น ปทุมธานี สกษ., สนามบินสุวรรณภูมิ, กรุงเทพฯ บางนา สกษ., กรุงเทพฯ ท่าเรือคลองเตย"
+subdistrict_lookup.csv,NB01,scode,รหัสแขวง 6 หลัก,,int64,100.0,1.001e+05 – 1.05e+05
+subdistrict_lookup.csv,NB01,sname,ชื่อแขวง,,str,100.0,"178 ค่า เช่น พระบรมมหาราชวัง, วังบูรพาภิรมย์, วัดราชบพิธ, สำราญราษฎร์"
+subdistrict_lookup.csv,NB01,sname_en,ชื่อแขวงภาษาอังกฤษ,,str,100.0,"178 ค่า เช่น Phraborom Maharatchawang, Wang Burapha Phirom, Wat Ratchabophit, Samran Rat"
+subdistrict_lookup.csv,NB01,dcode,รหัสเขต (4 หลัก),,int64,100.0,"1,001 – 1,050"
+subdistrict_lookup.csv,NB01,dname,ชื่อเขต,,str,100.0,"50 ค่า เช่น พระนคร, ดุสิต, หนองจอก, บางรัก"
+subdistrict_lookup.csv,NB01,dname_en,ชื่อเขตภาษาอังกฤษ,,str,100.0,"50 ค่า เช่น Phra Nakhon, Dusit, Nong Chok, Bang Rak"
+subdistrict_lookup.csv,NB01,area_km2,พื้นที่เขต,ตร.กม.,float64,100.0,0.1495 – 79.23
+ventilation_daily_city.csv,NB06,date,วันที่ (เวลาท้องถิ่น),,str,100.0,"3,934 ค่า เช่น 2016-01-01, 2016-01-02, 2016-01-03, 2016-01-04"
+ventilation_daily_city.csv,NB06,vi_mean,VI เฉลี่ยทั้งวัน,m²/s,float64,100.0,"109.6 – 8,603"
+ventilation_daily_city.csv,NB06,vi_min,VI ต่ำสุดของวัน,m²/s,float64,100.0,"0.4105 – 4,790"
+ventilation_daily_city.csv,NB06,blh_max,ความสูงชั้นผสมสูงสุดของวัน,ม.,float64,100.0,"67.21 – 2,542"
+ventilation_daily_city.csv,NB06,ws10_mean,ลม ERA5 10 ม. เฉลี่ยรายวัน,m/s,float64,100.0,0.5374 – 5.355
+ventilation_daily_city.csv,NB06,vi_aft,VI เฉลี่ย 13–16 น.,m²/s,float64,100.0,224.4 – 2.265e+04
+ventilation_daily_city.csv,NB06,vi_night,VI เฉลี่ย 00–05 น.,m²/s,float64,100.0,"12 – 7,319"
+ventilation_daily_city.csv,NB06,vi_class,"ระดับ VI รายวัน: ต่ำ < P25, สูง > P75 (เทียบภายในข้อมูล)",,str,100.0,"สูง, ต่ำ, ปานกลาง"
+ventilation_daily_city.csv,NB06,hi_max,Heat Index สูงสุดของวัน,°C,float64,100.0,19.52 – 50.33
+ventilation_daily_city.csv,NB06,hi_level,"ระดับเตือนภัย กทม.: 0 < 27, 1 เขียว, 2 เหลือง, 3 ส้ม, 4 แดง",ระดับ,float64,100.0,0 – 3
+ventilation_daily_city.csv,NB06,ws_dmk,ลมเฉลี่ยรายวันที่ดอนเมือง (METAR),m/s,float64,100.0,0.6966 – 7.363
+ventilation_daily_city.csv,NB06,pm25_city,PM2.5 เฉลี่ยทุกสถานี Air4Thai รายวัน,µg/m³,float64,1.8,7.506 – 28.69
+ventilation_hourly_city.parquet,NB06,blh,ความสูงชั้นผสมอากาศ (ERA5),ม.,float64,100.0,"15.87 – 2,542"
+ventilation_hourly_city.parquet,NB06,u100,ลมแนวตะวันออก–ตะวันตกที่ 100 ม.,m/s,float64,100.0,-9.103 – 10.3
+ventilation_hourly_city.parquet,NB06,u10,ลมแนวตะวันออก–ตะวันตกที่ 10 ม.,m/s,float64,100.0,-6.653 – 7.356
+ventilation_hourly_city.parquet,NB06,u850,ลมแนวตะวันออก–ตะวันตกที่ 850 hPa (~1.5 กม.),m/s,float64,100.0,-21.92 – 26.08
+ventilation_hourly_city.parquet,NB06,v100,ลมแนวเหนือ–ใต้ที่ 100 ม.,m/s,float64,100.0,-9.123 – 10
+ventilation_hourly_city.parquet,NB06,v10,ลมแนวเหนือ–ใต้ที่ 10 ม.,m/s,float64,100.0,-5.829 – 6.467
+ventilation_hourly_city.parquet,NB06,v850,ลมแนวเหนือ–ใต้ที่ 850 hPa,m/s,float64,100.0,-15.8 – 15.44
+ventilation_hourly_city.parquet,NB06,time,เวลา (รายชั่วโมง: เวลาท้องถิ่น) หรือเวลาเปิดบริการ (ชั้นสถานที่),,datetime64[ms],100.0,2016-01-01 – 2026-10-08
+ventilation_hourly_city.parquet,NB06,ws10,ความเร็วลมที่ 10 ม.,m/s,float64,100.0,0.007982 – 7.386
+ventilation_hourly_city.parquet,NB06,ws100,ความเร็วลมที่ 100 ม.,m/s,float64,100.0,0.006628 – 10.34
+ventilation_hourly_city.parquet,NB06,ws850,ความเร็วลมที่ 850 hPa,m/s,float64,100.0,0.008757 – 26.11
+ventilation_hourly_city.parquet,NB06,u_mix,ลมเฉลี่ยในชั้นผสม U,m/s,float64,100.0,0.006628 – 17.7
+ventilation_hourly_city.parquet,NB06,vi,ดัชนีการระบายอากาศ VI = h × U,m²/s,float64,100.0,0.4105 – 2.98e+04
+vuln_bma_district.csv,NB03,dcode,รหัสเขต (4 หลัก),,int64,100.0,"1,001 – 1,050"
+vuln_bma_district.csv,NB03,dname,ชื่อเขต,,str,100.0,"50 ค่า เช่น พระนคร, ดุสิต, หนองจอก, บางรัก"
+vuln_bma_district.csv,NB03,homebound,ผู้ป่วยติดบ้าน (รายงาน ศบส.),คน,int64,100.0,6 – 279
+vuln_bma_district.csv,NB03,bedbound,ผู้ป่วยติดเตียง (รายงาน ศบส.),คน,int64,100.0,5 – 216
+vuln_bma_district.csv,NB03,socialbound,ผู้สูงอายุติดสังคม (รายงาน ศบส.),คน,int64,100.0,"9 – 2,574"
+vuln_bma_district.csv,NB03,hhc_homebound,ติดบ้านในทะเบียน HHC/LTC (นับฝั่ง server),คน,int64,100.0,7 – 259
+vuln_bma_district.csv,NB03,hhc_bedbound,ติดเตียงในทะเบียน HHC/LTC (นับฝั่ง server),คน,int64,100.0,4 – 213
+vuln_bma_district.csv,NB03,disabled_total,คนพิการที่มีบัตร,คน,int64,100.0,"406 – 4,936"
+vuln_bma_district.csv,NB03,dis_move,คนพิการทางการเคลื่อนไหว,คน,int64,100.0,"125 – 2,324"
+vuln_bma_district.csv,NB03,dis_sight,คนพิการทางการเห็น,คน,int64,100.0,19 – 219
+vuln_bma_district.csv,NB03,dis_hear,คนพิการทางการได้ยิน,คน,int64,100.0,"135 – 1,048"
+vuln_bma_district.csv,NB03,dis_mind,คนพิการทางจิตใจ/พฤติกรรม,คน,int64,100.0,39 – 413
+vuln_bma_district.csv,NB03,dis_brain,คนพิการทางสติปัญญา/การเรียนรู้,คน,int64,100.0,21 – 400
+vuln_bma_district.csv,NB03,disabled_allowance,ผู้รับเบี้ยความพิการ,คน,int64,100.0,"374 – 5,531"
+vuln_bma_district.csv,NB03,elder_allowance,ผู้สูงอายุรับเบี้ยยังชีพ,คน,float64,100.0,"5,411 – 3.682e+04"
+vuln_bma_district.csv,NB03,ncd_screened,ผู้ได้รับการคัดกรอง NCD,คน,int64,100.0,"189 – 3,237"
+vuln_bma_district.csv,NB03,pct_risk_dm,เสี่ยงเบาหวาน (% ของผู้ถูกคัดกรอง),%,float64,100.0,1.411 – 15.81
+vuln_bma_district.csv,NB03,pct_risk_ht,เสี่ยงความดันโลหิตสูง (% ของผู้ถูกคัดกรอง),%,float64,100.0,33.69 – 56.05
+vuln_bma_district.csv,NB03,vhv,อาสาสมัครสาธารณสุข (อสส.),คน,int64,100.0,47 – 930
+vuln_bma_district.csv,NB03,vhv_avg_age,อายุเฉลี่ยของ อสส.,ปี,float64,100.0,59 – 73
+vuln_bma_district.csv,NB03,n_communities,จำนวนชุมชนจดทะเบียน,แห่ง,int64,100.0,12 – 99
+vuln_bma_district.csv,NB03,slum_pop,ประชากรชุมชนแออัด,คน,float64,100.0,0 – 8.798e+04
+vuln_bma_district.csv,NB03,n_slum,จำนวนชุมชนแออัด,แห่ง,float64,92.0,1 – 47
+vuln_bma_district.csv,NB03,hawker_points,จุดผ่อนผันหาบเร่-แผงลอย,จุด,float64,28.0,1 – 8
+vuln_bma_district.csv,NB03,hawker_vendors,ผู้ค้าหาบเร่ในจุดผ่อนผัน,ราย,float64,28.0,0 – 972
+vuln_bma_district.csv,NB03,pop_age_known,ประชากรตามทะเบียนที่ระบุอายุ,คน,int64,100.0,1.739e+04 – 2.133e+05
+vuln_bma_district.csv,NB03,age60p,ประชากรอายุ 60 ปีขึ้นไป,คน,int64,100.0,"6,523 – 4.912e+04"
+vuln_bma_district.csv,NB03,age80p,ประชากรอายุ 80 ปีขึ้นไป,คน,int64,100.0,"1,296 – 8,081"
+vuln_bma_district.csv,NB03,homebound_bedbound_per1k_60p,"ติดบ้าน+ติดเตียง ต่อผู้สูงอายุ 1,000 คน","ต่อ 1,000",float64,100.0,1.686 – 13.46
+vuln_bma_district.csv,NB03,hhc_per1k_60p,"ทะเบียน HHC/LTC (ติดบ้าน+ติดเตียง) ต่อผู้สูงอายุ 1,000 คน","ต่อ 1,000",float64,100.0,1.686 – 13.73
+vuln_bma_district.csv,NB03,disabled_per1k,"คนพิการมีบัตร ต่อประชากร 1,000 คน","ต่อ 1,000",float64,100.0,12.5 – 31.53
+vuln_bma_district.csv,NB03,elder_allowance_pct_60p,สัดส่วนผู้สูงอายุที่รับเบี้ยยังชีพ,%,float64,100.0,50.7 – 82.95
+vuln_bma_district.csv,NB03,vhv_per1k_60p,"อสส. ต่อผู้สูงอายุ 1,000 คน","ต่อ 1,000",float64,100.0,2.908 – 25.19
+vuln_bma_district.csv,NB03,slum_pop_pct,ประชากรชุมชนแออัด / ประชากรตามทะเบียน (ตัวเศษ-ตัวส่วนต่างแหล่ง อาจเกิน 100% ในเขตชั้นใน),%,float64,100.0,0 – 95.46
+vuln_bma_district.csv,NB03,hawker_per10k,"ผู้ค้าหาบเร่ ต่อประชากร 10,000 คน","ต่อ 10,000",float64,100.0,0 – 260.4
+vuln_bma_subdistrict.csv,NB03,dcode,รหัสเขต (4 หลัก),,int64,100.0,"1,001 – 1,050"
+vuln_bma_subdistrict.csv,NB03,scode,รหัสแขวง 6 หลัก,,float64,98.9,1.001e+05 – 1.05e+05
+vuln_bma_subdistrict.csv,NB03,num_HomeBound,ผู้ป่วยติดบ้าน (รายงาน ศบส.),คน,int64,100.0,0 – 172
+vuln_bma_subdistrict.csv,NB03,num_BedBound,ผู้ป่วยติดเตียง (รายงาน ศบส.),คน,int64,100.0,0 – 128
+vuln_bma_subdistrict.csv,NB03,num_SocialBound,ผู้สูงอายุติดสังคม (รายงาน ศบส.),คน,int64,100.0,"0 – 1,387"
+vuln_bma_subdistrict.csv,NB03,vhv_by_phc_sdname,ชื่อแขวงตามรายงาน อสส. ของ ศบส.,,float64,34.1,34 – 930
+wind_sectors_hotseason.csv,NB05,station_id,"รหัสสถานี (เครือข่าย:รหัส เช่น ISD:48455, METAR:VTBD, A4T:bkp…)",,str,100.0,"8 ค่า เช่น ISD:48419, ISD:48429, ISD:48453, ISD:48454"
+wind_sectors_hotseason.csv,NB05,sector,ทิศลม 8 ทิศ,,str,100.0,"8 ค่า เช่น N, NE, E, SE"
+wind_sectors_hotseason.csv,NB05,pct,% ของชั่วโมงที่มีลมจากทิศนั้น,%,float64,100.0,0.7577 – 59.25
