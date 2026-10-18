@@ -90,6 +90,27 @@ flowchart LR
 | **NB10** | [คลังพยากรณ์ย้อนหลัง 9 โมเดล (ล่วงหน้า ≥ 24/72/168 ชม.)](https://open-meteo.com/en/docs/previous-runs-api) (Open-Meteo (ECMWF, NOAA, DWD, ECCC, JMA, MF, UKMO, CMA)) |
 <!-- FLOW_SOURCES_END -->
 
+## 🌦️ ข้อมูลอุตุนิยมวิทยาและแบบจำลองพยากรณ์ (Consolidated Weather)
+
+ข้อมูลพยากรณ์อากาศ ค่าตรวจวัดจากสถานี และผลการตรวจสอบความถูกต้องของแบบจำลอง จัดเป็น**ขั้นตอนแยก**ของโครงการ ดำเนินการใน repository สาธารณะ [Navavit/consolidated-weather](https://github.com/Navavit/consolidated-weather) ซึ่งเก็บข้อมูลอัตโนมัติทุกชั่วโมงและจัดเก็บในฐานข้อมูลระยะยาว **wxdb** ครอบคลุมทั้งประเทศไทย ([โครงสร้างและ ER diagram](https://github.com/Navavit/consolidated-weather/blob/main/docs/DATABASE.md)) ส่วน repository นี้เป็นฝั่งข้อมูลเชิงพื้นที่ ได้แก่ ขอบเขต ประชากร ดาวเทียม HVI แผนที่ และสไลด์ โดยใช้ผลจาก Consolidated Weather ตามความจำเป็น
+
+```mermaid
+flowchart LR
+  CW["Consolidated Weather (สาธารณะ)<br/>พยากรณ์ 12 แบบจำลอง · กริด 0.25°<br/>สถานี TMD/ThaiWater · คู่ตรวจสอบ<br/>ฐานข้อมูล wxdb (GitHub Releases)"]
+  HS["HEAT-SAFE Baseline (repository นี้)<br/>NB01–NB10 · HVI · แผนที่ · สไลด์"]
+  CW -- "พยากรณ์ภัยความร้อนรายเขต (heatsafe.json)<br/>ข้อมูลสถานี · พยากรณ์กริด" --> HS
+  HS -- "ค่าปรับแก้ความเอนเอียงจาก NB10<br/>(fc_heatsafe_calibration.json)" --> CW
+```
+
+| ข้อมูล | ที่จัดเก็บ | การใช้ในโครงการ |
+|---|---|---|
+| พยากรณ์ภัยความร้อนรายเขต 50 เขต ล่วงหน้า 7 วัน (HI ปรับแก้แล้ว, ความน่าจะเป็นเกินเกณฑ์) | หน้าเว็บ [แท็บภัยความร้อนรายเขต](https://navavit.github.io/consolidated-weather/#heat) และตาราง `forecast_district` | การแจ้งเตือนล่วงหน้า 1–3 วัน และการเตรียมความพร้อม 4–7 วัน |
+| พยากรณ์บนกริด 0.25° (ECMWF IFS/AIFS, NOAA GFS) และ ณ จุด (12 แบบจำลอง) | ตาราง `forecast_grid`, `forecast_point` | การประเมินความไม่แน่นอนและการทดสอบย้อนหลัง |
+| ค่าตรวจวัดราย 3 ชม./รายวัน (TMD) และรายชั่วโมง (ThaiWater) | ตาราง `observation` | ค่าอ้างอิงสำหรับการตรวจสอบ |
+| คู่พยากรณ์–ค่าตรวจวัด | ตาราง `verification_pair` | MAE, RMSE, POD, FAR, Brier score รายแบบจำลองและระยะล่วงหน้า |
+
+ข้อกำหนด: ข้อมูลที่เป็นของโครงการ เช่น HVI และการคัดเลือกพื้นที่เป้าหมาย ไม่เผยแพร่ใน Consolidated Weather เนื่องจากเป็น repository สาธารณะ
+
 ## ⚙️ ลำดับการทำงานของระบบ (pipeline)
 
 ทั้งระบบรันด้วยคำสั่งเดียว `python run_pipeline.py` ซึ่งรัน notebook ตามลำดับ แล้วสร้างแผนที่ สไลด์ และ (ถ้าระบุ `--version`) ออกเวอร์ชันใหม่บน GitHub
