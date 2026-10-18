@@ -1,6 +1,6 @@
 # บัญชีรายการข้อมูล (Data Catalog) — HEAT-SAFE Bangkok Baseline
 
-สร้างอัตโนมัติจาก `notebooks/NB00_data_catalog.ipynb` เมื่อ 2026-10-14 12:54 · 67 รายการ · ขอบเขต กทม. ย้อนหลังไม่เกิน 10 ปี
+สร้างอัตโนมัติจาก `notebooks/NB00_data_catalog.ipynb` เมื่อ 2026-10-18 07:49 · 68 รายการ · ขอบเขต กทม. ย้อนหลังไม่เกิน 10 ปี
 
 สถานะ: ✅ ใช้แล้ว · 🟡 เปิดแต่ยังไม่ใช้ · 📥 ดาวน์โหลดเอง · 📨 ต้องขอจากหน่วยงาน · ❌ ไม่มีข้อมูลเปิด
 
@@ -27,6 +27,7 @@
 | D17 | [Tmax/Td → Heat Index (ERA5-Land)](https://developers.google.com/earth-engine/datasets/catalog/ECMWF_ERA5_LAND_DAILY_AGGR) | ทุกกลุ่ม | ECMWF/Copernicus | ~9 กม. → เขต | 2017–2026 | รายวัน | ✅ ใช้แล้ว | NB06 | temperature_2m_max, temperature_2m_min, dewpoint_temperature_2m (K → °C) → Heat Index | ต่อฤดูร้อน 2026 ที่ ISD ไม่มี |
 | D18 | [ดัชนีพืชพรรณ H3 ของ กทม.](https://cpudgiportal.bangkok.go.th/arcgis/rest/services/Hosted/NDVI/FeatureServer/0?f=pjson) | ทุกกลุ่ม | กทม. | H3 hexagon | 2025 | - | 🟡 เปิดแต่ยังไม่ใช้ |  |  | ใช้เทียบกับ NDVI จาก GEE |
 | D67 | [ERA5 รายชั่วโมง: ชั้นผสมอากาศ ลม แดด เมฆ ฝน ความชื้น → VI, UTCI, WBGT](https://developers.google.com/earth-engine/datasets/catalog/ECMWF_ERA5_HOURLY) | ทุกกลุ่ม | ECMWF/Copernicus | ~28 กม. → ระดับเมือง | 2016–2026 | รายชั่วโมง | ✅ ใช้แล้ว | NB06 | boundary_layer_height · u/v ลมที่ 10 ม., 100 ม., 850 hPa → VI · temperature_2m, dewpoint_temperature_2m, skin_temperature · surface_solar_radiation_downwards, surface_net_solar_radiation, total_sky_direct_solar_radiation_at_surface, surface_thermal_radiation_downwards, surface_net_thermal_radiation → MRT, UTCI, WBGT · total_cloud_cover, total_precipitation | VI = ความสูงชั้นผสม × ลม; MRT/UTCI/WBGT ด้วย thermofeel (ECMWF); แยกรายเขตไม่ได้ |
+| D68 | [คลังพยากรณ์ย้อนหลัง 9 โมเดล (ล่วงหน้า ≥ 24/72/168 ชม.)](https://open-meteo.com/en/docs/previous-runs-api) | ทุกกลุ่ม | Open-Meteo (ECMWF, NOAA, DWD, ECCC, JMA, MF, UKMO, CMA) | สถานี (กริด 9–55 กม.) | 2024–ปัจจุบัน | รายชั่วโมง | ✅ ใช้แล้ว | NB10 | temperature_2m, relative_humidity_2m _previous_day1/3/7 รายชั่วโมง ของ ecmwf_ifs025, ecmwf_aifs025_single, gfs_global, icon_global, gem_global, jma_gsm, meteofrance_arpege_world, ukmo_global_deterministic_10km, cma_grapes_global | back test อุณหภูมิ ความชื้น Heat Index ที่สถานีใน กทม.; ตัดค่าคลังเสีย (CMA เม.ย.–มิ.ย. 2024) |
 
 ## สภาพแวดล้อมเมือง
 

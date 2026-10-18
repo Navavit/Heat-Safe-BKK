@@ -3,7 +3,7 @@
 ฐานข้อมูลตั้งต้น (baseline) สำหรับโครงการ **ผลของโปรแกรมการศึกษาและระบบแจ้งเตือนและตอบสนองต่อคลื่นความร้อนระดับชุมชนเมือง… (HEAT-SAFE Bangkok)** วช. ปีงบ 2570 รหัส 4895180
 
 <!-- VERSION_START -->
-**เวอร์ชัน 2.1.0** · ดูการเปลี่ยนแปลงทุกเวอร์ชันที่ [CHANGELOG.md](CHANGELOG.md)
+**เวอร์ชัน 2.2.0** · ดูการเปลี่ยนแปลงทุกเวอร์ชันที่ [CHANGELOG.md](CHANGELOG.md)
 <!-- VERSION_END -->
 
 - **ขอบเขต:** กรุงเทพมหานคร 50 เขต / 180 แขวง / ~2,000 ชุมชน · ย้อนหลังไม่เกิน 10 ปี (2016–2026)
@@ -87,6 +87,7 @@ flowchart LR
 | **NB04** | [พื้นที่สีเขียวรายเขต (7/9 ประเภท)](https://data.bangkok.go.th/dataset/parkinbangkok) (สำนักสิ่งแวดล้อม กทม.) · [ต้นไม้ล้านต้น (ความหนาแน่นรายเขต)](https://cpudgiportal.bangkok.go.th/arcgis/rest/services/OKR2568/HighValueDataset/FeatureServer/5?f=pjson) (สำนักการวางผังฯ กทม.) · [สวนสาธารณะหลัก](https://cpudgiportal.bangkok.go.th/arcgis/rest/services/PUBLIC_PARK/FeatureServer/0?f=pjson) (สำนักสิ่งแวดล้อม กทม.) · [ห้องหลบร้อน (ความจุ/เวลาเปิด)](https://cpudgiportal.bangkok.go.th/arcgis/rest/services/Hosted/Cool_500m/FeatureServer/0?f=pjson) (กทม.) · [จุดหลบร้อน (โรงเรียน/วัด)](https://cpudgiportal.bangkok.go.th/arcgis/rest/services/Hosted/Rest_500m/FeatureServer/0?f=pjson) (กทม.) · [ศูนย์บริการสาธารณสุข](https://data.bangkok.go.th/dataset/phc_2025) (สำนักอนามัย กทม.) · [โรงพยาบาล กทม./รัฐ/เอกชน](https://cpudgiportal.bangkok.go.th/arcgis/rest/services/ด้านสาธารณสุข/FeatureServer?f=pjson) (กทม.) · [ตู้น้ำดื่มฟรี](https://data.bangkok.go.th/dataset/free-drinking-water) (สำนักงานสุขาภิบาลสิ่งแวดล้อม) |
 | **NB05** | [เกณฑ์แจ้งเตือนภัยความร้อน 4 ระดับสี (เขียว/เหลือง/ส้ม/แดง)](https://webportal.bangkok.go.th/environmentbma/page/sub/6671/%E0%B8%82%E0%B9%88%E0%B8%B2%E0%B8%A7%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%8A%E0%B8%B2%E0%B8%AA%E0%B8%B1%E0%B8%A1%E0%B8%9E%E0%B8%B1%E0%B8%99%E0%B8%98%E0%B9%8C/0/info/511488/) (กทม. (สอดคล้องเกณฑ์กรมอนามัย)) · [Tmax/Tmin รายวันจากเทอร์โมมิเตอร์ สถานีอุตุฯ (NOAA GSOD)](https://www.ncei.noaa.gov/data/global-summary-of-the-day/access/) (NOAA NCEI (จาก TMD)) · [อุณหภูมิ/ความชื้นรายชั่วโมง NOAA ISD (synop TMD)](https://noaa-global-hourly-pds.s3.amazonaws.com/) (NOAA NCEI (จาก TMD)) · [METAR สนามบินดอนเมือง/สุวรรณภูมิ](https://mesonet.agron.iastate.edu/request/download.phtml?network=TH__ASOS) (TMD/บวท. → Iowa Environmental Mesonet) · [อุณหภูมิ/ความชื้น/PM2.5 รายชั่วโมง เครือข่าย กทม. + คพ. (Air4Thai)](https://air4thai.com/forweb/getHistoryData.php) (คพ. / สำนักสิ่งแวดล้อม กทม.) |
 | **NB06** | [LST กลางวัน + NDVI ฤดูร้อน (Landsat 8/9)](https://developers.google.com/earth-engine/datasets/catalog/LANDSAT_LC08_C02_T1_L2) (USGS/NASA) · [LST กลางวัน/กลางคืน (MODIS Aqua)](https://developers.google.com/earth-engine/datasets/catalog/MODIS_061_MYD11A1) (NASA) · [Tmax/Td → Heat Index (ERA5-Land)](https://developers.google.com/earth-engine/datasets/catalog/ECMWF_ERA5_LAND_DAILY_AGGR) (ECMWF/Copernicus) · [สิ่งปลูกสร้าง/ต้นไม้ (Dynamic World)](https://developers.google.com/earth-engine/datasets/catalog/GOOGLE_DYNAMICWORLD_V1) (Google/WRI) · [ความสูง/ความหนาแน่นอาคาร (Open Buildings 2.5D)](https://developers.google.com/earth-engine/datasets/catalog/GOOGLE_Research_open-buildings-temporal_v1) (Google Research) · [ประชากรรายอายุ 100 ม. (WorldPop)](https://developers.google.com/earth-engine/datasets/catalog/WorldPop_GP_100m_pop_age_sex) (WorldPop) · [พื้นที่เกษตร (สัดส่วน crops/grass)](https://developers.google.com/earth-engine/datasets/catalog/GOOGLE_DYNAMICWORLD_V1) (Google/WRI) · [ERA5 รายชั่วโมง: ชั้นผสมอากาศ ลม แดด เมฆ ฝน ความชื้น → VI, UTCI, WBGT](https://developers.google.com/earth-engine/datasets/catalog/ECMWF_ERA5_HOURLY) (ECMWF/Copernicus) |
+| **NB10** | [คลังพยากรณ์ย้อนหลัง 9 โมเดล (ล่วงหน้า ≥ 24/72/168 ชม.)](https://open-meteo.com/en/docs/previous-runs-api) (Open-Meteo (ECMWF, NOAA, DWD, ECCC, JMA, MF, UKMO, CMA)) |
 <!-- FLOW_SOURCES_END -->
 
 ## ⚙️ ลำดับการทำงานของระบบ (pipeline)
@@ -139,7 +140,7 @@ flowchart LR
 ### ข้อมูลที่ใช้
 
 <!-- DATA_TABLE_START -->
-ข้อมูลที่ใช้แล้ว 36 ชุด จากทั้งหมด 67 รายการ (อัปเดตอัตโนมัติโดย NB00 · 2026-10-14)
+ข้อมูลที่ใช้แล้ว 37 ชุด จากทั้งหมด 68 รายการ (อัปเดตอัตโนมัติโดย NB00 · 2026-10-18)
 
 | id | ชุดข้อมูล (ลิงก์) | หน่วยงาน | ระดับพื้นที่ | ช่วงเวลา | NB | ตัวแปรที่ใช้ |
 |---|---|---|---|---|---|---|
@@ -179,6 +180,7 @@ flowchart LR
 | D58 | [ผู้ค้าหาบเร่-แผงลอยในจุดผ่อนผัน](https://data.bangkok.go.th/dataset/ced37) | สำนักเทศกิจ กทม. | จุด → เขต | 2568 | NB03 | จุดผ่อนผัน จำนวนผู้ค้า รายเขต |
 | D65 | [พื้นที่เกษตร (สัดส่วน crops/grass)](https://developers.google.com/earth-engine/datasets/catalog/GOOGLE_DYNAMICWORLD_V1) | Google/WRI | 10 ม. | 2025 | NB06 | ความน่าจะเป็น crops, grass (Dynamic World) |
 | D67 | [ERA5 รายชั่วโมง: ชั้นผสมอากาศ ลม แดด เมฆ ฝน ความชื้น → VI, UTCI, WBGT](https://developers.google.com/earth-engine/datasets/catalog/ECMWF_ERA5_HOURLY) | ECMWF/Copernicus | ~28 กม. → ระดับเมือง | 2016–2026 | NB06 | boundary_layer_height · u/v ลมที่ 10 ม., 100 ม., 850 hPa → VI · temperature_2m, dewpoint_temperature_2m, skin_temperature · surface_solar_radiation_downwards, surface_net_solar_radiation, total_sky_direct_solar_radiation_at_surface, surface_thermal_radiation_downwards, surface_net_thermal_radiation → MRT, UTCI, WBGT · total_cloud_cover, total_precipitation |
+| D68 | [คลังพยากรณ์ย้อนหลัง 9 โมเดล (ล่วงหน้า ≥ 24/72/168 ชม.)](https://open-meteo.com/en/docs/previous-runs-api) | Open-Meteo (ECMWF, NOAA, DWD, ECCC, JMA, MF, UKMO, CMA) | สถานี (กริด 9–55 กม.) | 2024–ปัจจุบัน | NB10 | temperature_2m, relative_humidity_2m _previous_day1/3/7 รายชั่วโมง ของ ecmwf_ifs025, ecmwf_aifs025_single, gfs_global, icon_global, gem_global, jma_gsm, meteofrance_arpege_world, ukmo_global_deterministic_10km, cma_grapes_global |
 
 รายการทั้งหมด รวมชุดที่ยังเป็นช่องว่าง/ต้องขอ: [catalog/DATA_CATALOG.md](catalog/DATA_CATALOG.md) · ตารางสรุปไฟล์ผลลัพธ์และตัวเลขสำคัญ: [catalog/DATA_SUMMARY.md](catalog/DATA_SUMMARY.md)
 <!-- DATA_TABLE_END -->
@@ -195,9 +197,11 @@ flowchart LR
 | [NB05](notebooks/NB05_weather_stations.ipynb) | **สถานีตรวจอากาศทุกเครือข่าย ใน กทม. + ห่างเขต ≤ 10 กม. 2016–2026** (ISD รายชั่วโมง + GSOD รายวัน, METAR, กทม./Air4Thai): Heat Index ช่วงบ่าย, ตัวชี้วัดฤดูร้อน, แนวโน้ม, คลื่นความร้อน, เมือง−ชานเมือง, **ลมผิวพื้นและทิศลมหลักฤดูร้อน** — **รันซ้ำอย่างน้อยเดือนละครั้ง** (Air4Thai เก็บย้อนหลังแค่ ~2 เดือน) | `station_inventory.csv`, `station_hourly.parquet`, `gsod_daily.parquet`, `station_daily.parquet`, `station_hotseason.csv`, `heatwave_events.csv`, `station_wind_hotseason.csv` |
 | [NB06](notebooks/NB06_gee_heat_environment.ipynb) | GEE: LST Landsat/MODIS, NDVI, ERA5-Land HI (รวม 2026), Dynamic World, Open Buildings, WorldPop + **การระบายอากาศ**: ของเมือง (λp, λf, z0 จากอาคาร) และของบรรยากาศ (VI จาก ERA5 รายชั่วโมง) | `gee_*.csv`, `ventilation_*` |
 | [NB07](notebooks/NB07_district_baseline_hvi.ipynb) | ตาราง baseline ระดับเขต + พจนานุกรมข้อมูล + HVI เบื้องต้น + ชุมชนผู้สมัคร | `baseline_district.csv/.gpkg` |
+| [NB09](notebooks/NB09_target_districts.ipynb) | เปรียบเทียบ 12 เขตเป้าหมายที่ทีมพิจารณากับ HVI/ตัวชี้วัด · ความละเอียดของแหล่งข้อมูล · คะแนนชุมชนใน 12 เขต | `target_districts.csv`, `target_communities.csv` |
+| [NB10](notebooks/NB10_forecast_backtest.ipynb) | back test พยากรณ์ 9 โมเดล (Open-Meteo Previous Runs) ที่สถานีใน กทม.: MAE/RMSE ที่ 24/72/168 ชม. ทุกช่วง/ฤดูร้อน/วันร้อนจัด · ทายวันระดับส้ม · ความน่าจะเป็นหลายโมเดล | `fc_backtest_scores.csv`, `fc_alert_scores.csv` |
 | [NB08](notebooks/NB08_geolibre_online_map.ipynb) | แผนที่ออนไลน์ GeoLibre + แดชบอร์ด | `outputs/geolibre/*.geolibre.json` |
 
-ลำดับการรัน: NB01 → NB02 → NB03 → NB04 → NB05 → NB06 → NB07 → NB08 → NB00 → สไลด์ (`run_pipeline.py` ทำให้ทั้งหมด)
+ลำดับการรัน: NB01 → NB02 → NB03 → NB04 → NB05 → NB06 → NB07 → NB09 → NB10 → NB08 → NB00 → สไลด์ (`run_pipeline.py` ทำให้ทั้งหมด)
 
 ## เริ่มต้นใช้งาน
 

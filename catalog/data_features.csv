@@ -311,6 +311,62 @@ era5_hotseason_daily.csv,NB06,dewp,อุณหภูมิจุดน้ำค
 era5_hotseason_daily.csv,NB06,tmax,อุณหภูมิสูงสุดรายวัน (ISD = GSOD เทอร์โมมิเตอร์),°C,float64,100.0,23.14 – 39.65
 era5_hotseason_daily.csv,NB06,tmin,อุณหภูมิต่ำสุดรายวัน,°C,float64,100.0,19.71 – 30.34
 era5_hotseason_daily.csv,NB06,hi_max,Heat Index สูงสุดของวัน,°C,float64,100.0,23.06 – 48.96
+fc_alert_scores.csv,NB10,model,โมเดลพยากรณ์ (หรือค่าเฉลี่ยหลายโมเดล),,str,100.0,"10 ค่า เช่น CMA GRAPES, DWD ICON, ECCC GEM, ECMWF AIFS"
+fc_alert_scores.csv,NB10,lead_d,ระยะล่วงหน้า (วัน; 1 = ≥ 24 ชม.),วัน,int64,100.0,1 – 7
+fc_alert_scores.csv,NB10,days,จำนวนวัน (ที่มีข้อมูล / ของเหตุการณ์),วัน,float64,100.0,355 – 951
+fc_alert_scores.csv,NB10,obs_orange_days,วันระดับส้มที่เกิดจริง,วัน,float64,100.0,89 – 371
+fc_alert_scores.csv,NB10,POD,สัดส่วนวันส้มที่ทายถูก,0–1,float64,100.0,0 – 0.735
+fc_alert_scores.csv,NB10,FAR,สัดส่วนการเตือนที่ไม่เกิดจริง,0–1,float64,96.3,0 – 0.616
+fc_alert_scores.csv,NB10,CSI,Critical Success Index,0–1,float64,100.0,0 – 0.487
+fc_alert_scores.csv,NB10,freq_bias,จำนวนวันที่ทาย ÷ วันที่เกิด,,float64,100.0,0 – 1.901
+fc_alert_scores.csv,NB10,MAE_tmax,MAE ของ Tmax รายวัน,°C,float64,100.0,0.877 – 2.237
+fc_alert_scores.csv,NB10,RMSE_tmax,RMSE ของ Tmax รายวัน,°C,float64,100.0,1.125 – 2.787
+fc_alert_scores.csv,NB10,MAE_tmin,MAE ของ Tmin รายวัน,°C,float64,100.0,1.037 – 2.177
+fc_alert_scores.csv,NB10,RMSE_tmin,RMSE ของ Tmin รายวัน,°C,float64,100.0,1.297 – 2.499
+fc_alert_scores.csv,NB10,MAE_himax,MAE ของ HI สูงสุดรายวัน,°C,float64,100.0,1.626 – 3.109
+fc_alert_scores.csv,NB10,RMSE_himax,RMSE ของ HI สูงสุดรายวัน,°C,float64,100.0,1.966 – 3.839
+fc_alert_scores.csv,NB10,bias_himax,bias ของ HI สูงสุดรายวัน (− = ทายต่ำ),°C,float64,100.0,-2.721 – 0.976
+fc_alert_scores.csv,NB10,lead,ระยะล่วงหน้า,,str,100.0,"24 ชม., 72 ชม., 168 ชม."
+fc_alert_threshold.csv,NB10,lead,ระยะล่วงหน้า,,str,100.0,"24 ชม., 72 ชม., 168 ชม."
+fc_alert_threshold.csv,NB10,lead_d,ระยะล่วงหน้า (วัน; 1 = ≥ 24 ชม.),วัน,int64,100.0,1 – 7
+fc_alert_threshold.csv,NB10,เกณฑ์ที่เลือก (°C),การเลือกเกณฑ์พยากรณ์ (ฝึก 2024–25 / ทดสอบ 2026),,float64,100.0,39 – 39.5
+fc_alert_threshold.csv,NB10,CSI ฝึก 2024–25,การเลือกเกณฑ์พยากรณ์ (ฝึก 2024–25 / ทดสอบ 2026),,float64,100.0,0.49 – 0.54
+fc_alert_threshold.csv,NB10,ทดสอบ 2026 วันส้มจริง,การเลือกเกณฑ์พยากรณ์ (ฝึก 2024–25 / ทดสอบ 2026),,int64,100.0,37 – 37
+fc_alert_threshold.csv,NB10,POD@42,POD เมื่อใช้เกณฑ์พยากรณ์ 42,0–1,float64,100.0,0.19 – 0.35
+fc_alert_threshold.csv,NB10,FAR@42,FAR เมื่อใช้เกณฑ์พยากรณ์ 42,0–1,float64,100.0,0.07 – 0.56
+fc_alert_threshold.csv,NB10,CSI@42,CSI เมื่อใช้เกณฑ์พยากรณ์ 42,0–1,float64,100.0,0.15 – 0.34
+fc_alert_threshold.csv,NB10,POD@เกณฑ์ใหม่,POD เมื่อใช้เกณฑ์พยากรณ์ เกณฑ์ใหม่,0–1,float64,100.0,0.95 – 0.97
+fc_alert_threshold.csv,NB10,FAR@เกณฑ์ใหม่,FAR เมื่อใช้เกณฑ์พยากรณ์ เกณฑ์ใหม่,0–1,float64,100.0,0.67 – 0.73
+fc_alert_threshold.csv,NB10,CSI@เกณฑ์ใหม่,CSI เมื่อใช้เกณฑ์พยากรณ์ เกณฑ์ใหม่,0–1,float64,100.0,0.27 – 0.33
+fc_backtest_hourly.parquet,NB10,station_id,"รหัสสถานี (เครือข่าย:รหัส เช่น ISD:48455, METAR:VTBD, A4T:bkp…)",,str,100.0,"7 ค่า เช่น METAR:VTBD, METAR:VTBS, ISD:48455, ISD:48453"
+fc_backtest_hourly.parquet,NB10,time,เวลา (รายชั่วโมง: เวลาท้องถิ่น) หรือเวลาเปิดบริการ (ชั้นสถานที่),,datetime64[us],100.0,2024-01-01 – 2026-10-14
+fc_backtest_hourly.parquet,NB10,model,โมเดลพยากรณ์ (หรือค่าเฉลี่ยหลายโมเดล),,str,100.0,"10 ค่า เช่น ECMWF IFS, NOAA GFS, DWD ICON, ECCC GEM"
+fc_backtest_hourly.parquet,NB10,lead_d,ระยะล่วงหน้า (วัน; 1 = ≥ 24 ชม.),วัน,int64,100.0,1 – 7
+fc_backtest_hourly.parquet,NB10,temp_fc,อุณหภูมิที่พยากรณ์,°C,float64,100.0,9.5 – 42.5
+fc_backtest_hourly.parquet,NB10,rh_fc,ความชื้นที่พยากรณ์,%,float64,98.5,4 – 100
+fc_backtest_hourly.parquet,NB10,hi_fc,Heat Index จากค่าพยากรณ์,°C,float64,98.5,8.82 – 68.52
+fc_backtest_hourly.parquet,NB10,temp,อุณหภูมิอากาศ,°C,float64,100.0,15.6 – 41
+fc_backtest_hourly.parquet,NB10,rh,ความชื้นสัมพัทธ์,%,float64,100.0,19.31 – 100
+fc_backtest_hourly.parquet,NB10,hi,Heat Index (NWS/Rothfusz),°C,float64,100.0,15.04 – 60.35
+fc_backtest_hourly.parquet,NB10,lead,ระยะล่วงหน้า,,str,100.0,"24 ชม., 72 ชม., 168 ชม."
+fc_backtest_hourly.parquet,NB10,date,วันที่ (เวลาท้องถิ่น),,datetime64[us],100.0,2024-01-01 – 2026-10-14
+fc_backtest_hourly.parquet,NB10,hot_season,อยู่ในฤดูร้อน มี.ค.–พ.ค.,จริง/เท็จ,bool,100.0,จริง 29%
+fc_backtest_hourly.parquet,NB10,hot_day,วันร้อนจัด: HI สูงสุดที่วัดได้ของวัน ≥ 42 °C,จริง/เท็จ,bool,100.0,จริง 14%
+fc_backtest_scores.csv,NB10,model,โมเดลพยากรณ์ (หรือค่าเฉลี่ยหลายโมเดล),,str,100.0,"10 ค่า เช่น CMA GRAPES, DWD ICON, ECCC GEM, ECMWF AIFS"
+fc_backtest_scores.csv,NB10,lead_d,ระยะล่วงหน้า (วัน; 1 = ≥ 24 ชม.),วัน,int64,100.0,1 – 7
+fc_backtest_scores.csv,NB10,n,จำนวนค่าสังเกตในวัน (ISD ใช้เฉพาะรอบ synop),ค่า,float64,100.0,"2,626 – 9.309e+04"
+fc_backtest_scores.csv,NB10,MAE,ค่าคลาดเคลื่อนสัมบูรณ์เฉลี่ย,หน่วยของตัวแปร,float64,100.0,1.05 – 12.73
+fc_backtest_scores.csv,NB10,RMSE,รากที่สองของค่าคลาดเคลื่อนกำลังสองเฉลี่ย (ให้น้ำหนักครั้งที่พลาดมาก),หน่วยของตัวแปร,float64,100.0,1.41 – 15.52
+fc_backtest_scores.csv,NB10,bias,"ค่าคลาดเคลื่อนเฉลี่ย พยากรณ์ − ค่าวัด (+ ทายสูง, − ทายต่ำ)",หน่วยของตัวแปร,float64,100.0,-11.19 – 7.41
+fc_backtest_scores.csv,NB10,subset,ชุดข้อมูลที่ประเมิน,,str,100.0,"ทุกช่วง, ฤดูร้อน มี.ค.–พ.ค., วันร้อนจัด (HI ≥ 42)"
+fc_backtest_scores.csv,NB10,variable,ตัวแปร,,str,100.0,"อุณหภูมิ, ความชื้น, Heat Index"
+fc_backtest_scores.csv,NB10,lead,ระยะล่วงหน้า,,str,100.0,"24 ชม., 72 ชม., 168 ชม."
+fc_reliability.csv,NB10,lead_d,ระยะล่วงหน้า (วัน; 1 = ≥ 24 ชม.),วัน,int64,100.0,1 – 7
+fc_reliability.csv,NB10,p_bin,ช่วงความน่าจะเป็นที่พยากรณ์,,str,100.0,"6 ค่า เช่น 0–10%, 10–30%, 30–50%, 50–70%"
+fc_reliability.csv,NB10,days,จำนวนวัน (ที่มีข้อมูล / ของเหตุการณ์),วัน,int64,100.0,18 – 386
+fc_reliability.csv,NB10,p_mean,ความน่าจะเป็นเฉลี่ยในช่วง (สัดส่วนโมเดลที่ทาย ≥ 42),0–1,float64,100.0,0 – 1
+fc_reliability.csv,NB10,obs_freq,สัดส่วนวันที่เกิดจริง,0–1,float64,100.0,0.142 – 1
+fc_reliability.csv,NB10,lead,ระยะล่วงหน้า,,str,100.0,"24 ชม., 72 ชม., 168 ชม."
 gee_community.csv,NB06,cid,รหัสชุมชนภายใน (ลำดับแถว),,int64,100.0,"0 – 2,015"
 gee_community.csv,NB06,comm_name,ชื่อชุมชน,,str,100.0,"1,981 ค่า เช่น ชุมชนธนินธร 2, ชุมชนหรรษา 79, ชุมชนร่วมใจรักคลองเปรมประชากร, ชุมชนวัดดงมูลเหล็ก"
 gee_community.csv,NB06,comm_type,ประเภทชุมชน (แออัด/ชานเมือง/เมือง/อาคารสูง/หมู่บ้านจัดสรร/เคหะ),,str,100.0,"5 ค่า เช่น ชุมชนเมือง, ชุมชนแออัด, ชุมชนชานเมือง, ชุมชนอาคารสูง"
@@ -672,6 +728,66 @@ subdistrict_lookup.csv,NB01,dcode,รหัสเขต (4 หลัก),,int64,
 subdistrict_lookup.csv,NB01,dname,ชื่อเขต,,str,100.0,"50 ค่า เช่น พระนคร, ดุสิต, หนองจอก, บางรัก"
 subdistrict_lookup.csv,NB01,dname_en,ชื่อเขตภาษาอังกฤษ,,str,100.0,"50 ค่า เช่น Phra Nakhon, Dusit, Nong Chok, Bang Rak"
 subdistrict_lookup.csv,NB01,area_km2,พื้นที่เขต,ตร.กม.,float64,100.0,0.1495 – 79.23
+target_communities.csv,NB09,comm_name,ชื่อชุมชน,,str,100.0,"443 ค่า เช่น ชุมชนซอยชานเมือง, ชุมชนซอยริมคลองบางซื่อ ซอยโชคชัยร่วมมิตร แยก 2-4, ชุมชนซอยแม่เนี้ยว แยก "
+target_communities.csv,NB09,comm_type,ประเภทชุมชน (แออัด/ชานเมือง/เมือง/อาคารสูง/หมู่บ้านจัดสรร/เคหะ),,str,100.0,"ชุมชนแออัด, ชุมชนเมือง, ชุมชนอาคารสูง, ชุมชนชานเมือง"
+target_communities.csv,NB09,dcode,รหัสเขต (4 หลัก),,int64,100.0,"1,003 – 1,037"
+target_communities.csv,NB09,scode,รหัสแขวง 6 หลัก,,int64,100.0,1.003e+05 – 1.037e+05
+target_communities.csv,NB09,dist_cool_any_m,ระยะถึงห้อง/จุดหลบร้อนที่ใกล้ที่สุด (เส้นตรง),ม.,float64,100.0,45 – 1.236e+04
+target_communities.csv,NB09,nearest_cool_any,ชื่อห้อง/จุดหลบร้อนที่ใกล้ที่สุด,,str,100.0,"125 ค่า เช่น ศูนย์บริการสาธารณสุข 52 สามเสนนอก, สวนป่าสักวิภาวดี, ศูนย์บริการสาธารณสุข 4 ดินแดง, สำนักง"
+target_communities.csv,NB09,dist_cool_room_m,ระยะถึงห้องหลบร้อนที่ใกล้ที่สุด,ม.,float64,100.0,45 – 1.47e+04
+target_communities.csv,NB09,nearest_cool_room,ชื่อห้องหลบร้อนที่ใกล้ที่สุด,,str,100.0,"92 ค่า เช่น ศูนย์บริการสาธารณสุข 52 สามเสนนอก, ศูนย์บริการสาธารณสุข 4 ดินแดง, โรงเรียนวัดลาดพร้าว, สำน"
+target_communities.csv,NB09,dist_phc_m,ระยะถึง ศบส. ที่ใกล้ที่สุด,ม.,float64,100.0,69 – 1.611e+04
+target_communities.csv,NB09,nearest_phc,ชื่อ ศบส. ที่ใกล้ที่สุด,,str,100.0,"30 ค่า เช่น ศูนย์บริการสาธารณสุข 52 สามเสนนอก, ศูนย์บริการสาธารณสุข 15 ลาดพร้าว, ศูนย์บริการสาธารณสุข "
+target_communities.csv,NB09,dist_hospital_m,ระยะถึงโรงพยาบาลที่ใกล้ที่สุด,ม.,float64,100.0,33 – 1.161e+04
+target_communities.csv,NB09,nearest_hospital,ชื่อโรงพยาบาลที่ใกล้ที่สุด,,str,100.0,"53 ค่า เช่น โรงพยาบาลทหารผ่านศึก, โรงพยาบาลโกลเด้นเยียร์, สถานพยาบาลผู้ป่วยเรื้อรังสุทธิสาร, โรงพยาบาล"
+target_communities.csv,NB09,dist_water_m,ระยะถึงตู้น้ำดื่มฟรีที่ใกล้ที่สุด,ม.,float64,100.0,63 – 1.258e+04
+target_communities.csv,NB09,nearest_water,ชื่อตู้น้ำที่ใกล้ที่สุด,,str,100.0,"63 ค่า เช่น ศูนย์บริการสาธารณสุข 52 สามเสนนอก, ศูนย์บริการสาธารณสุข 15 ลาดพร้าว, ศูนย์บริการสาธารณสุข "
+target_communities.csv,NB09,dist_park_m,ระยะถึงสวนสาธารณะที่ใกล้ที่สุด,ม.,float64,100.0,56 – 1.754e+04
+target_communities.csv,NB09,nearest_park,ชื่อสวนที่ใกล้ที่สุด,,str,100.0,"20 ค่า เช่น สวนป่าวิภาวดีรังสิต, สวนจตุจักร, สวนสันติภาพ, สวนรมณีนาถ"
+target_communities.csv,NB09,lst_recent,"อุณหภูมิพื้นผิวกลางวัน ฤดูร้อน (Landsat, ค่ามัธยฐานหลายปี)",°C,float64,100.0,33.06 – 48.26
+target_communities.csv,NB09,modis_night,อุณหภูมิพื้นผิวกลางคืน 01:30 ฤดูร้อน,°C,float64,99.1,24.04 – 27.39
+target_communities.csv,NB09,ndvi_recent,NDVI ฤดูร้อน,,float64,100.0,-0.072 – 0.583
+target_communities.csv,NB09,slum,เป็นชุมชนแออัด (1/0),,float64,100.0,0 – 1
+target_communities.csv,NB09,comm_score,"คะแนนชุมชนผู้สมัคร (0–1, สูง = ควรพิจารณาก่อน)",0–1,float64,100.0,0.155 – 0.582
+target_communities.csv,NB09,dname,ชื่อเขต,,str,100.0,"12 ค่า เช่น ดินแดง, ป้อมปราบศัตรูพ่าย, พญาไท, คลองเตย"
+target_communities.csv,NB09,hvi_rank,อันดับ HVI (1 = เปราะบางที่สุด),อันดับ,int64,100.0,6 – 50
+target_districts.csv,NB09,dcode,รหัสเขต (4 หลัก),,int64,100.0,"1,003 – 1,037"
+target_districts.csv,NB09,dname,ชื่อเขต,,str,100.0,"12 ค่า เช่น ดินแดง, ป้อมปราบศัตรูพ่าย, พญาไท, คลองเตย"
+target_districts.csv,NB09,hvi_rank,อันดับ HVI (1 = เปราะบางที่สุด),อันดับ,int64,100.0,6 – 50
+target_districts.csv,NB09,hvi_level,ระดับ HVI 5 ระดับ (ควินไทล์),,str,100.0,"5 ค่า เช่น สูงมาก, สูง, ปานกลาง, ต่ำ"
+target_districts.csv,NB09,hvi_top10,อยู่ใน HVI 10 อันดับแรก,จริง/เท็จ,bool,100.0,จริง 17%
+target_districts.csv,NB09,hvi,HVI ฉบับร่าง (เฉลี่ย 3 มิติ),0–1,float64,100.0,0.4 – 0.601
+target_districts.csv,NB09,hazard_exposure,คะแนนมิติภัย/การสัมผัส (0–1),0–1,float64,100.0,0.09 – 0.771
+target_districts.csv,NB09,sensitivity,คะแนนมิติความไว (0–1),0–1,float64,100.0,0.284 – 0.586
+target_districts.csv,NB09,adaptive_capacity,คะแนนมิติการขาดศักยภาพการปรับตัว (0–1),0–1,float64,100.0,0.485 – 0.76
+target_districts.csv,NB09,lst_recent,"อุณหภูมิพื้นผิวกลางวัน ฤดูร้อน (Landsat, ค่ามัธยฐานหลายปี)",°C,float64,100.0,38.3 – 44.65
+target_districts.csv,NB09,modis_night,อุณหภูมิพื้นผิวกลางคืน 01:30 ฤดูร้อน,°C,float64,100.0,24.51 – 26.41
+target_districts.csv,NB09,hi42_days,วัน HI ≥ 42 ต่อฤดูร้อน เฉลี่ย 2017–2026 (ERA5-Land),วัน,float64,100.0,16.1 – 29.8
+target_districts.csv,NB09,lf_hot,ดัชนีพื้นที่หน้าตัดรับลม λf ถ่วงทิศลมฤดูร้อน (สูง = ระบายอากาศไม่ดี),ม²/ม²,float64,100.0,0.018 – 0.297
+target_districts.csv,NB09,pct_age60p,สัดส่วนผู้สูงอายุ 60+,%,float64,100.0,16.15 – 37.5
+target_districts.csv,NB09,homebound_bedbound_per1k_60p,"ติดบ้าน+ติดเตียง ต่อผู้สูงอายุ 1,000 คน","ต่อ 1,000",float64,100.0,1.686 – 13.36
+target_districts.csv,NB09,slum_pop_pct,ประชากรชุมชนแออัด / ประชากรตามทะเบียน (ตัวเศษ-ตัวส่วนต่างแหล่ง อาจเกิน 100% ในเขตชั้นใน),%,float64,100.0,0 – 48.01
+target_districts.csv,NB09,pct_comm_cool_500m,% ชุมชนที่มีพื้นที่หลบร้อนในระยะ 500 ม. (เส้นตรง),%,float64,100.0,15.15 – 100
+target_districts.csv,NB09,vhv_per1k_60p,"อสส. ต่อผู้สูงอายุ 1,000 คน","ต่อ 1,000",float64,100.0,2.908 – 24.35
+target_districts.csv,NB09,green_m2_per_person,พื้นที่สีเขียวต่อคน,ตร.ม./คน,float64,100.0,0.53 – 262.5
+target_districts.csv,NB09,rank_hvi,อันดับใน 50 เขตของ hvi (1 = เปราะบาง/ร้อนที่สุด),อันดับ,float64,100.0,6 – 50
+target_districts.csv,NB09,rank_hazard_exposure,อันดับใน 50 เขตของ hazard_exposure (1 = เปราะบาง/ร้อนที่สุด),อันดับ,float64,100.0,2 – 50
+target_districts.csv,NB09,rank_sensitivity,อันดับใน 50 เขตของ sensitivity (1 = เปราะบาง/ร้อนที่สุด),อันดับ,float64,100.0,1 – 46
+target_districts.csv,NB09,rank_adaptive_capacity,อันดับใน 50 เขตของ adaptive_capacity (1 = เปราะบาง/ร้อนที่สุด),อันดับ,float64,100.0,3 – 49
+target_districts.csv,NB09,rank_lst_recent,อันดับใน 50 เขตของ lst_recent (1 = เปราะบาง/ร้อนที่สุด),อันดับ,float64,100.0,9 – 50
+target_districts.csv,NB09,rank_modis_night,อันดับใน 50 เขตของ modis_night (1 = เปราะบาง/ร้อนที่สุด),อันดับ,float64,100.0,1 – 50
+target_districts.csv,NB09,rank_hi42_days,อันดับใน 50 เขตของ hi42_days (1 = เปราะบาง/ร้อนที่สุด),อันดับ,float64,100.0,1 – 49
+target_districts.csv,NB09,rank_lf_hot,อันดับใน 50 เขตของ lf_hot (1 = เปราะบาง/ร้อนที่สุด),อันดับ,float64,100.0,2 – 50
+target_districts.csv,NB09,rank_pct_age60p,อันดับใน 50 เขตของ pct_age60p (1 = เปราะบาง/ร้อนที่สุด),อันดับ,float64,100.0,1 – 50
+target_districts.csv,NB09,rank_homebound_bedbound_per1k_60p,อันดับใน 50 เขตของ homebound_bedbound_per1k_60p (1 = เปราะบาง/ร้อนที่สุด),อันดับ,float64,100.0,2 – 50
+target_districts.csv,NB09,rank_slum_pop_pct,อันดับใน 50 เขตของ slum_pop_pct (1 = เปราะบาง/ร้อนที่สุด),อันดับ,float64,100.0,4 – 47
+target_districts.csv,NB09,rank_pct_comm_cool_500m,อันดับใน 50 เขตของ pct_comm_cool_500m (1 = เปราะบาง/ร้อนที่สุด),อันดับ,float64,100.0,8 – 50
+target_districts.csv,NB09,rank_vhv_per1k_60p,อันดับใน 50 เขตของ vhv_per1k_60p (1 = เปราะบาง/ร้อนที่สุด),อันดับ,float64,100.0,1 – 49
+target_districts.csv,NB09,rank_green_m2_per_person,อันดับใน 50 เขตของ green_m2_per_person (1 = เปราะบาง/ร้อนที่สุด),อันดับ,float64,100.0,1 – 50
+target_resolution.csv,NB09,แหล่งข้อมูล,แหล่งข้อมูล/โมเดล,,str,100.0,"7 ค่า เช่น พยากรณ์ ECMWF IFS (~9 กม.), ERA5-Land (~9 กม.), พยากรณ์ ICON/GFS (~13 กม.), ERA5 / AIFS / "
+target_resolution.csv,NB09,กริด (องศา),ขนาดช่องกริด,องศา,float64,100.0,0.0003 – 0.5
+target_resolution.csv,NB09,จำนวนค่าที่แตกต่างใน 12 เขต,จำนวนช่องกริดที่จุดกลางของ 12 เขตตกอยู่ (= ค่าที่แยกได้),ค่า,int64,100.0,2 – 12
+target_resolution.csv,NB09,แยกระดับ,ระดับที่แยกความต่างได้,,str,100.0,"กลุ่มเขต, ชุมชน"
 ventilation_daily_city.csv,NB06,date,วันที่ (เวลาท้องถิ่น),,str,100.0,"3,935 ค่า เช่น 2016-01-01, 2016-01-02, 2016-01-03, 2016-01-04"
 ventilation_daily_city.csv,NB06,vi_mean,VI เฉลี่ยทั้งวัน,m²/s,float64,100.0,"109.6 – 8,603"
 ventilation_daily_city.csv,NB06,vi_min,VI ต่ำสุดของวัน,m²/s,float64,100.0,"0.4105 – 4,790"

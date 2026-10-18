@@ -6,6 +6,8 @@
   1 collect   NB01–NB05  ดึงข้อมูลจากแหล่งต้นทาง + เตรียมข้อมูล (ขอบเขต ประชากร กลุ่มเปราะบาง การเข้าถึง สถานี/ลม)
   2 gee       NB06       ดาวเทียม/แบบจำลองจาก Google Earth Engine (LST, NDVI, ERA5, อาคาร, การระบายอากาศ)
   3 baseline  NB07       ตาราง baseline 50 เขต + HVI + ชุมชนผู้สมัคร
+    targets   NB09       เทียบเขตเป้าหมายที่ทีมพิจารณากับ HVI/ตัวชี้วัด + ความละเอียดของข้อมูล + ชุมชน
+    forecast  NB10       back test พยากรณ์ที่สถานีใน กทม. (24/72/168 ชม., MAE/RMSE, วันร้อนจัด, การเตือน)
   4 map       NB08       แผนที่ GeoLibre → อัปโหลดเป็นเวอร์ชันใหม่ (ลิงก์เดิม) + ลิงก์ใน README
   5 catalog   NB00       catalog แหล่งข้อมูล ตารางสรุป Excel และตารางใน README
   6 slides    build_deck.js  สไลด์ .pptx (อ่านรูป/ตาราง/catalog ล่าสุด)
@@ -42,6 +44,8 @@ STAGES = [
     ("collect", "ดึงข้อมูล + เตรียมข้อมูล", ["NB01", "NB02", "NB03", "NB04", "NB05"]),
     ("gee", "Google Earth Engine (ดาวเทียม/ERA5/การระบายอากาศ)", ["NB06"]),
     ("baseline", "ตาราง baseline + HVI", ["NB07"]),
+    ("targets", "เปรียบเทียบเขตเป้าหมาย", ["NB09"]),
+    ("forecast", "back test พยากรณ์ (Open-Meteo Previous Runs)", ["NB10"]),
     ("map", "แผนที่ GeoLibre", ["NB08"]),
     ("catalog", "catalog + README", ["NB00"]),
     ("slides", "สไลด์ .pptx", []),

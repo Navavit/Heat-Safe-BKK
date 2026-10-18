@@ -1,6 +1,6 @@
 # ตารางสรุปข้อมูลผลลัพธ์ (Data Summary) — HEAT-SAFE Bangkok Baseline
 
-สร้างอัตโนมัติจาก `notebooks/NB00_data_catalog.ipynb` เมื่อ 2026-10-14 12:54
+สร้างอัตโนมัติจาก `notebooks/NB00_data_catalog.ipynb` เมื่อ 2026-10-18 07:49
 
 ## ตัวเลขสำคัญ
 
@@ -90,5 +90,13 @@
 | `data/processed/hvi_district.csv` | NB07 | เขต | 50 | 8 |  | คะแนน HVI รายมิติ อันดับ และเสถียรภาพ |
 | `data/processed/hvi_indicators_used.csv` | NB07 | - | 17 | 3 |  | ตัวชี้วัดและทิศทางที่ใช้ใน HVI |
 | `data/processed/hvi_scenario_ventilation.csv` | NB07 | เขต | 50 | 7 |  | HVI ทางเลือกที่รวม λf (การระบายอากาศของเมือง) — เทียบอันดับกับ HVI หลัก |
+| `data/processed/target_communities.csv` | NB09 | ชุมชน | 443 | 23 |  | ชุมชนใน 12 เขตเป้าหมาย + คะแนนชุมชน |
+| `data/processed/target_districts.csv` | NB09 | เขต | 12 | 33 |  | 12 เขตเป้าหมาย: HVI ตัวชี้วัด และอันดับใน 50 เขต |
+| `data/processed/target_resolution.csv` | NB09 | แหล่งข้อมูล | 7 | 4 |  | ความละเอียดของแหล่งข้อมูล: แยก 12 เขตได้กี่ค่า |
+| `data/processed/fc_alert_scores.csv` | NB10 | โมเดล × ระยะ | 27 | 16 |  | ทายวันระดับส้ม POD FAR CSI + MAE/RMSE ของ Tmax Tmin HI สูงสุดรายวัน |
+| `data/processed/fc_alert_threshold.csv` | NB10 | ระยะ | 3 | 11 |  | เกณฑ์พยากรณ์ที่เลือกจาก 2024–25 และผลทดสอบ 2026 |
+| `data/processed/fc_backtest_hourly.parquet` | NB10 | สถานี × ชั่วโมง × โมเดล × ระยะ | 2,195,144 | 14 | date: 2024-01-01 – 2026-10-14 | คู่พยากรณ์–ค่าวัด อุณหภูมิ ความชื้น HI |
+| `data/processed/fc_backtest_scores.csv` | NB10 | โมเดล × ระยะ × ชุดข้อมูล | 243 | 9 |  | MAE RMSE bias: ทุกช่วง / ฤดูร้อน / วันร้อนจัด |
+| `data/processed/fc_reliability.csv` | NB10 | ระยะ × ช่วงความน่าจะเป็น | 18 | 6 |  | ความน่าเชื่อถือของความน่าจะเป็นจากหลายโมเดล |
 
 คำอธิบายรายคอลัมน์ของตาราง baseline: [`data/processed/baseline_data_dictionary.csv`](../data/processed/baseline_data_dictionary.csv) · ทุกตารางรวมในไฟล์เดียว: [`catalog/data_catalog.xlsx`](data_catalog.xlsx)

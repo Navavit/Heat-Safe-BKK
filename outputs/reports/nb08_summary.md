@@ -1,5 +1,5 @@
 # NB08 — GeoLibre online map Summary
-Generated: 2026-10-14 12:54
+Generated: 2026-10-18 07:47
 
 ## What was done
 - สร้างโปรเจกต์ GeoLibre 28 ชั้น (choropleth เขต/แขวง + จุดทรัพยากร/ชุมชน/สถานี) พร้อม popup ภาษาไทยและแดชบอร์ด 4 กราฟ
