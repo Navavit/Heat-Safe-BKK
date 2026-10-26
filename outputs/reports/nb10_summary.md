@@ -1,5 +1,5 @@
 # NB10 — Forecast back test at Bangkok stations (24/72/168 h) Summary
-Generated: 2026-10-18 07:53
+Generated: 2026-10-18 07:58
 
 ## What was done
 - Open-Meteo Previous Runs 9 โมเดล (ล่วงหน้า ≥ 24/72/168 ชม.) รายชั่วโมง 2024-01-01 – 2026-10-17 ที่ 7 สถานีใน กทม./รอบเขต
@@ -39,6 +39,7 @@ Generated: 2026-10-18 07:53
 - data/processed/fc_alert_scores.csv
 - data/processed/fc_reliability.csv
 - data/processed/fc_alert_threshold.csv
+- data/processed/fc_heatsafe_calibration.json
 - outputs/figures/nb10_backtest_errors.png
 - outputs/figures/nb10_alert_skill.png
 
