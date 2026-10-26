@@ -1,6 +1,6 @@
 # ตารางสรุปข้อมูลผลลัพธ์ (Data Summary) — HEAT-SAFE Bangkok Baseline
 
-สร้างอัตโนมัติจาก `notebooks/NB00_data_catalog.ipynb` เมื่อ 2026-10-18 07:53
+สร้างอัตโนมัติจาก `notebooks/NB00_data_catalog.ipynb` เมื่อ 2026-10-26 10:10
 
 ## ตัวเลขสำคัญ
 
@@ -65,9 +65,9 @@
 | `data/processed/resources.gpkg [water]` | NB04 | จุด | 207 | 6 |  | ห้อง/จุดหลบร้อน, ศบส., รพ., ตู้น้ำดื่ม, สวนสาธารณะ |
 | `data/processed/gsod_daily.parquet` | NB05 | สถานี × วัน | 20,967 | 6 | date: 2016-01-01 – 2025-08-24 | Tmax/Tmin/Tmean/จุดน้ำค้าง รายวัน GSOD (เทอร์โมมิเตอร์) ของสถานี ISD |
 | `data/processed/heatwave_events.csv` | NB05 | เหตุการณ์ | 57 | 8 |  | คลื่นความร้อน (Tmax ≥ P95 ฤดูร้อน ติดกัน ≥ 3 วัน) ทุกสถานีที่มีข้อมูล 10 ปี |
-| `data/processed/station_daily.parquet` | NB05 | สถานี × วัน | 33,049 | 17 | date: 2016-01-01 – 2026-10-14 | Tmax/Tmin รายวัน (สถานี ISD ใช้ GSOD) + HI สูงสุดจากค่ารายชั่วโมง |
+| `data/processed/station_daily.parquet` | NB05 | สถานี × วัน | 33,596 | 17 | date: 2016-01-01 – 2026-10-26 | Tmax/Tmin รายวัน (สถานี ISD ใช้ GSOD) + HI สูงสุดจากค่ารายชั่วโมง |
 | `data/processed/station_hotseason.csv` | NB05 | สถานี × ฤดูร้อน | 72 | 14 | year: 2016 – 2026 | ตัวชี้วัดฤดูร้อนจาก HI รายชั่วโมง |
-| `data/processed/station_hourly.parquet` | NB05 | สถานี × ชั่วโมง | 841,568 | 11 | time: 2016-01-01 – 2026-10-14 | อุณหภูมิ ความชื้น จุดน้ำค้าง HI (PM2.5 สำหรับ Air4Thai) |
+| `data/processed/station_hourly.parquet` | NB05 | สถานี × ชั่วโมง | 861,945 | 11 | time: 2016-01-01 – 2026-10-26 | อุณหภูมิ ความชื้น จุดน้ำค้าง HI (PM2.5 สำหรับ Air4Thai) |
 | `data/processed/station_inventory.csv` | NB05 | สถานี | 76 | 20 | first: 2016-01-01 – 2026-08-01 | บัญชีสถานีทุกเครือข่าย: พิกัด เขต ช่วงข้อมูล วัด T+RH หรือไม่ |
 | `data/processed/station_inventory.gpkg [station_inventory]` | NB05 | สถานี | 76 | 20 |  | เหมือน station_inventory.csv พร้อมพิกัด |
 | `data/processed/station_trends.csv` | NB05 | สถานี × ตัวแปร | 28 | 7 |  | แนวโน้ม Theil–Sen ต่อทศวรรษ ของตัวชี้วัดฤดูร้อน |
@@ -93,10 +93,5 @@
 | `data/processed/target_communities.csv` | NB09 | ชุมชน | 443 | 23 |  | ชุมชนใน 12 เขตเป้าหมาย + คะแนนชุมชน |
 | `data/processed/target_districts.csv` | NB09 | เขต | 12 | 33 |  | 12 เขตเป้าหมาย: HVI ตัวชี้วัด และอันดับใน 50 เขต |
 | `data/processed/target_resolution.csv` | NB09 | แหล่งข้อมูล | 7 | 4 |  | ความละเอียดของแหล่งข้อมูล: แยก 12 เขตได้กี่ค่า |
-| `data/processed/fc_alert_scores.csv` | NB10 | โมเดล × ระยะ | 27 | 16 |  | ทายวันระดับส้ม POD FAR CSI + MAE/RMSE ของ Tmax Tmin HI สูงสุดรายวัน |
-| `data/processed/fc_alert_threshold.csv` | NB10 | ระยะ | 3 | 11 |  | เกณฑ์พยากรณ์ที่เลือกจาก 2024–25 และผลทดสอบ 2026 |
-| `data/processed/fc_backtest_hourly.parquet` | NB10 | สถานี × ชั่วโมง × โมเดล × ระยะ | 2,195,144 | 14 | date: 2024-01-01 – 2026-10-14 | คู่พยากรณ์–ค่าวัด อุณหภูมิ ความชื้น HI |
-| `data/processed/fc_backtest_scores.csv` | NB10 | โมเดล × ระยะ × ชุดข้อมูล | 243 | 9 |  | MAE RMSE bias: ทุกช่วง / ฤดูร้อน / วันร้อนจัด |
-| `data/processed/fc_reliability.csv` | NB10 | ระยะ × ช่วงความน่าจะเป็น | 18 | 6 |  | ความน่าเชื่อถือของความน่าจะเป็นจากหลายโมเดล |
 
 คำอธิบายรายคอลัมน์ของตาราง baseline: [`data/processed/baseline_data_dictionary.csv`](../data/processed/baseline_data_dictionary.csv) · ทุกตารางรวมในไฟล์เดียว: [`catalog/data_catalog.xlsx`](data_catalog.xlsx)

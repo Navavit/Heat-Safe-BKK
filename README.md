@@ -35,6 +35,7 @@ flowchart LR
     S4["GIS กทม.<br/>ห้อง/จุดหลบร้อน · ศบส. · รพ."]
     S5["ISD + GSOD · METAR · Air4Thai<br/>+ เกณฑ์เตือนภัย กทม./กรมอนามัย"]
     S6["Google Earth Engine<br/>Landsat · MODIS · ERA5 · อาคาร · WorldPop"]
+    S7["Consolidated Weather (ระบบกลาง)<br/>wxdb · ผลทดสอบพยากรณ์ย้อนหลัง"]
   end
   subgraph PREP["เตรียมข้อมูล (notebook)"]
     direction TB
@@ -48,6 +49,7 @@ flowchart LR
   subgraph MERGE["รวม · วิเคราะห์ · เผยแพร่"]
     direction TB
     N7["NB07 Baseline + HVI"]
+    N9["NB09 เขตเป้าหมาย"]
     N8["NB08 แผนที่ GeoLibre"]
     N0["NB00 Catalog + ตารางสรุป"]
   end
@@ -64,18 +66,21 @@ flowchart LR
   S4 --> N4
   S5 --> N5
   S6 --> N6
+  S7 -. "GSOD/รายชื่อสถานีสำรอง" .-> N5
+  S7 -- "ผลทดสอบพยากรณ์ (ขั้น forecast)" --> O4
   PREP --> N7
   PREP --> N8
   N7 --> N8
+  N7 --> N9
   PREP -.-> N0
   N7 -.-> N0
   N7 --> O1
   N8 --> O2
   N0 --> O3
-  O1 & O2 & O3 --> O4
+  O1 & O2 & O3 & N9 --> O4
 ```
 
-เส้นประ = NB00 อ่านผลลัพธ์ทุก notebook เพื่อทำ catalog/ตารางสรุป · ภายในกลุ่มเตรียมข้อมูล: **NB01** ให้รหัสเขต/แขวงแก่ทุก notebook, **NB02** ให้ตัวหารประชากรแก่ NB03/NB04, **NB06** ใช้ข้อมูลสถานีจาก **NB05** ตรวจสอบ ERA5 · NB07 ใช้ NB02–NB04 และ NB06 · NB08 ใช้ NB01, NB02, NB04–NB07 · ข้อมูลรายบุคคลไม่ถูกดึงออกจาก server ของ กทม.
+เส้นประ = NB00 อ่านผลลัพธ์ทุก notebook เพื่อทำ catalog/ตารางสรุป · ภายในกลุ่มเตรียมข้อมูล: **NB01** ให้รหัสเขต/แขวงแก่ทุก notebook, **NB02** ให้ตัวหารประชากรแก่ NB03/NB04, **NB06** ใช้ข้อมูลสถานีจาก **NB05** ตรวจสอบ ERA5 · NB07 ใช้ NB02–NB04 และ NB06 · NB08 ใช้ NB01, NB02, NB04–NB07 · NB09 ใช้ NB07 · ข้อมูลอากาศและผลทดสอบพยากรณ์มาจากระบบกลาง Consolidated Weather (อ่านผ่าน `wxdb` และขั้น `forecast`) · ข้อมูลรายบุคคลไม่ถูกดึงออกจาก server ของ กทม.
 
 <!-- FLOW_SOURCES_START -->
 **ลิงก์แหล่งข้อมูลต้นทางของแต่ละกล่อง** (อัปเดตอัตโนมัติโดย NB00 จาก catalog)
@@ -88,20 +93,20 @@ flowchart LR
 | **NB04** | [พื้นที่สีเขียวรายเขต (7/9 ประเภท)](https://data.bangkok.go.th/dataset/parkinbangkok) (สำนักสิ่งแวดล้อม กทม.) · [ต้นไม้ล้านต้น (ความหนาแน่นรายเขต)](https://cpudgiportal.bangkok.go.th/arcgis/rest/services/OKR2568/HighValueDataset/FeatureServer/5?f=pjson) (สำนักการวางผังฯ กทม.) · [สวนสาธารณะหลัก](https://cpudgiportal.bangkok.go.th/arcgis/rest/services/PUBLIC_PARK/FeatureServer/0?f=pjson) (สำนักสิ่งแวดล้อม กทม.) · [ห้องหลบร้อน (ความจุ/เวลาเปิด)](https://cpudgiportal.bangkok.go.th/arcgis/rest/services/Hosted/Cool_500m/FeatureServer/0?f=pjson) (กทม.) · [จุดหลบร้อน (โรงเรียน/วัด)](https://cpudgiportal.bangkok.go.th/arcgis/rest/services/Hosted/Rest_500m/FeatureServer/0?f=pjson) (กทม.) · [ศูนย์บริการสาธารณสุข](https://data.bangkok.go.th/dataset/phc_2025) (สำนักอนามัย กทม.) · [โรงพยาบาล กทม./รัฐ/เอกชน](https://cpudgiportal.bangkok.go.th/arcgis/rest/services/ด้านสาธารณสุข/FeatureServer?f=pjson) (กทม.) · [ตู้น้ำดื่มฟรี](https://data.bangkok.go.th/dataset/free-drinking-water) (สำนักงานสุขาภิบาลสิ่งแวดล้อม) |
 | **NB05** | [เกณฑ์แจ้งเตือนภัยความร้อน 4 ระดับสี (เขียว/เหลือง/ส้ม/แดง)](https://webportal.bangkok.go.th/environmentbma/page/sub/6671/%E0%B8%82%E0%B9%88%E0%B8%B2%E0%B8%A7%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%8A%E0%B8%B2%E0%B8%AA%E0%B8%B1%E0%B8%A1%E0%B8%9E%E0%B8%B1%E0%B8%99%E0%B8%98%E0%B9%8C/0/info/511488/) (กทม. (สอดคล้องเกณฑ์กรมอนามัย)) · [Tmax/Tmin รายวันจากเทอร์โมมิเตอร์ สถานีอุตุฯ (NOAA GSOD)](https://www.ncei.noaa.gov/data/global-summary-of-the-day/access/) (NOAA NCEI (จาก TMD)) · [อุณหภูมิ/ความชื้นรายชั่วโมง NOAA ISD (synop TMD)](https://noaa-global-hourly-pds.s3.amazonaws.com/) (NOAA NCEI (จาก TMD)) · [METAR สนามบินดอนเมือง/สุวรรณภูมิ](https://mesonet.agron.iastate.edu/request/download.phtml?network=TH__ASOS) (TMD/บวท. → Iowa Environmental Mesonet) · [อุณหภูมิ/ความชื้น/PM2.5 รายชั่วโมง เครือข่าย กทม. + คพ. (Air4Thai)](https://air4thai.com/forweb/getHistoryData.php) (คพ. / สำนักสิ่งแวดล้อม กทม.) |
 | **NB06** | [LST กลางวัน + NDVI ฤดูร้อน (Landsat 8/9)](https://developers.google.com/earth-engine/datasets/catalog/LANDSAT_LC08_C02_T1_L2) (USGS/NASA) · [LST กลางวัน/กลางคืน (MODIS Aqua)](https://developers.google.com/earth-engine/datasets/catalog/MODIS_061_MYD11A1) (NASA) · [Tmax/Td → Heat Index (ERA5-Land)](https://developers.google.com/earth-engine/datasets/catalog/ECMWF_ERA5_LAND_DAILY_AGGR) (ECMWF/Copernicus) · [สิ่งปลูกสร้าง/ต้นไม้ (Dynamic World)](https://developers.google.com/earth-engine/datasets/catalog/GOOGLE_DYNAMICWORLD_V1) (Google/WRI) · [ความสูง/ความหนาแน่นอาคาร (Open Buildings 2.5D)](https://developers.google.com/earth-engine/datasets/catalog/GOOGLE_Research_open-buildings-temporal_v1) (Google Research) · [ประชากรรายอายุ 100 ม. (WorldPop)](https://developers.google.com/earth-engine/datasets/catalog/WorldPop_GP_100m_pop_age_sex) (WorldPop) · [พื้นที่เกษตร (สัดส่วน crops/grass)](https://developers.google.com/earth-engine/datasets/catalog/GOOGLE_DYNAMICWORLD_V1) (Google/WRI) · [ERA5 รายชั่วโมง: ชั้นผสมอากาศ ลม แดด เมฆ ฝน ความชื้น → VI, UTCI, WBGT](https://developers.google.com/earth-engine/datasets/catalog/ECMWF_ERA5_HOURLY) (ECMWF/Copernicus) |
-| **NB10** | [คลังพยากรณ์ย้อนหลัง 9 โมเดล (ล่วงหน้า ≥ 24/72/168 ชม.)](https://open-meteo.com/en/docs/previous-runs-api) (Open-Meteo (ECMWF, NOAA, DWD, ECCC, JMA, MF, UKMO, CMA)) |
 <!-- FLOW_SOURCES_END -->
 
 ## 🌦️ ข้อมูลอุตุนิยมวิทยาและแบบจำลองพยากรณ์ (Consolidated Weather)
 
 ข้อมูลพยากรณ์อากาศ ค่าตรวจวัดจากสถานี และผลการตรวจสอบความถูกต้องของแบบจำลอง มาจาก**ระบบกลาง** (ไม่ใช่ส่วนหนึ่งของ repository นี้) ซึ่งดำเนินการใน repository สาธารณะ [Navavit/consolidated-weather](https://github.com/Navavit/consolidated-weather) ซึ่งเก็บข้อมูลอัตโนมัติทุกชั่วโมงและจัดเก็บในฐานข้อมูลระยะยาว **wxdb** ครอบคลุมทั้งประเทศไทย ([โครงสร้างและ ER diagram](https://github.com/Navavit/consolidated-weather/blob/main/docs/DATABASE.md)) ส่วน repository นี้เป็นงานประยุกต์ ได้แก่ ขอบเขต ประชากร ดาวเทียม HVI แผนที่ และสไลด์ โดยอ่านข้อมูลจาก Consolidated Weather ตามความจำเป็น
-(ข้อยกเว้นชั่วคราว: โมดูลพยากรณ์ภัยความร้อนรายเขตยังรันอยู่ใน Consolidated Weather โดยใช้ค่าปรับแก้จาก NB10 ของ repository นี้)
+(ข้อยกเว้นชั่วคราว: โมดูลพยากรณ์ภัยความร้อนรายเขตรันอยู่ใน Consolidated Weather พร้อมการทดสอบย้อนหลังที่สร้างค่าปรับแก้ — เดิมคือ NB10 ของ repository นี้ ย้ายไปเป็น `analysis/heat_forecast_backtest.ipynb` ของ Consolidated Weather ตั้งแต่ v2.3.0)
 
 ```mermaid
 flowchart LR
   CW["Consolidated Weather (สาธารณะ)<br/>พยากรณ์ 12 แบบจำลอง · กริด 0.25°<br/>สถานี TMD/ThaiWater · คู่ตรวจสอบ<br/>ข้อมูลย้อนหลังตั้งแต่ 2000<br/>ฐานข้อมูล wxdb (GitHub Releases)"]
-  HS["HEAT-SAFE Baseline (repository นี้)<br/>NB01–NB10 · HVI · แผนที่ · สไลด์"]
-  CW -- "พยากรณ์ภัยความร้อนรายเขต (heatsafe.json)<br/>ข้อมูลสถานี · พยากรณ์กริด" --> HS
-  HS -- "ค่าปรับแก้ความเอนเอียงจาก NB10<br/>(fc_heatsafe_calibration.json)" --> CW
+  HS["HEAT-SAFE Baseline (repository นี้)<br/>NB00–NB09 · HVI · แผนที่ · สไลด์"]
+  CW -- "พยากรณ์ภัยความร้อนรายเขต<br/>(หน้าเว็บ #heat)" --> HS
+  CW -- "wxdb (ตรึงเวอร์ชัน)<br/>GSOD · สถานี TMD" --> HS
+  CW -- "ผลทดสอบพยากรณ์ย้อนหลัง<br/>(analysis/heat_backtest)" --> HS
 ```
 
 | ข้อมูล | ที่จัดเก็บ | การใช้ในโครงการ |
@@ -127,7 +132,9 @@ flowchart LR
 flowchart LR
   A["1 collect<br/>NB01–NB05<br/>ดึงข้อมูลต้นทาง<br/>+ เตรียมข้อมูล"] --> B["2 gee<br/>NB06<br/>ดาวเทียม · ERA5<br/>· การระบายอากาศ"]
   B --> C["3 baseline<br/>NB07<br/>ตาราง 50 เขต<br/>+ HVI"]
-  C --> D["4 map<br/>NB08<br/>GeoLibre<br/>เวอร์ชันใหม่"]
+  C --> T["targets<br/>NB09<br/>เขตเป้าหมาย"]
+  T --> FC["forecast<br/>ดึงผลทดสอบพยากรณ์<br/>จาก Consolidated Weather"]
+  FC --> D["4 map<br/>NB08<br/>GeoLibre<br/>เวอร์ชันใหม่"]
   D --> E["5 catalog<br/>NB00<br/>catalog · README<br/>· Excel"]
   E --> F["6 slides<br/>build_deck.js<br/>.pptx"]
   F --> G["7 check<br/>ลบ widget<br/>ตรวจความลับ"]
@@ -139,6 +146,8 @@ flowchart LR
 | 1 collect | NB01–NB05 ดึงข้อมูลจากแหล่งต้นทาง (GIS กทม., data.bangkok, กรมการปกครอง, NOAA, IEM, Air4Thai) แล้วเตรียมเป็นตาราง | `data/processed/*` | อินเทอร์เน็ต |
 | 2 gee | NB06 ดาวเทียม/แบบจำลองจาก GEE (มี cache — ดึงเฉพาะช่วงใหม่) | `gee_*.csv`, `ventilation_*` | `GEE_PROJECT` |
 | 3 baseline | NB07 รวมเป็นตาราง baseline + HVI + ชุมชนผู้สมัคร | `baseline_district.*`, `hvi_*` | — |
+| targets | NB09 เทียบเขตเป้าหมายที่ทีมพิจารณากับ HVI/ตัวชี้วัด + ความละเอียดของข้อมูล + ชุมชน | `target_*.csv`, รูป `nb09_*` | — |
+| forecast | ดาวน์โหลดผลทดสอบพยากรณ์ย้อนหลังที่สถานีใน กทม. จาก Consolidated Weather (`analysis/heat_backtest`, ค่าปรับแก้) ให้สไลด์ | `data/cw/*` (ไม่ขึ้น GitHub) | อินเทอร์เน็ต |
 | 4 map | NB08 สร้างแผนที่ แล้วอัปโหลดเป็น**เวอร์ชันใหม่ลิงก์เดิม** | `outputs/geolibre/*`, ลิงก์ใน README | `GEOLIBRE_SHARE_TOKEN` |
 | 5 catalog | NB00 ทำ catalog + ตารางสรุป + ตารางใน README | `catalog/*` | — |
 | 6 slides | `outputs/slides/build_deck.js` อ่านรูป/ตาราง/catalog ล่าสุด → สไลด์ | `HEAT-SAFE_Bangkok_Baseline.pptx` | Node.js, ฟอนต์ TH Sarabun New |
@@ -169,7 +178,7 @@ flowchart LR
 ### ข้อมูลที่ใช้
 
 <!-- DATA_TABLE_START -->
-ข้อมูลที่ใช้แล้ว 37 ชุด จากทั้งหมด 68 รายการ (อัปเดตอัตโนมัติโดย NB00 · 2026-10-18)
+ข้อมูลที่ใช้แล้ว 36 ชุด จากทั้งหมด 67 รายการ (อัปเดตอัตโนมัติโดย NB00 · 2026-10-26)
 
 | id | ชุดข้อมูล (ลิงก์) | หน่วยงาน | ระดับพื้นที่ | ช่วงเวลา | NB | ตัวแปรที่ใช้ |
 |---|---|---|---|---|---|---|
@@ -209,7 +218,6 @@ flowchart LR
 | D58 | [ผู้ค้าหาบเร่-แผงลอยในจุดผ่อนผัน](https://data.bangkok.go.th/dataset/ced37) | สำนักเทศกิจ กทม. | จุด → เขต | 2568 | NB03 | จุดผ่อนผัน จำนวนผู้ค้า รายเขต |
 | D65 | [พื้นที่เกษตร (สัดส่วน crops/grass)](https://developers.google.com/earth-engine/datasets/catalog/GOOGLE_DYNAMICWORLD_V1) | Google/WRI | 10 ม. | 2025 | NB06 | ความน่าจะเป็น crops, grass (Dynamic World) |
 | D67 | [ERA5 รายชั่วโมง: ชั้นผสมอากาศ ลม แดด เมฆ ฝน ความชื้น → VI, UTCI, WBGT](https://developers.google.com/earth-engine/datasets/catalog/ECMWF_ERA5_HOURLY) | ECMWF/Copernicus | ~28 กม. → ระดับเมือง | 2016–2026 | NB06 | boundary_layer_height · u/v ลมที่ 10 ม., 100 ม., 850 hPa → VI · temperature_2m, dewpoint_temperature_2m, skin_temperature · surface_solar_radiation_downwards, surface_net_solar_radiation, total_sky_direct_solar_radiation_at_surface, surface_thermal_radiation_downwards, surface_net_thermal_radiation → MRT, UTCI, WBGT · total_cloud_cover, total_precipitation |
-| D68 | [คลังพยากรณ์ย้อนหลัง 9 โมเดล (ล่วงหน้า ≥ 24/72/168 ชม.)](https://open-meteo.com/en/docs/previous-runs-api) | Open-Meteo (ECMWF, NOAA, DWD, ECCC, JMA, MF, UKMO, CMA) | สถานี (กริด 9–55 กม.) | 2024–ปัจจุบัน | NB10 | temperature_2m, relative_humidity_2m _previous_day1/3/7 รายชั่วโมง ของ ecmwf_ifs025, ecmwf_aifs025_single, gfs_global, icon_global, gem_global, jma_gsm, meteofrance_arpege_world, ukmo_global_deterministic_10km, cma_grapes_global |
 
 รายการทั้งหมด รวมชุดที่ยังเป็นช่องว่าง/ต้องขอ: [catalog/DATA_CATALOG.md](catalog/DATA_CATALOG.md) · ตารางสรุปไฟล์ผลลัพธ์และตัวเลขสำคัญ: [catalog/DATA_SUMMARY.md](catalog/DATA_SUMMARY.md)
 <!-- DATA_TABLE_END -->
@@ -227,10 +235,9 @@ flowchart LR
 | [NB06](notebooks/NB06_gee_heat_environment.ipynb) | GEE: LST Landsat/MODIS, NDVI, ERA5-Land HI (รวม 2026), Dynamic World, Open Buildings, WorldPop + **การระบายอากาศ**: ของเมือง (λp, λf, z0 จากอาคาร) และของบรรยากาศ (VI จาก ERA5 รายชั่วโมง) | `gee_*.csv`, `ventilation_*` |
 | [NB07](notebooks/NB07_district_baseline_hvi.ipynb) | ตาราง baseline ระดับเขต + พจนานุกรมข้อมูล + HVI เบื้องต้น + ชุมชนผู้สมัคร | `baseline_district.csv/.gpkg` |
 | [NB09](notebooks/NB09_target_districts.ipynb) | เปรียบเทียบ 12 เขตเป้าหมายที่ทีมพิจารณากับ HVI/ตัวชี้วัด · ความละเอียดของแหล่งข้อมูล · คะแนนชุมชนใน 12 เขต | `target_districts.csv`, `target_communities.csv` |
-| [NB10](notebooks/NB10_forecast_backtest.ipynb) | back test พยากรณ์ 9 โมเดล (Open-Meteo Previous Runs) ที่สถานีใน กทม.: MAE/RMSE ที่ 24/72/168 ชม. ทุกช่วง/ฤดูร้อน/วันร้อนจัด · ทายวันระดับส้ม · ความน่าจะเป็นหลายโมเดล | `fc_backtest_scores.csv`, `fc_alert_scores.csv` |
 | [NB08](notebooks/NB08_geolibre_online_map.ipynb) | แผนที่ออนไลน์ GeoLibre + แดชบอร์ด | `outputs/geolibre/*.geolibre.json` |
 
-ลำดับการรัน: NB01 → NB02 → NB03 → NB04 → NB05 → NB06 → NB07 → NB09 → NB10 → NB08 → NB00 → สไลด์ (`run_pipeline.py` ทำให้ทั้งหมด)
+ลำดับการรัน: NB01 → NB02 → NB03 → NB04 → NB05 → NB06 → NB07 → NB09 → ดึงผลทดสอบพยากรณ์จาก Consolidated Weather → NB08 → NB00 → สไลด์ (`run_pipeline.py` ทำให้ทั้งหมด)
 
 ## เริ่มต้นใช้งาน
 

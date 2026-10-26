@@ -7,7 +7,7 @@
   2 gee       NB06       ดาวเทียม/แบบจำลองจาก Google Earth Engine (LST, NDVI, ERA5, อาคาร, การระบายอากาศ)
   3 baseline  NB07       ตาราง baseline 50 เขต + HVI + ชุมชนผู้สมัคร
     targets   NB09       เทียบเขตเป้าหมายที่ทีมพิจารณากับ HVI/ตัวชี้วัด + ความละเอียดของข้อมูล + ชุมชน
-    forecast  NB10       back test พยากรณ์ที่สถานีใน กทม. (24/72/168 ชม., MAE/RMSE, วันร้อนจัด, การเตือน)
+    forecast  (CW)       ดึงผลทดสอบพยากรณ์ย้อนหลังที่สถานีใน กทม. จาก Consolidated Weather (analysis/heat_backtest) → data/cw/
   4 map       NB08       แผนที่ GeoLibre → อัปโหลดเป็นเวอร์ชันใหม่ (ลิงก์เดิม) + ลิงก์ใน README
   5 catalog   NB00       catalog แหล่งข้อมูล ตารางสรุป Excel และตารางใน README
   6 slides    build_deck.js  สไลด์ .pptx (อ่านรูป/ตาราง/catalog ล่าสุด)
@@ -45,7 +45,7 @@ STAGES = [
     ("gee", "Google Earth Engine (ดาวเทียม/ERA5/การระบายอากาศ)", ["NB06"]),
     ("baseline", "ตาราง baseline + HVI", ["NB07"]),
     ("targets", "เปรียบเทียบเขตเป้าหมาย", ["NB09"]),
-    ("forecast", "back test พยากรณ์ (Open-Meteo Previous Runs)", ["NB10"]),
+    ("forecast", "ผลทดสอบพยากรณ์ย้อนหลังจาก Consolidated Weather", []),
     ("map", "แผนที่ GeoLibre", ["NB08"]),
     ("catalog", "catalog + README", ["NB00"]),
     ("slides", "สไลด์ .pptx", []),
@@ -94,6 +94,25 @@ def strip_widgets():
         if changed:
             nbformat.write(nb, p)
             log(f"  ลบ widget metadata: {p.name}")
+
+
+# ผลทดสอบพยากรณ์ย้อนหลัง (back test) ทำใน Consolidated Weather: analysis/heat_forecast_backtest.ipynb
+CW_RAW = "https://raw.githubusercontent.com/Navavit/consolidated-weather/main/"
+CW_FILES = ["analysis/heat_backtest/fc_backtest_scores.csv", "analysis/heat_backtest/fc_alert_threshold.csv",
+            "analysis/heat_backtest/alert_skill.png", "analysis/heat_forecast_backtest_summary.md",
+            "resources/heatsafe_calibration.json"]
+CW_DIR = ROOT / "data" / "cw"
+
+
+def fetch_cw_results():
+    """ดาวน์โหลดผลล่าสุดจาก repository สาธารณะ Consolidated Weather สำหรับสไลด์ (ไม่ต้องมีสำเนาของ repository นั้นในเครื่อง)"""
+    import urllib.request
+    CW_DIR.mkdir(parents=True, exist_ok=True)
+    for f in CW_FILES:
+        dest = CW_DIR / Path(f).name
+        with urllib.request.urlopen(CW_RAW + f, timeout=120) as r:
+            dest.write_bytes(r.read())
+        log(f"  ← {f}")
 
 
 def check_secrets(env):
@@ -202,7 +221,9 @@ def main():
             try:
                 for code in nbs:
                     execute_notebook(code, a.timeout)
-                if name == "slides":
+                if name == "forecast":
+                    fetch_cw_results()
+                elif name == "slides":
                     build_slides()
                 elif name == "check":
                     strip_widgets()

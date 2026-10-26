@@ -8,6 +8,7 @@ const { applyTheme } = require(process.env.APPLY_THEME || "./lib/apply_theme.js"
 const ROOT = path.resolve(__dirname, "../..");                       // Baseline/
 const FIG = path.join(ROOT, "outputs/figures");
 const DATA = path.join(ROOT, "data/processed");
+const CW = path.join(ROOT, "data/cw");                 // ผลจาก Consolidated Weather (run_pipeline.py ขั้น forecast)
 const VERSION = fs.readFileSync(path.join(ROOT, "VERSION"), "utf8").trim();
 const BUILD_DATE = new Date().toLocaleDateString("th-TH", { day: "numeric", month: "long", year: "numeric" });
 const OUT = process.argv[2] || path.join(__dirname, "HEAT-SAFE_Bangkok_Baseline.pptx");
@@ -821,7 +822,7 @@ source(s, `เวอร์ชัน ${MAP_VER} (${MAP_DATE}) · อัปเด�
 s.addNotes("แผนที่ออนไลน์สำหรับทีมวิจัย สำนักอนามัย สำนักงานเขต และ อสส. เปิดผ่านเว็บได้ทันที ราสเตอร์ฝังในไฟล์จึงไม่หมดอายุ");
 
 // =====================================================================
-// TARGET DISTRICTS + FORECAST BACK TEST (NB09, NB10) — ตัวเลขอ่านจากไฟล์
+// TARGET DISTRICTS (NB09) + FORECAST BACK TEST (Consolidated Weather) — ตัวเลขอ่านจากไฟล์
 // =====================================================================
 sectionSlide("เขตเป้าหมายและพยากรณ์", "เทียบ 12 เขตที่ทีมพิจารณากับ HVI · ความแม่นของพยากรณ์ล่วงหน้า 24/72/168 ชม. ที่สถานีใน กทม.", "เขตเป้าหมายและพยากรณ์");
 {
@@ -840,7 +841,7 @@ sectionSlide("เขตเป้าหมายและพยากรณ์", 
   source(s, `ตัวเลข = อันดับใน 50 เขต (1 = เปราะบาง/ร้อนที่สุด) · พยากรณ์แยก 12 เขตได้เพียง: ${fcRes} ค่า · MODIS/Landsat แยกได้ครบ 12 · NB09`);
   s.addNotes("ดินแดงและป้อมปราบฯ เด่นด้านภัยความร้อน คลองเตยด้านความไวและชุมชนแออัด พญาไทและราชเทวีร้อนกลางคืน หนองจอกและลาดกระบังมีวันร้อนจัดมากที่สุดตาม ERA5-Land แต่ HVI ต่ำ พยากรณ์อากาศแยกความต่างระหว่างเขตได้น้อย จึงต้องใช้สถานีและดาวเทียมประกอบ");
 
-  const sc = readCsv(path.join(DATA, "fc_backtest_scores.csv")).filter((r) => r.model === "ค่าเฉลี่ยหลายโมเดล");
+  const sc = readCsv(path.join(CW, "fc_backtest_scores.csv")).filter((r) => r.model === "ค่าเฉลี่ยหลายโมเดล");
   const get = (sub, v, l, k) => { const r = sc.find((x) => x.subset === sub && x.variable === v && x.lead === l); return r ? n(r[k]) : NaN; };
   const L = ["24 ชม.", "72 ชม.", "168 ชม."];
   const rows = [["อุณหภูมิ ทุกช่วง", "ทุกช่วง", "อุณหภูมิ", "°C"], ["อุณหภูมิ ฤดูร้อน", "ฤดูร้อน มี.ค.–พ.ค.", "อุณหภูมิ", "°C"],
@@ -857,14 +858,16 @@ sectionSlide("เขตเป้าหมายและพยากรณ์", 
     { text: "อ่านอย่างไร: ", options: { bold: true, color: C.text1 } },
     { text: "MAE = ผิดเฉลี่ย · RMSE = ให้น้ำหนักครั้งที่พลาดมาก · bias − = ทายต่ำกว่าจริง · ค่าเฉลี่ยหลายโมเดล แยกแต่ละระยะ (ไม่รวมกัน)", options: { color: C.text2, breakLine: true } },
     { text: "ข้อสังเกต: ", options: { bold: true, color: C.text1 } },
-    { text: "วันร้อนจัดพยากรณ์ HI ต่ำกว่าจริง ~1.5–2.3 °C → ต้องปรับแก้ bias ก่อนเทียบเกณฑ์ 42 °C · ค่าเว็บ ~1.3 °C คือ MAE ราย 3 ชม. ทั่วประเทศ 30 วันล่าสุด", options: { color: C.text2 } },
+    { text: `วันร้อนจัดพยากรณ์ HI ต่ำกว่าจริง ~${Math.min(...L.map((l) => -get("วันร้อนจัด (HI ≥ 42)", "Heat Index", l, "bias"))).toFixed(1)}–${Math.max(...L.map((l) => -get("วันร้อนจัด (HI ≥ 42)", "Heat Index", l, "bias"))).toFixed(1)} °C → ต้องปรับแก้ bias ก่อนเทียบเกณฑ์ 42 °C · ค่าเว็บ ~1.3 °C คือ MAE ราย 3 ชม. ทั่วประเทศ 30 วันล่าสุด`, options: { color: C.text2 } },
   ], { x: M, y: 4.95, w: W - 2 * M, h: 1.3, fontSize: 13, margin: 0, isTextBox: true, valign: "top", objectName: name("btnote") });
-  source(s, "Open-Meteo Previous Runs 9 โมเดล (≥ 24/72/168 ชม.) เทียบค่าวัดรายชั่วโมง 7 สถานีใน กทม./รอบเขต 2024–ต.ค. 2026 · ตัดคลังพยากรณ์เสีย (CMA เม.ย.–มิ.ย. 2024) · NB10");
+  source(s, "Open-Meteo Previous Runs 9 โมเดล (≥ 24/72/168 ชม.) เทียบค่าวัดรายชั่วโมง 7 สถานีใน กทม./รอบเขต 2024–ต.ค. 2026 · ตัดคลังพยากรณ์เสีย (CMA เม.ย.–มิ.ย. 2024) · Consolidated Weather (analysis/heat_forecast_backtest.ipynb)");
   s.addNotes("ผลเฉพาะ กทม. ที่ 24 72 และ 168 ชั่วโมง ทั้ง MAE และ RMSE ความคลาดเคลื่อนเพิ่มขึ้นตามระยะ วันร้อนจัดพยากรณ์ต่ำกว่าจริง จึงควรปรับแก้ bias ก่อนใช้เตือน");
 
-  const al = readCsv(path.join(DATA, "fc_alert_threshold.csv"));
-  s = content("เตือนวันส้ม: เกณฑ์ 42 °C จับได้ ~1 ใน 3 · ลดเกณฑ์จับได้มากแต่เตือนเกิน", "เขตเป้าหมายและพยากรณ์");
-  fitImage(s, path.join(FIG, "nb10_alert_skill.png"), 1, M, 1.25, 8.3, 3.7, "กราฟความแม่นการทายวันระดับส้มและความน่าเชื่อถือของความน่าจะเป็นจากหลายโมเดล");
+  const al = readCsv(path.join(CW, "fc_alert_threshold.csv"));
+  const pod42 = al.length ? Math.round(100 * al.reduce((a, r) => a + n(r["POD@42"]), 0) / al.length) : NaN;
+  const thrs = al.map((r) => n(r["เกณฑ์ที่เลือก (°C)"]));
+  s = content(`เตือนวันส้ม: เกณฑ์ 42 °C จับได้ ~${pod42}% (ทดสอบ 2026) · ลดเกณฑ์จับได้มากแต่เตือนเกิน`, "เขตเป้าหมายและพยากรณ์");
+  fitImage(s, path.join(CW, "alert_skill.png"), 1, M, 1.25, 8.3, 3.7, "กราฟความแม่นการทายวันระดับส้มและความน่าเชื่อถือของความน่าจะเป็นจากหลายโมเดล");
   const rx = 8.85, rw = W - M - rx;
   al.forEach((r, i) => {
     statC(s, rx, 1.3 + i * 1.25, rw, 1.12, `≥ ${n(r["เกณฑ์ที่เลือก (°C)"]).toFixed(1)} °C · ${r.lead}`,
@@ -874,8 +877,8 @@ sectionSlide("เขตเป้าหมายและพยากรณ์", 
     { text: "ข้อเสนอการใช้: ", options: { bold: true, color: C.text1 } },
     { text: "4–7 วัน: ดูแนวโน้ม/ความน่าจะเป็นจากหลายโมเดล เพื่อเตรียมคนและทรัพยากร · 1–3 วัน: ตัดสินใจเตือนจากพยากรณ์รอบล่าสุดที่ปรับแก้ bias + ค่าวัดจริงในพื้นที่ (ตามที่ทีมเสนอ)", options: { color: C.text2 } },
   ], { x: M, y: 5.15, w: W - 2 * M, h: 1.0, fontSize: 13, margin: 0, isTextBox: true, valign: "top", objectName: name("alnote") });
-  source(s, "ฤดูร้อน 2024–2026 · ค่าเฉลี่ยหลายโมเดล · เกณฑ์ใหม่เลือกจาก 2024–25 (CSI สูงสุด) ทดสอบกับ 2026 ที่ไม่ได้ใช้เลือก (37 สถานี-วันส้ม — ตัวอย่างยังน้อย) · NB10");
-  s.addNotes("ด้วยเกณฑ์ 42 องศาตรง ๆ พยากรณ์จับวันส้มได้ราวหนึ่งในสาม เพราะทายต่ำกว่าจริง ถ้าลดเกณฑ์ฝั่งพยากรณ์ลงเป็นประมาณ 39–39.5 องศา จะจับได้เกือบทุกวันแต่เตือนเกินบ่อย ความน่าจะเป็นจากหลายโมเดลมีทักษะที่ 1–3 วัน แต่ที่ 7 วันแทบไม่มี");
+  source(s, `ฤดูร้อน 2024–2026 · ค่าเฉลี่ยหลายโมเดล · เกณฑ์ใหม่เลือกจาก 2024–25 (CSI สูงสุด) ทดสอบกับ 2026 ที่ไม่ได้ใช้เลือก (${al.length ? n(al[0]["ทดสอบ 2026 วันส้มจริง"]) : "–"} สถานี-วันส้ม — ตัวอย่างยังน้อย) · Consolidated Weather`);
+  s.addNotes(`ด้วยเกณฑ์ 42 องศาตรง ๆ พยากรณ์จับวันส้มได้ราว ${pod42} เปอร์เซ็นต์ในการทดสอบปี 2026 เพราะทายต่ำกว่าจริง ถ้าลดเกณฑ์ฝั่งพยากรณ์ลงเป็นประมาณ ${Math.min(...thrs)}–${Math.max(...thrs)} องศา จะจับได้เกือบทุกวันแต่เตือนเกินบ่อย`);
 }
 
 // =====================================================================

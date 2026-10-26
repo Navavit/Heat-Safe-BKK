@@ -24,3 +24,6 @@ data/interim/
 outputs/slides/node_modules/
 outputs/slides/preview/
 outputs/reports/pipeline_runs.csv
+
+# ผลจาก Consolidated Weather (ดาวน์โหลดใหม่ทุกครั้งที่รัน run_pipeline.py ขั้น forecast)
+data/cw/

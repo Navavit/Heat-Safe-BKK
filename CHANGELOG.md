@@ -3,6 +3,18 @@
 เลขเวอร์ชัน X.Y.Z · X = เปลี่ยนกรอบหรือเพิ่มมิติการวิเคราะห์ · Y = เพิ่มชุดข้อมูล/ตัวชี้วัด/ผลลัพธ์ · Z = อัปเดตข้อมูลตามรอบหรือแก้ไขเล็กน้อย
 ออกเวอร์ชันด้วย `python run_pipeline.py --version X.Y.Z` (ใช้หัวข้อของเวอร์ชันนั้นในไฟล์นี้เป็น release notes)
 
+## [2.3.0] - 2026-10-26
+
+### เปลี่ยน
+- **แยกบทบาทกับระบบกลาง Consolidated Weather (CW):** repository นี้เป็นงานประยุกต์ที่อ่านข้อมูลอากาศจาก CW ผ่านแพ็กเกจ `wxdb` ตรึงเวอร์ชัน `wxdb-v1.0.0` (`src/heatsafe/cw.py`) — NB05 ใช้ CW เป็นแหล่งสำรองของ GSOD และรายชื่อ/ชื่อไทยของสถานี TMD แทนการอ่านโฟลเดอร์ CW ในเครื่อง
+- **ย้าย NB10 (back test พยากรณ์) ไป CW** เป็น `analysis/heat_forecast_backtest.ipynb` ซึ่งอ่านค่าวัดจาก wxdb (METAR ดอนเมือง/สุวรรณภูมิ + synop กรมอุตุฯ) และเขียนค่าปรับแก้ลง `resources/heatsafe_calibration.json` ของ CW โดยตรง
+- ขั้น `forecast` ของ `run_pipeline.py` ดาวน์โหลดผลทดสอบจาก CW (`analysis/heat_backtest`) ไว้ที่ `data/cw/` ให้สไลด์ใช้ แทนการรัน NB10
+- แผนภาพการไหลของข้อมูลและลำดับ pipeline ใน README แสดง NB09 ขั้น targets/forecast และ CW
+- สไลด์ back test คำนวณหัวข้อและบันทึกผู้บรรยายจากผลล่าสุด (เดิมเขียนตัวเลขตายตัว) — ผลชุดใหม่มีข้อมูลสถานี synop ของปี 2026 เพิ่ม: เกณฑ์ 42 °C จับวันส้มได้ ~10% ในการทดสอบปี 2026 (เดิม ~1 ใน 3 จากตัวอย่าง 37 สถานี-วัน)
+
+### ลบ
+- `notebooks/NB10_forecast_backtest.ipynb`, ผลลัพธ์ `data/processed/fc_*`, รูป `nb10_*`, `outputs/reports/nb10_summary.md` และ catalog D68 (Open-Meteo Previous Runs ไม่ใช่แหล่งข้อมูลของ repository นี้แล้ว)
+
 ## [2.2.1] - 2026-10-18
 
 ### เปลี่ยน
