@@ -6,6 +6,7 @@
 **เวอร์ชัน 2.2.1** · ดูการเปลี่ยนแปลงทุกเวอร์ชันที่ [CHANGELOG.md](CHANGELOG.md)
 <!-- VERSION_END -->
 
+- **บทบาท:** งานประยุกต์ (application) ด้านความร้อนของกรุงเทพมหานคร ต่อยอดจากระบบกลาง [Consolidated Weather](https://github.com/Navavit/consolidated-weather) ซึ่งรวบรวมข้อมูลอากาศและแบบจำลองพยากรณ์ทั่วประเทศ — repository นี้**อ่าน**ข้อมูลอากาศจากระบบกลาง แล้วเพิ่มข้อมูลเชิงพื้นที่ ความเปราะบาง (HVI) แผนที่ และการวิเคราะห์เฉพาะโครงการ
 - **ขอบเขต:** กรุงเทพมหานคร 50 เขต / 180 แขวง / ~2,000 ชุมชน · ย้อนหลังไม่เกิน 10 ปี (2016–2026)
 - **แหล่งข้อมูล:** ข้อมูลเปิดของไทย (กรมการปกครอง, data.bangkok.go.th, GIS ของ กทม., Air4Thai), สถานีตรวจอากาศใน กทม. และห่างเขตไม่เกิน 10 กม. (NOAA ISD รายชั่วโมง + GSOD รายวัน, METAR, เครือข่าย กทม./คพ.) รวมข้อมูลลม, Google Earth Engine (ดาวเทียม, ERA5, อาคาร)
 - **วิธีทำงาน:** ทุกขั้นตอนอยู่ใน Jupyter notebook — รันทั้งระบบตามลำดับด้วย `python run_pipeline.py` (ดู [ลำดับการทำงานของระบบ](#️-ลำดับการทำงานของระบบ-pipeline)) แต่ละ notebook เขียน summary ไว้ที่ `outputs/reports/nbXX_summary.md`
@@ -92,7 +93,8 @@ flowchart LR
 
 ## 🌦️ ข้อมูลอุตุนิยมวิทยาและแบบจำลองพยากรณ์ (Consolidated Weather)
 
-ข้อมูลพยากรณ์อากาศ ค่าตรวจวัดจากสถานี และผลการตรวจสอบความถูกต้องของแบบจำลอง จัดเป็น**ขั้นตอนแยก**ของโครงการ ดำเนินการใน repository สาธารณะ [Navavit/consolidated-weather](https://github.com/Navavit/consolidated-weather) ซึ่งเก็บข้อมูลอัตโนมัติทุกชั่วโมงและจัดเก็บในฐานข้อมูลระยะยาว **wxdb** ครอบคลุมทั้งประเทศไทย ([โครงสร้างและ ER diagram](https://github.com/Navavit/consolidated-weather/blob/main/docs/DATABASE.md)) ส่วน repository นี้เป็นฝั่งข้อมูลเชิงพื้นที่ ได้แก่ ขอบเขต ประชากร ดาวเทียม HVI แผนที่ และสไลด์ โดยใช้ผลจาก Consolidated Weather ตามความจำเป็น
+ข้อมูลพยากรณ์อากาศ ค่าตรวจวัดจากสถานี และผลการตรวจสอบความถูกต้องของแบบจำลอง มาจาก**ระบบกลาง** (ไม่ใช่ส่วนหนึ่งของ repository นี้) ซึ่งดำเนินการใน repository สาธารณะ [Navavit/consolidated-weather](https://github.com/Navavit/consolidated-weather) ซึ่งเก็บข้อมูลอัตโนมัติทุกชั่วโมงและจัดเก็บในฐานข้อมูลระยะยาว **wxdb** ครอบคลุมทั้งประเทศไทย ([โครงสร้างและ ER diagram](https://github.com/Navavit/consolidated-weather/blob/main/docs/DATABASE.md)) ส่วน repository นี้เป็นงานประยุกต์ ได้แก่ ขอบเขต ประชากร ดาวเทียม HVI แผนที่ และสไลด์ โดยอ่านข้อมูลจาก Consolidated Weather ตามความจำเป็น
+(ข้อยกเว้นชั่วคราว: โมดูลพยากรณ์ภัยความร้อนรายเขตยังรันอยู่ใน Consolidated Weather โดยใช้ค่าปรับแก้จาก NB10 ของ repository นี้)
 
 ```mermaid
 flowchart LR
