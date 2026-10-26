@@ -114,6 +114,9 @@ flowchart LR
 | พยากรณ์ย้อนหลัง 9 แบบจำลอง ณ สถานีกรมอุตุฯ (ก.ค. 2024 – ก.ย. 2026) | ตาราง `forecast_prevrun` | การทดสอบย้อนหลังหลายฤดูกาล |
 | คู่พยากรณ์–ค่าตรวจวัด | ตาราง `verification_pair` | MAE, RMSE, POD, FAR, Brier score รายแบบจำลองและระยะล่วงหน้า |
 
+**การเชื่อมต่อ:** repository นี้อ่านข้อมูลของ Consolidated Weather ผ่านแพ็กเกจ `wxdb` **เวอร์ชัน `wxdb-v1.0.0`** (ตรึงใน `requirements.txt` และ `requirements.lock.txt`) จาก GitHub Releases โดยตรง ไม่ต้องมีสำเนาของ repository นั้นในเครื่อง ตัวช่วยอยู่ที่ `src/heatsafe/cw.py`
+(NB05 ใช้เป็นแหล่งสำรองของ GSOD เมื่อ NCEI ไม่ตอบ และรายชื่อ/ชื่อไทยของสถานีกรมอุตุนิยมวิทยา) · เปลี่ยนเวอร์ชันได้ด้วยการแก้ tag ใน requirements แล้วรัน notebook ที่เกี่ยวข้องใหม่
+
 ข้อกำหนด: ข้อมูลที่เป็นของโครงการ เช่น HVI และการคัดเลือกพื้นที่เป้าหมาย ไม่เผยแพร่ใน Consolidated Weather เนื่องจากเป็น repository สาธารณะ
 
 ## ⚙️ ลำดับการทำงานของระบบ (pipeline)
