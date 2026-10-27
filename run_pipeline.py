@@ -7,7 +7,7 @@
   2 gee       NB06       ดาวเทียม/แบบจำลองจาก Google Earth Engine (LST, NDVI, ERA5, อาคาร, การระบายอากาศ)
   3 baseline  NB07       ตาราง baseline 50 เขต + HVI + ชุมชนผู้สมัคร
     targets   NB09       เทียบเขตเป้าหมายที่ทีมพิจารณากับ HVI/ตัวชี้วัด + ความละเอียดของข้อมูล + ชุมชน
-    forecast  (CW)       ดึงผลทดสอบพยากรณ์ย้อนหลังที่สถานีใน กทม. จาก Consolidated Weather (analysis/heat_backtest) → data/cw/
+    forecast  (CW)       ดึงผลทดสอบพยากรณ์ย้อนหลังที่สถานีใน กทม. จาก BURANA (analysis/heat_backtest) → data/cw/
   4 map       NB08       แผนที่ GeoLibre → อัปโหลดเป็นเวอร์ชันใหม่ (ลิงก์เดิม) + ลิงก์ใน README
   5 catalog   NB00       catalog แหล่งข้อมูล ตารางสรุป Excel และตารางใน README
   6 slides    build_deck.js  สไลด์ .pptx (อ่านรูป/ตาราง/catalog ล่าสุด)
@@ -45,7 +45,7 @@ STAGES = [
     ("gee", "Google Earth Engine (ดาวเทียม/ERA5/การระบายอากาศ)", ["NB06"]),
     ("baseline", "ตาราง baseline + HVI", ["NB07"]),
     ("targets", "เปรียบเทียบเขตเป้าหมาย", ["NB09"]),
-    ("forecast", "ผลทดสอบพยากรณ์ย้อนหลังจาก Consolidated Weather", []),
+    ("forecast", "ผลทดสอบพยากรณ์ย้อนหลังจาก BURANA", []),
     ("map", "แผนที่ GeoLibre", ["NB08"]),
     ("catalog", "catalog + README", ["NB00"]),
     ("slides", "สไลด์ .pptx", []),
@@ -96,7 +96,7 @@ def strip_widgets():
             log(f"  ลบ widget metadata: {p.name}")
 
 
-# ผลทดสอบพยากรณ์ย้อนหลัง (back test) ทำใน Consolidated Weather: analysis/heat_forecast_backtest.ipynb
+# ผลทดสอบพยากรณ์ย้อนหลัง (back test) ทำใน BURANA: analysis/heat_forecast_backtest.ipynb
 CW_RAW = "https://raw.githubusercontent.com/Navavit/consolidated-weather/main/"
 CW_FILES = ["analysis/heat_backtest/fc_backtest_scores.csv", "analysis/heat_backtest/fc_alert_threshold.csv",
             "analysis/heat_backtest/alert_skill.png", "analysis/heat_forecast_backtest_summary.md",
@@ -105,7 +105,7 @@ CW_DIR = ROOT / "data" / "cw"
 
 
 def fetch_cw_results():
-    """ดาวน์โหลดผลล่าสุดจาก repository สาธารณะ Consolidated Weather สำหรับสไลด์ (ไม่ต้องมีสำเนาของ repository นั้นในเครื่อง)"""
+    """ดาวน์โหลดผลล่าสุดจาก repository สาธารณะ BURANA สำหรับสไลด์ (ไม่ต้องมีสำเนาของ repository นั้นในเครื่อง)"""
     import urllib.request
     CW_DIR.mkdir(parents=True, exist_ok=True)
     for f in CW_FILES:

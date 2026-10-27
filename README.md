@@ -6,7 +6,7 @@
 **เวอร์ชัน 2.2.1** · ดูการเปลี่ยนแปลงทุกเวอร์ชันที่ [CHANGELOG.md](CHANGELOG.md)
 <!-- VERSION_END -->
 
-- **บทบาท:** งานประยุกต์ (application) ด้านความร้อนของกรุงเทพมหานคร ต่อยอดจากระบบกลาง [Consolidated Weather](https://github.com/Navavit/consolidated-weather) ซึ่งรวบรวมข้อมูลอากาศและแบบจำลองพยากรณ์ทั่วประเทศ — repository นี้**อ่าน**ข้อมูลอากาศจากระบบกลาง แล้วเพิ่มข้อมูลเชิงพื้นที่ ความเปราะบาง (HVI) แผนที่ และการวิเคราะห์เฉพาะโครงการ
+- **บทบาท:** งานประยุกต์ (application) ด้านความร้อนของกรุงเทพมหานคร ต่อยอดจากระบบกลาง [BURANA (บูรณา)](https://github.com/Navavit/consolidated-weather) (เดิมชื่อ Consolidated Weather) ของวิทยาลัยบูรณาการศาสตร์ ซึ่งรวบรวมข้อมูลอากาศและแบบจำลองพยากรณ์ทั่วประเทศ — repository นี้**อ่าน**ข้อมูลอากาศจากระบบกลาง แล้วเพิ่มข้อมูลเชิงพื้นที่ ความเปราะบาง (HVI) แผนที่ และการวิเคราะห์เฉพาะโครงการ
 - **ขอบเขต:** กรุงเทพมหานคร 50 เขต / 180 แขวง / ~2,000 ชุมชน · ย้อนหลังไม่เกิน 10 ปี (2016–2026)
 - **แหล่งข้อมูล:** ข้อมูลเปิดของไทย (กรมการปกครอง, data.bangkok.go.th, GIS ของ กทม., Air4Thai), สถานีตรวจอากาศใน กทม. และห่างเขตไม่เกิน 10 กม. (NOAA ISD รายชั่วโมง + GSOD รายวัน, METAR, เครือข่าย กทม./คพ.) รวมข้อมูลลม, Google Earth Engine (ดาวเทียม, ERA5, อาคาร)
 - **วิธีทำงาน:** ทุกขั้นตอนอยู่ใน Jupyter notebook — รันทั้งระบบตามลำดับด้วย `python run_pipeline.py` (ดู [ลำดับการทำงานของระบบ](#️-ลำดับการทำงานของระบบ-pipeline)) แต่ละ notebook เขียน summary ไว้ที่ `outputs/reports/nbXX_summary.md`
@@ -32,7 +32,7 @@ flowchart LR
     S1["หน่วยงาน กทม. และภาครัฐ<br/>ขอบเขต · ประชากร · กลุ่มเปราะบาง<br/>สถานบริการ · จุดหลบร้อน"]
     S2["ข้อมูลอากาศ<br/>สถานีตรวจวัด · คุณภาพอากาศ<br/>เกณฑ์เตือนภัยความร้อน"]
     S3["ดาวเทียมและแบบจำลอง<br/>อุณหภูมิพื้นผิว · พืชพรรณ · อาคาร<br/>การระบายอากาศ"]
-    S4["Consolidated Weather (ระบบกลาง)<br/>ข้อมูลอากาศทั้งประเทศ<br/>ผลทดสอบพยากรณ์"]
+    S4["BURANA (ระบบกลาง)<br/>ข้อมูลอากาศทั้งประเทศ<br/>ผลทดสอบพยากรณ์"]
   end
   subgraph AN["HEAT-SAFE Bangkok"]
     direction TB
@@ -52,7 +52,7 @@ flowchart LR
   A2 & A3 --> O1 & O2 & O3
 ```
 
-ข้อมูลอากาศมาจากระบบกลาง Consolidated Weather ส่วนข้อมูลเชิงพื้นที่และกลุ่มเปราะบางดึงจากหน่วยงานต้นทางโดยตรง · ข้อมูลรายบุคคลไม่ถูกดึงออกจาก server ของ กทม. · รายละเอียดขั้นตอนและ notebook ของแต่ละขั้นดูที่หัวข้อลำดับการทำงานของระบบด้านล่าง
+ข้อมูลอากาศมาจากระบบกลาง BURANA ส่วนข้อมูลเชิงพื้นที่และกลุ่มเปราะบางดึงจากหน่วยงานต้นทางโดยตรง · ข้อมูลรายบุคคลไม่ถูกดึงออกจาก server ของ กทม. · รายละเอียดขั้นตอนและ notebook ของแต่ละขั้นดูที่หัวข้อลำดับการทำงานของระบบด้านล่าง
 
 <!-- FLOW_SOURCES_START -->
 **ลิงก์แหล่งข้อมูลต้นทางของแต่ละกล่อง** (อัปเดตอัตโนมัติโดย NB00 จาก catalog)
@@ -67,14 +67,14 @@ flowchart LR
 | **NB06** | [LST กลางวัน + NDVI ฤดูร้อน (Landsat 8/9)](https://developers.google.com/earth-engine/datasets/catalog/LANDSAT_LC08_C02_T1_L2) (USGS/NASA) · [LST กลางวัน/กลางคืน (MODIS Aqua)](https://developers.google.com/earth-engine/datasets/catalog/MODIS_061_MYD11A1) (NASA) · [Tmax/Td → Heat Index (ERA5-Land)](https://developers.google.com/earth-engine/datasets/catalog/ECMWF_ERA5_LAND_DAILY_AGGR) (ECMWF/Copernicus) · [สิ่งปลูกสร้าง/ต้นไม้ (Dynamic World)](https://developers.google.com/earth-engine/datasets/catalog/GOOGLE_DYNAMICWORLD_V1) (Google/WRI) · [ความสูง/ความหนาแน่นอาคาร (Open Buildings 2.5D)](https://developers.google.com/earth-engine/datasets/catalog/GOOGLE_Research_open-buildings-temporal_v1) (Google Research) · [ประชากรรายอายุ 100 ม. (WorldPop)](https://developers.google.com/earth-engine/datasets/catalog/WorldPop_GP_100m_pop_age_sex) (WorldPop) · [พื้นที่เกษตร (สัดส่วน crops/grass)](https://developers.google.com/earth-engine/datasets/catalog/GOOGLE_DYNAMICWORLD_V1) (Google/WRI) · [ERA5 รายชั่วโมง: ชั้นผสมอากาศ ลม แดด เมฆ ฝน ความชื้น → VI, UTCI, WBGT](https://developers.google.com/earth-engine/datasets/catalog/ECMWF_ERA5_HOURLY) (ECMWF/Copernicus) |
 <!-- FLOW_SOURCES_END -->
 
-## 🌦️ ข้อมูลอุตุนิยมวิทยาและแบบจำลองพยากรณ์ (Consolidated Weather)
+## 🌦️ ข้อมูลอุตุนิยมวิทยาและแบบจำลองพยากรณ์ (BURANA)
 
-ข้อมูลพยากรณ์อากาศ ค่าตรวจวัดจากสถานี และผลการตรวจสอบความถูกต้องของแบบจำลอง มาจาก**ระบบกลาง** (ไม่ใช่ส่วนหนึ่งของ repository นี้) ซึ่งดำเนินการใน repository สาธารณะ [Navavit/consolidated-weather](https://github.com/Navavit/consolidated-weather) ซึ่งเก็บข้อมูลอัตโนมัติทุกชั่วโมงและจัดเก็บในฐานข้อมูลระยะยาว **wxdb** ครอบคลุมทั้งประเทศไทย ([โครงสร้างและ ER diagram](https://github.com/Navavit/consolidated-weather/blob/main/docs/DATABASE.md)) ส่วน repository นี้เป็นงานประยุกต์ ได้แก่ ขอบเขต ประชากร ดาวเทียม HVI แผนที่ และสไลด์ โดยอ่านข้อมูลจาก Consolidated Weather ตามความจำเป็น
-(ข้อยกเว้นชั่วคราว: โมดูลพยากรณ์ภัยความร้อนรายเขตรันอยู่ใน Consolidated Weather พร้อมการทดสอบย้อนหลังที่สร้างค่าปรับแก้ — เดิมคือ NB10 ของ repository นี้ ย้ายไปเป็น `analysis/heat_forecast_backtest.ipynb` ของ Consolidated Weather ตั้งแต่ v2.3.0)
+ข้อมูลพยากรณ์อากาศ ค่าตรวจวัดจากสถานี และผลการตรวจสอบความถูกต้องของแบบจำลอง มาจาก**ระบบกลาง** (ไม่ใช่ส่วนหนึ่งของ repository นี้) ซึ่งดำเนินการใน repository สาธารณะ [Navavit/consolidated-weather](https://github.com/Navavit/consolidated-weather) ซึ่งเก็บข้อมูลอัตโนมัติทุกชั่วโมงและจัดเก็บในฐานข้อมูลระยะยาว **wxdb** ครอบคลุมทั้งประเทศไทย ([โครงสร้างและ ER diagram](https://github.com/Navavit/consolidated-weather/blob/main/docs/DATABASE.md)) ส่วน repository นี้เป็นงานประยุกต์ ได้แก่ ขอบเขต ประชากร ดาวเทียม HVI แผนที่ และสไลด์ โดยอ่านข้อมูลจาก BURANA ตามความจำเป็น
+(ข้อยกเว้นชั่วคราว: โมดูลพยากรณ์ภัยความร้อนรายเขตรันอยู่ใน BURANA พร้อมการทดสอบย้อนหลังที่สร้างค่าปรับแก้ — เดิมคือ NB10 ของ repository นี้ ย้ายไปเป็น `analysis/heat_forecast_backtest.ipynb` ของ BURANA ตั้งแต่ v2.3.0)
 
 ```mermaid
 flowchart LR
-  CW["Consolidated Weather<br/>ระบบกลางข้อมูลอากาศและแบบจำลองพยากรณ์<br/>ทั้งประเทศไทย (สาธารณะ)"]
+  CW["BURANA<br/>ระบบกลางข้อมูลอากาศและแบบจำลองพยากรณ์<br/>ทั้งประเทศไทย (สาธารณะ)"]
   HS["HEAT-SAFE Bangkok<br/>งานประยุกต์ด้านความร้อน กทม."]
   CW -- "ข้อมูลสถานีและข้อมูลย้อนหลัง" --> HS
   CW -- "พยากรณ์ภัยความร้อนรายเขต" --> HS
@@ -91,10 +91,10 @@ flowchart LR
 | พยากรณ์ย้อนหลัง 9 แบบจำลอง ณ สถานีกรมอุตุฯ (ก.ค. 2024 – ก.ย. 2026) | ตาราง `forecast_prevrun` | การทดสอบย้อนหลังหลายฤดูกาล |
 | คู่พยากรณ์–ค่าตรวจวัด | ตาราง `verification_pair` | MAE, RMSE, POD, FAR, Brier score รายแบบจำลองและระยะล่วงหน้า |
 
-**การเชื่อมต่อ:** repository นี้อ่านข้อมูลของ Consolidated Weather ผ่านแพ็กเกจ `wxdb` **เวอร์ชัน `wxdb-v1.0.0`** (ตรึงใน `requirements.txt` และ `requirements.lock.txt`) จาก GitHub Releases โดยตรง ไม่ต้องมีสำเนาของ repository นั้นในเครื่อง ตัวช่วยอยู่ที่ `src/heatsafe/cw.py`
+**การเชื่อมต่อ:** repository นี้อ่านข้อมูลของ BURANA ผ่านแพ็กเกจ `wxdb` **เวอร์ชัน `wxdb-v1.0.0`** (ตรึงใน `requirements.txt` และ `requirements.lock.txt`) จาก GitHub Releases โดยตรง ไม่ต้องมีสำเนาของ repository นั้นในเครื่อง ตัวช่วยอยู่ที่ `src/heatsafe/cw.py`
 (NB05 ใช้เป็นแหล่งสำรองของ GSOD เมื่อ NCEI ไม่ตอบ และรายชื่อ/ชื่อไทยของสถานีกรมอุตุนิยมวิทยา) · เปลี่ยนเวอร์ชันได้ด้วยการแก้ tag ใน requirements แล้วรัน notebook ที่เกี่ยวข้องใหม่
 
-ข้อกำหนด: ข้อมูลที่เป็นของโครงการ เช่น HVI และการคัดเลือกพื้นที่เป้าหมาย ไม่เผยแพร่ใน Consolidated Weather เนื่องจากเป็น repository สาธารณะ
+ข้อกำหนด: ข้อมูลที่เป็นของโครงการ เช่น HVI และการคัดเลือกพื้นที่เป้าหมาย ไม่เผยแพร่ใน BURANA เนื่องจากเป็น repository สาธารณะ
 
 ## ⚙️ ลำดับการทำงานของระบบ (pipeline)
 
@@ -118,7 +118,7 @@ flowchart LR
 | 2 gee | NB06 ดาวเทียม/แบบจำลองจาก GEE (มี cache — ดึงเฉพาะช่วงใหม่) | `gee_*.csv`, `ventilation_*` | `GEE_PROJECT` |
 | 3 baseline | NB07 รวมเป็นตาราง baseline + HVI + ชุมชนผู้สมัคร | `baseline_district.*`, `hvi_*` | — |
 | targets | NB09 เทียบเขตเป้าหมายที่ทีมพิจารณากับ HVI/ตัวชี้วัด + ความละเอียดของข้อมูล + ชุมชน | `target_*.csv`, รูป `nb09_*` | — |
-| forecast | ดาวน์โหลดผลทดสอบพยากรณ์ย้อนหลังที่สถานีใน กทม. จาก Consolidated Weather (`analysis/heat_backtest`, ค่าปรับแก้) ให้สไลด์ | `data/cw/*` (ไม่ขึ้น GitHub) | อินเทอร์เน็ต |
+| forecast | ดาวน์โหลดผลทดสอบพยากรณ์ย้อนหลังที่สถานีใน กทม. จาก BURANA (`analysis/heat_backtest`, ค่าปรับแก้) ให้สไลด์ | `data/cw/*` (ไม่ขึ้น GitHub) | อินเทอร์เน็ต |
 | 4 map | NB08 สร้างแผนที่ แล้วอัปโหลดเป็น**เวอร์ชันใหม่ลิงก์เดิม** | `outputs/geolibre/*`, ลิงก์ใน README | `GEOLIBRE_SHARE_TOKEN` |
 | 5 catalog | NB00 ทำ catalog + ตารางสรุป + ตารางใน README | `catalog/*` | — |
 | 6 slides | `outputs/slides/build_deck.js` อ่านรูป/ตาราง/catalog ล่าสุด → สไลด์ | `HEAT-SAFE_Bangkok_Baseline.pptx` | Node.js, ฟอนต์ TH Sarabun New |
@@ -208,7 +208,7 @@ flowchart LR
 | [NB09](notebooks/NB09_target_districts.ipynb) | เปรียบเทียบ 12 เขตเป้าหมายที่ทีมพิจารณากับ HVI/ตัวชี้วัด · ความละเอียดของแหล่งข้อมูล · คะแนนชุมชนใน 12 เขต | `target_districts.csv`, `target_communities.csv` |
 | [NB08](notebooks/NB08_geolibre_online_map.ipynb) | แผนที่ออนไลน์ GeoLibre + แดชบอร์ด | `outputs/geolibre/*.geolibre.json` |
 
-ลำดับการรัน: NB01 → NB02 → NB03 → NB04 → NB05 → NB06 → NB07 → NB09 → ดึงผลทดสอบพยากรณ์จาก Consolidated Weather → NB08 → NB00 → สไลด์ (`run_pipeline.py` ทำให้ทั้งหมด)
+ลำดับการรัน: NB01 → NB02 → NB03 → NB04 → NB05 → NB06 → NB07 → NB09 → ดึงผลทดสอบพยากรณ์จาก BURANA → NB08 → NB00 → สไลด์ (`run_pipeline.py` ทำให้ทั้งหมด)
 
 ## เริ่มต้นใช้งาน
 

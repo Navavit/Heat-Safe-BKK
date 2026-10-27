@@ -1,4 +1,4 @@
-"""อ่านข้อมูลอากาศจากระบบกลาง Consolidated Weather (แพ็กเกจ wxdb ที่ระบุเวอร์ชันใน requirements.txt)
+"""อ่านข้อมูลอากาศจากระบบกลาง BURANA (แพ็กเกจ wxdb ที่ระบุเวอร์ชันใน requirements.txt)
 
 ข้อมูลอ่านจาก GitHub Releases ของ Navavit/consolidated-weather โดยตรง ไม่ต้องมีสำเนาของ repository นั้นในเครื่อง
     from heatsafe import cw

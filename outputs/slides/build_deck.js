@@ -8,7 +8,7 @@ const { applyTheme } = require(process.env.APPLY_THEME || "./lib/apply_theme.js"
 const ROOT = path.resolve(__dirname, "../..");                       // Baseline/
 const FIG = path.join(ROOT, "outputs/figures");
 const DATA = path.join(ROOT, "data/processed");
-const CW = path.join(ROOT, "data/cw");                 // ผลจาก Consolidated Weather (run_pipeline.py ขั้น forecast)
+const CW = path.join(ROOT, "data/cw");                 // ผลจาก BURANA (run_pipeline.py ขั้น forecast)
 const VERSION = fs.readFileSync(path.join(ROOT, "VERSION"), "utf8").trim();
 const BUILD_DATE = new Date().toLocaleDateString("th-TH", { day: "numeric", month: "long", year: "numeric" });
 const OUT = process.argv[2] || path.join(__dirname, "HEAT-SAFE_Bangkok_Baseline.pptx");
@@ -822,7 +822,7 @@ source(s, `เวอร์ชัน ${MAP_VER} (${MAP_DATE}) · อัปเด�
 s.addNotes("แผนที่ออนไลน์สำหรับทีมวิจัย สำนักอนามัย สำนักงานเขต และ อสส. เปิดผ่านเว็บได้ทันที ราสเตอร์ฝังในไฟล์จึงไม่หมดอายุ");
 
 // =====================================================================
-// TARGET DISTRICTS (NB09) + FORECAST BACK TEST (Consolidated Weather) — ตัวเลขอ่านจากไฟล์
+// TARGET DISTRICTS (NB09) + FORECAST BACK TEST (BURANA) — ตัวเลขอ่านจากไฟล์
 // =====================================================================
 sectionSlide("เขตเป้าหมายและพยากรณ์", "เทียบ 12 เขตที่ทีมพิจารณากับ HVI · ความแม่นของพยากรณ์ล่วงหน้า 24/72/168 ชม. ที่สถานีใน กทม.", "เขตเป้าหมายและพยากรณ์");
 {
@@ -860,7 +860,7 @@ sectionSlide("เขตเป้าหมายและพยากรณ์", 
     { text: "ข้อสังเกต: ", options: { bold: true, color: C.text1 } },
     { text: `วันร้อนจัดพยากรณ์ HI ต่ำกว่าจริง ~${Math.min(...L.map((l) => -get("วันร้อนจัด (HI ≥ 42)", "Heat Index", l, "bias"))).toFixed(1)}–${Math.max(...L.map((l) => -get("วันร้อนจัด (HI ≥ 42)", "Heat Index", l, "bias"))).toFixed(1)} °C → ต้องปรับแก้ bias ก่อนเทียบเกณฑ์ 42 °C · ค่าเว็บ ~1.3 °C คือ MAE ราย 3 ชม. ทั่วประเทศ 30 วันล่าสุด`, options: { color: C.text2 } },
   ], { x: M, y: 4.95, w: W - 2 * M, h: 1.3, fontSize: 13, margin: 0, isTextBox: true, valign: "top", objectName: name("btnote") });
-  source(s, "Open-Meteo Previous Runs 9 โมเดล (≥ 24/72/168 ชม.) เทียบค่าวัดรายชั่วโมง 7 สถานีใน กทม./รอบเขต 2024–ต.ค. 2026 · ตัดคลังพยากรณ์เสีย (CMA เม.ย.–มิ.ย. 2024) · Consolidated Weather (analysis/heat_forecast_backtest.ipynb)");
+  source(s, "Open-Meteo Previous Runs 9 โมเดล (≥ 24/72/168 ชม.) เทียบค่าวัดรายชั่วโมง 7 สถานีใน กทม./รอบเขต 2024–ต.ค. 2026 · ตัดคลังพยากรณ์เสีย (CMA เม.ย.–มิ.ย. 2024) · BURANA (analysis/heat_forecast_backtest.ipynb)");
   s.addNotes("ผลเฉพาะ กทม. ที่ 24 72 และ 168 ชั่วโมง ทั้ง MAE และ RMSE ความคลาดเคลื่อนเพิ่มขึ้นตามระยะ วันร้อนจัดพยากรณ์ต่ำกว่าจริง จึงควรปรับแก้ bias ก่อนใช้เตือน");
 
   const al = readCsv(path.join(CW, "fc_alert_threshold.csv"));
@@ -877,7 +877,7 @@ sectionSlide("เขตเป้าหมายและพยากรณ์", 
     { text: "ข้อเสนอการใช้: ", options: { bold: true, color: C.text1 } },
     { text: "4–7 วัน: ดูแนวโน้ม/ความน่าจะเป็นจากหลายโมเดล เพื่อเตรียมคนและทรัพยากร · 1–3 วัน: ตัดสินใจเตือนจากพยากรณ์รอบล่าสุดที่ปรับแก้ bias + ค่าวัดจริงในพื้นที่ (ตามที่ทีมเสนอ)", options: { color: C.text2 } },
   ], { x: M, y: 5.15, w: W - 2 * M, h: 1.0, fontSize: 13, margin: 0, isTextBox: true, valign: "top", objectName: name("alnote") });
-  source(s, `ฤดูร้อน 2024–2026 · ค่าเฉลี่ยหลายโมเดล · เกณฑ์ใหม่เลือกจาก 2024–25 (CSI สูงสุด) ทดสอบกับ 2026 ที่ไม่ได้ใช้เลือก (${al.length ? n(al[0]["ทดสอบ 2026 วันส้มจริง"]) : "–"} สถานี-วันส้ม — ตัวอย่างยังน้อย) · Consolidated Weather`);
+  source(s, `ฤดูร้อน 2024–2026 · ค่าเฉลี่ยหลายโมเดล · เกณฑ์ใหม่เลือกจาก 2024–25 (CSI สูงสุด) ทดสอบกับ 2026 ที่ไม่ได้ใช้เลือก (${al.length ? n(al[0]["ทดสอบ 2026 วันส้มจริง"]) : "–"} สถานี-วันส้ม — ตัวอย่างยังน้อย) · BURANA`);
   s.addNotes(`ด้วยเกณฑ์ 42 องศาตรง ๆ พยากรณ์จับวันส้มได้ราว ${pod42} เปอร์เซ็นต์ในการทดสอบปี 2026 เพราะทายต่ำกว่าจริง ถ้าลดเกณฑ์ฝั่งพยากรณ์ลงเป็นประมาณ ${Math.min(...thrs)}–${Math.max(...thrs)} องศา จะจับได้เกือบทุกวันแต่เตือนเกินบ่อย`);
 }
 
