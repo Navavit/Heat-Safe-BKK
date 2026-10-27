@@ -1,6 +1,6 @@
 # ตัวแปร (Features) ของทุกไฟล์ผลลัพธ์ — HEAT-SAFE Bangkok Baseline
 
-สร้างอัตโนมัติจาก `notebooks/NB00_data_catalog.ipynb` เมื่อ 2026-10-26 10:10 · 54 ไฟล์/ชั้น · 802 ตัวแปร · คำอธิบายจาก `baseline_data_dictionary.csv` (NB07) และ `src/heatsafe/features.py`
+สร้างอัตโนมัติจาก `notebooks/NB00_data_catalog.ipynb` เมื่อ 2026-10-27 10:39 · 54 ไฟล์/ชั้น · 802 ตัวแปร · คำอธิบายจาก `baseline_data_dictionary.csv` (NB07) และ `src/heatsafe/features.py`
 
 ตัวแปรที่ดึงจากแหล่งข้อมูลต้นทาง (ก่อนประมวลผล) ดูคอลัมน์ **ตัวแปรที่ใช้** ใน [DATA_CATALOG.md](DATA_CATALOG.md)
 

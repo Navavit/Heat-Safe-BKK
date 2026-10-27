@@ -10,7 +10,7 @@
 - **ย้าย NB10 (back test พยากรณ์) ไป CW** เป็น `analysis/heat_forecast_backtest.ipynb` ซึ่งอ่านค่าวัดจาก wxdb (METAR ดอนเมือง/สุวรรณภูมิ + synop กรมอุตุฯ) และเขียนค่าปรับแก้ลง `resources/heatsafe_calibration.json` ของ CW โดยตรง
 - ขั้น `forecast` ของ `run_pipeline.py` ดาวน์โหลดผลทดสอบจาก CW (`analysis/heat_backtest`) ไว้ที่ `data/cw/` ให้สไลด์ใช้ แทนการรัน NB10
 - แผนภาพการไหลของข้อมูลและลำดับ pipeline ใน README แสดง NB09 ขั้น targets/forecast และ CW
-- ระบบกลางเปลี่ยนชื่อจาก Consolidated Weather เป็น **BURANA (บูรณา)** (repository เดิม `Navavit/consolidated-weather`)
+- ระบบกลางเปลี่ยนชื่อจาก Consolidated Weather เป็น **BURANA (บูรณา)** และ repository เปลี่ยนจาก `Navavit/consolidated-weather` เป็น `Navavit/burana` (หน้าเว็บ https://navavit.github.io/burana/) · `wxdb` ตรึงที่ `wxdb-v1.1.0`
 - สไลด์ back test คำนวณหัวข้อและบันทึกผู้บรรยายจากผลล่าสุด (เดิมเขียนตัวเลขตายตัว) — ผลชุดใหม่มีข้อมูลสถานี synop ของปี 2026 เพิ่ม: เกณฑ์ 42 °C จับวันส้มได้ ~10% ในการทดสอบปี 2026 (เดิม ~1 ใน 3 จากตัวอย่าง 37 สถานี-วัน)
 
 ### ลบ

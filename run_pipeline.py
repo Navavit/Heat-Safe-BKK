@@ -97,7 +97,7 @@ def strip_widgets():
 
 
 # ผลทดสอบพยากรณ์ย้อนหลัง (back test) ทำใน BURANA: analysis/heat_forecast_backtest.ipynb
-CW_RAW = "https://raw.githubusercontent.com/Navavit/consolidated-weather/main/"
+CW_RAW = "https://raw.githubusercontent.com/Navavit/burana/main/"
 CW_FILES = ["analysis/heat_backtest/fc_backtest_scores.csv", "analysis/heat_backtest/fc_alert_threshold.csv",
             "analysis/heat_backtest/alert_skill.png", "analysis/heat_forecast_backtest_summary.md",
             "resources/heatsafe_calibration.json"]

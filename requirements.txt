@@ -20,4 +20,4 @@ geemap
 geolibre[all]
 thermofeel==2.3.0
 # ข้อมูลอากาศจากระบบกลาง Consolidated Weather (ตรึงเวอร์ชันด้วย tag เพื่อให้ทำซ้ำผลได้)
-wxdb[verify] @ git+https://github.com/Navavit/consolidated-weather@wxdb-v1.0.0
+wxdb[verify] @ git+https://github.com/Navavit/burana@wxdb-v1.1.0
