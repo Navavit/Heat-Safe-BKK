@@ -16,6 +16,12 @@
 ### ลบ
 - `notebooks/NB10_forecast_backtest.ipynb`, ผลลัพธ์ `data/processed/fc_*`, รูป `nb10_*`, `outputs/reports/nb10_summary.md` และ catalog D68 (Open-Meteo Previous Runs ไม่ใช่แหล่งข้อมูลของ repository นี้แล้ว)
 
+### แก้ไข (ตรวจคุณภาพโค้ด 2026-12-02)
+- `names.add_dcode` เตือนชื่อเขตที่จับคู่ไม่ได้ทุกกรณี (pandas 3 คืน NaN แทน None ทำให้เดิมเตือนเฉพาะเมื่อไม่ตรงทั้งตาราง)
+- `run_pipeline.py`: release ตรวจค่าความลับเองก่อน commit (กรณี `--only/--from release`) · ตรวจ tag ซ้ำก่อนเริ่มรัน · ส่ง release notes ให้ `gh` โดยตรง ไม่เขียนไฟล์ · ตรึง commit ของผลทดสอบพยากรณ์จาก BURANA (`CW_REF`)
+- `io._get` ข้ามการตรวจ TLS เฉพาะโดเมน `.go.th` / `air4thai.com` และแจ้งเมื่อข้าม · `ckan_download_all` ไม่ทับไฟล์ที่ชื่อซ้ำ · ลบฟังก์ชันที่ไม่ได้ใช้
+- NB05 รายงานสถานี Air4Thai ที่โหลดไม่ได้ · NB07 คำนวณคะแนน HVI ผ่าน `src/heatsafe/scoring.py` ที่เดียว (ผลเหมือนเดิมทุกค่า) · เพิ่ม `tests/test_core.py`
+
 ## [2.2.1] - 2026-10-18
 
 ### เปลี่ยน

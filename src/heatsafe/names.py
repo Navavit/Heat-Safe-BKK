@@ -15,7 +15,6 @@ _ALIASES = {
     "บางกอกใหญ": "บางกอกใหญ่",
     "สัมพันธ์วงศ์": "สัมพันธวงศ์",
     "สัมพันธวงค์": "สัมพันธวงศ์",
-    "บางคอแหลม ": "บางคอแหลม",
     "ทวีวัฒน": "ทวีวัฒนา",
     "บึ่งกุ่ม": "บึงกุ่ม",
 }
@@ -41,7 +40,7 @@ def add_dcode(df, col, lookup, out="dcode"):
     """เพิ่มคอลัมน์รหัสเขต แล้วเตือนถ้ามีชื่อที่จับคู่ไม่ได้ (ไม่ทิ้งแถวเงียบ ๆ)"""
     df = df.copy()
     df[out] = df[col].map(lambda x: lookup.get(clean(x)))
-    miss = sorted({str(x) for x, c in zip(df[col], df[out]) if c is None and pd.notna(x)})
+    miss = sorted({str(x) for x, c in zip(df[col], df[out]) if pd.isna(c) and pd.notna(x)})
     if miss:
         print(f"⚠️ จับคู่รหัสเขตไม่ได้ {len(miss)} ชื่อ: {miss[:15]}")
     return df

@@ -6,6 +6,7 @@
 import io
 import json
 import time
+from urllib.parse import urlparse
 
 import pandas as pd
 import requests
@@ -19,6 +20,8 @@ BMA_GIS = "https://cpudgiportal.bangkok.go.th/arcgis/rest/services"
 
 SESSION = requests.Session()
 SESSION.headers["User-Agent"] = "Mozilla/5.0 (HEAT-SAFE Bangkok baseline)"
+# เว็บราชการบางแห่งส่ง certificate chain ไม่ครบ — ยอมข้ามการตรวจ TLS เฉพาะโดเมนเหล่านี้
+INSECURE_OK = (".go.th", "air4thai.com")
 
 
 def _get(url, params=None, timeout=120, retries=3, verify=True):
@@ -28,7 +31,11 @@ def _get(url, params=None, timeout=120, retries=3, verify=True):
             r.raise_for_status()
             return r
         except requests.exceptions.SSLError:
-            verify = False                     # บางเว็บราชการส่ง certificate chain ไม่ครบ
+            host = urlparse(url).hostname or ""
+            if not verify or not host.endswith(INSECURE_OK):
+                raise
+            print(f"⚠️ {host}: certificate ไม่ครบ — โหลดต่อโดยไม่ตรวจ TLS")
+            verify = False
         except requests.RequestException:
             if i == retries - 1:
                 raise
@@ -67,16 +74,6 @@ def ckan_package(pkg_id, api=BMA_CKAN):
     return _get(f"{api}/package_show", params={"id": pkg_id}).json()["result"]
 
 
-def ckan_search(q, rows=20, api=BMA_CKAN):
-    res = _get(f"{api}/package_search", params={"q": q, "rows": rows}).json()["result"]
-    return pd.DataFrame([{
-        "id": p["name"], "title": p["title"],
-        "org": (p.get("organization") or {}).get("title"),
-        "modified": p.get("metadata_modified", "")[:10],
-        "formats": ",".join(sorted({(r.get("format") or "") for r in p["resources"]})),
-    } for p in res["results"]])
-
-
 def ckan_resources(pkg_id, api=BMA_CKAN):
     p = ckan_package(pkg_id, api)
     return pd.DataFrame([{
@@ -89,9 +86,12 @@ def ckan_download_all(pkg_id, folder, fmt="csv", refresh=False, api=BMA_CKAN):
     """โหลดทุก resource ของ package ที่ตรง format ลง data/raw/<folder>/ คืน DataFrame รายการไฟล์"""
     res = ckan_resources(pkg_id, api)
     res = res[res["format"].str.startswith(fmt) | res["url"].str.lower().str.endswith("." + fmt)]
-    out = []
+    out, seen = [], set()
     for i, r in enumerate(res.itertuples()):
         fname = r.url.rstrip("/").split("/")[-1] or f"{pkg_id}_{i}.{fmt}"
+        if fname in seen:                      # CKAN ตัดอักษรไทยออกจากชื่อไฟล์ → ชื่อซ้ำได้ ห้ามทับกัน
+            fname = f"{i}_{fname}"
+        seen.add(fname)
         dest = folder / f"{pkg_id}__{fname}"
         download(r.url, dest, refresh=refresh)
         out.append({**r._asdict(), "path": dest})
@@ -99,10 +99,6 @@ def ckan_download_all(pkg_id, folder, fmt="csv", refresh=False, api=BMA_CKAN):
 
 
 # ---------- ArcGIS REST ----------
-def arcgis_layer_info(layer_url):
-    return _get(layer_url, params={"f": "json"}).json()
-
-
 def arcgis_query(layer_url, where="1=1", out_fields="*", geometry=True, out_sr=4326,
                  max_offset=None, page=1000):
     """ดึง feature ทั้งหมดของ layer เป็น GeoDataFrame (หรือ DataFrame ถ้า geometry=False) แบบแบ่งหน้า"""

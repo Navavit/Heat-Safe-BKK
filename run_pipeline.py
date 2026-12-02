@@ -97,7 +97,9 @@ def strip_widgets():
 
 
 # ผลทดสอบพยากรณ์ย้อนหลัง (back test) ทำใน BURANA: analysis/heat_forecast_backtest.ipynb
-CW_RAW = "https://raw.githubusercontent.com/Navavit/burana/main/"
+# ตรึง commit เพื่อให้สไลด์ของแต่ละเวอร์ชันทำซ้ำได้ — เลื่อนเมื่อ BURANA ปรับผลทดสอบใหม่
+CW_REF = "e71e3487bbcf55a7e3481a83282ffd87f5817b45"
+CW_RAW = f"https://raw.githubusercontent.com/Navavit/burana/{CW_REF}/"
 CW_FILES = ["analysis/heat_backtest/fc_backtest_scores.csv", "analysis/heat_backtest/fc_alert_threshold.csv",
             "analysis/heat_backtest/alert_skill.png", "analysis/heat_forecast_backtest_summary.md",
             "resources/heatsafe_calibration.json"]
@@ -154,23 +156,20 @@ def changelog_section(version):
 
 
 def release(version, push, gh_release, trailer=""):
+    strip_widgets()                                # --only/--from release ข้ามขั้น check จึงตรวจซ้ำที่นี่ก่อน commit
+    check_secrets(load_env())
     notes = changelog_section(version)
     git = lambda *a, **kw: subprocess.run(["git", *a], cwd=ROOT, check=True, text=True, capture_output=True, **kw).stdout
     run(["git", "add", "-A"], cwd=ROOT)
     if git("status", "--porcelain").strip():
         msg = f"Release v{version}\n\n{notes}" + (f"\n\n{trailer}" if trailer else "")
         run(["git", "commit", "-q", "-m", msg], cwd=ROOT)
-    if f"v{version}" in git("tag", "--list").split():
-        raise SystemExit(f"tag v{version} มีอยู่แล้ว — เลือกเลขเวอร์ชันใหม่")
     run(["git", "tag", "-a", f"v{version}", "-m", f"HEAT-SAFE Bangkok Baseline v{version}"], cwd=ROOT)
     if push:
         run(["git", "push", "origin", "HEAD", f"v{version}"], cwd=ROOT)
         if gh_release and shutil.which("gh"):
-            nf = REPORTS / f"release_notes_v{version}.md"
-            nf.write_text(notes, encoding="utf-8")
             run(["gh", "release", "create", f"v{version}", "--title", f"HEAT-SAFE Bangkok Baseline v{version}",
-                 "--notes-file", nf, SLIDES / "HEAT-SAFE_Bangkok_Baseline.pptx"], cwd=ROOT)
-            nf.unlink()
+                 "--notes", notes, SLIDES / "HEAT-SAFE_Bangkok_Baseline.pptx"], cwd=ROOT)
 
 
 def main():
@@ -191,6 +190,9 @@ def main():
             raise SystemExit("--version ต้องเป็นรูปแบบ X.Y.Z")
         if not changelog_section(a.version):
             raise SystemExit(f"เขียนหัวข้อ '## [{a.version}] - YYYY-MM-DD' ใน CHANGELOG.md ก่อน (ใช้เป็น release notes)")
+        tags = subprocess.run(["git", "tag", "--list"], cwd=ROOT, capture_output=True, text=True, check=True).stdout.split()
+        if f"v{a.version}" in tags:                    # ตรวจก่อนรันทุกขั้น ไม่ใช่หลัง commit
+            raise SystemExit(f"tag v{a.version} มีอยู่แล้ว — เลือกเลขเวอร์ชันใหม่")
         (ROOT / "VERSION").write_text(a.version + "\n")        # NB08 และสไลด์อ่านเลขเวอร์ชันจากไฟล์นี้
         readme = ROOT / "README.md"
         txt = readme.read_text(encoding="utf-8")
