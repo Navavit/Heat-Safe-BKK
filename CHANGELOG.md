@@ -8,7 +8,7 @@
 ### เปลี่ยน
 - **แยกบทบาทกับระบบกลาง Consolidated Weather (CW):** repository นี้เป็นงานประยุกต์ที่อ่านข้อมูลอากาศจาก CW ผ่านแพ็กเกจ `wxdb` ตรึงเวอร์ชัน `wxdb-v1.0.0` (`src/heatsafe/cw.py`) — NB05 ใช้ CW เป็นแหล่งสำรองของ GSOD และรายชื่อ/ชื่อไทยของสถานี TMD แทนการอ่านโฟลเดอร์ CW ในเครื่อง
 - **ย้าย NB10 (back test พยากรณ์) ไป CW** เป็น `analysis/heat_forecast_backtest.ipynb` ซึ่งอ่านค่าวัดจาก wxdb (METAR ดอนเมือง/สุวรรณภูมิ + synop กรมอุตุฯ) และเขียนค่าปรับแก้ลง `resources/heatsafe_calibration.json` ของ CW โดยตรง
-- ขั้น `forecast` ของ `run_pipeline.py` ดาวน์โหลดผลทดสอบจาก CW (`analysis/heat_backtest`) ไว้ที่ `data/cw/` ให้สไลด์ใช้ แทนการรัน NB10
+- ขั้น `forecast` ของ `run_pipeline.py` ดาวน์โหลดผลทดสอบจาก CW (`analysis/heat_backtest`) ไว้ที่ `data/cw/` (ต่อมาเปลี่ยนเป็น `data/burana/`) ให้สไลด์ใช้ แทนการรัน NB10
 - แผนภาพการไหลของข้อมูลและลำดับ pipeline ใน README แสดง NB09 ขั้น targets/forecast และ CW
 - ระบบกลางเปลี่ยนชื่อจาก Consolidated Weather เป็น **BURANA (บูรณา)** และ repository เปลี่ยนจาก `Navavit/consolidated-weather` เป็น `Navavit/burana` (หน้าเว็บ https://navavit.github.io/burana/) · `wxdb` ตรึงที่ `wxdb-v1.1.0`
 - สไลด์ back test คำนวณหัวข้อและบันทึกผู้บรรยายจากผลล่าสุด (เดิมเขียนตัวเลขตายตัว) — ผลชุดใหม่มีข้อมูลสถานี synop ของปี 2026 เพิ่ม: เกณฑ์ 42 °C จับวันส้มได้ ~10% ในการทดสอบปี 2026 (เดิม ~1 ใน 3 จากตัวอย่าง 37 สถานี-วัน)
@@ -21,6 +21,7 @@
 - `run_pipeline.py`: release ตรวจค่าความลับเองก่อน commit (กรณี `--only/--from release`) · ตรวจ tag ซ้ำก่อนเริ่มรัน · ส่ง release notes ให้ `gh` โดยตรง ไม่เขียนไฟล์ · ตรึง commit ของผลทดสอบพยากรณ์จาก BURANA (`CW_REF`)
 - `io._get` ข้ามการตรวจ TLS เฉพาะโดเมน `.go.th` / `air4thai.com` และแจ้งเมื่อข้าม · `ckan_download_all` ไม่ทับไฟล์ที่ชื่อซ้ำ · ลบฟังก์ชันที่ไม่ได้ใช้
 - NB05 รายงานสถานี Air4Thai ที่โหลดไม่ได้ · NB07 คำนวณคะแนน HVI ผ่าน `src/heatsafe/scoring.py` ที่เดียว (ผลเหมือนเดิมทุกค่า) · เพิ่ม `tests/test_core.py`
+- ใช้ชื่อ BURANA แทน Consolidated Weather/CW ทุกที่: `heatsafe.cw` → `heatsafe.burana`, `data/cw/` → `data/burana/`, `CW_REF` → `BURANA_REF`
 
 ## [2.2.1] - 2026-10-18
 

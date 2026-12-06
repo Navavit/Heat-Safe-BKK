@@ -1,9 +1,9 @@
 """อ่านข้อมูลอากาศจากระบบกลาง BURANA (แพ็กเกจ wxdb ที่ระบุเวอร์ชันใน requirements.txt)
 
 ข้อมูลอ่านจาก GitHub Releases ของ Navavit/burana โดยตรง ไม่ต้องมีสำเนาของ repository นั้นในเครื่อง
-    from heatsafe import cw
-    cw.tmd_sites()                  # รายชื่อสถานีของกรมอุตุนิยมวิทยา (ชื่อไทย พิกัด จังหวัด)
-    cw.gsod_csv(48455, 2020)        # GSOD รายวันของสถานี-ปี ในรูปแบบไฟล์ต้นทางของ NCEI (°F)
+    from heatsafe import burana
+    burana.tmd_sites()                  # รายชื่อสถานีของกรมอุตุนิยมวิทยา (ชื่อไทย พิกัด จังหวัด)
+    burana.gsod_csv(48455, 2020)        # GSOD รายวันของสถานี-ปี ในรูปแบบไฟล์ต้นทางของ NCEI (°F)
 """
 from functools import lru_cache
 

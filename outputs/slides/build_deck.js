@@ -8,7 +8,7 @@ const { applyTheme } = require(process.env.APPLY_THEME || "./lib/apply_theme.js"
 const ROOT = path.resolve(__dirname, "../..");                       // Baseline/
 const FIG = path.join(ROOT, "outputs/figures");
 const DATA = path.join(ROOT, "data/processed");
-const CW = path.join(ROOT, "data/cw");                 // ผลจาก BURANA (run_pipeline.py ขั้น forecast)
+const BURANA = path.join(ROOT, "data/burana");                 // ผลจาก BURANA (run_pipeline.py ขั้น forecast)
 const VERSION = fs.readFileSync(path.join(ROOT, "VERSION"), "utf8").trim();
 const BUILD_DATE = new Date().toLocaleDateString("th-TH", { day: "numeric", month: "long", year: "numeric" });
 const OUT = process.argv[2] || path.join(__dirname, "HEAT-SAFE_Bangkok_Baseline.pptx");
@@ -841,7 +841,7 @@ sectionSlide("เขตเป้าหมายและพยากรณ์", 
   source(s, `ตัวเลข = อันดับใน 50 เขต (1 = เปราะบาง/ร้อนที่สุด) · พยากรณ์แยก 12 เขตได้เพียง: ${fcRes} ค่า · MODIS/Landsat แยกได้ครบ 12 · NB09`);
   s.addNotes("ดินแดงและป้อมปราบฯ เด่นด้านภัยความร้อน คลองเตยด้านความไวและชุมชนแออัด พญาไทและราชเทวีร้อนกลางคืน หนองจอกและลาดกระบังมีวันร้อนจัดมากที่สุดตาม ERA5-Land แต่ HVI ต่ำ พยากรณ์อากาศแยกความต่างระหว่างเขตได้น้อย จึงต้องใช้สถานีและดาวเทียมประกอบ");
 
-  const sc = readCsv(path.join(CW, "fc_backtest_scores.csv")).filter((r) => r.model === "ค่าเฉลี่ยหลายโมเดล");
+  const sc = readCsv(path.join(BURANA, "fc_backtest_scores.csv")).filter((r) => r.model === "ค่าเฉลี่ยหลายโมเดล");
   const get = (sub, v, l, k) => { const r = sc.find((x) => x.subset === sub && x.variable === v && x.lead === l); return r ? n(r[k]) : NaN; };
   const L = ["24 ชม.", "72 ชม.", "168 ชม."];
   const rows = [["อุณหภูมิ ทุกช่วง", "ทุกช่วง", "อุณหภูมิ", "°C"], ["อุณหภูมิ ฤดูร้อน", "ฤดูร้อน มี.ค.–พ.ค.", "อุณหภูมิ", "°C"],
@@ -863,11 +863,11 @@ sectionSlide("เขตเป้าหมายและพยากรณ์", 
   source(s, "Open-Meteo Previous Runs 9 โมเดล (≥ 24/72/168 ชม.) เทียบค่าวัดรายชั่วโมง 7 สถานีใน กทม./รอบเขต 2024–ต.ค. 2026 · ตัดคลังพยากรณ์เสีย (CMA เม.ย.–มิ.ย. 2024) · BURANA (analysis/heat_forecast_backtest.ipynb)");
   s.addNotes("ผลเฉพาะ กทม. ที่ 24 72 และ 168 ชั่วโมง ทั้ง MAE และ RMSE ความคลาดเคลื่อนเพิ่มขึ้นตามระยะ วันร้อนจัดพยากรณ์ต่ำกว่าจริง จึงควรปรับแก้ bias ก่อนใช้เตือน");
 
-  const al = readCsv(path.join(CW, "fc_alert_threshold.csv"));
+  const al = readCsv(path.join(BURANA, "fc_alert_threshold.csv"));
   const pod42 = al.length ? Math.round(100 * al.reduce((a, r) => a + n(r["POD@42"]), 0) / al.length) : NaN;
   const thrs = al.map((r) => n(r["เกณฑ์ที่เลือก (°C)"]));
   s = content(`เตือนวันส้ม: เกณฑ์ 42 °C จับได้ ~${pod42}% (ทดสอบ 2026) · ลดเกณฑ์จับได้มากแต่เตือนเกิน`, "เขตเป้าหมายและพยากรณ์");
-  fitImage(s, path.join(CW, "alert_skill.png"), 1, M, 1.25, 8.3, 3.7, "กราฟความแม่นการทายวันระดับส้มและความน่าเชื่อถือของความน่าจะเป็นจากหลายโมเดล");
+  fitImage(s, path.join(BURANA, "alert_skill.png"), 1, M, 1.25, 8.3, 3.7, "กราฟความแม่นการทายวันระดับส้มและความน่าเชื่อถือของความน่าจะเป็นจากหลายโมเดล");
   const rx = 8.85, rw = W - M - rx;
   al.forEach((r, i) => {
     statC(s, rx, 1.3 + i * 1.25, rw, 1.12, `≥ ${n(r["เกณฑ์ที่เลือก (°C)"]).toFixed(1)} °C · ${r.lead}`,

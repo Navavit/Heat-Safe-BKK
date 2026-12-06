@@ -7,7 +7,7 @@
   2 gee       NB06       ดาวเทียม/แบบจำลองจาก Google Earth Engine (LST, NDVI, ERA5, อาคาร, การระบายอากาศ)
   3 baseline  NB07       ตาราง baseline 50 เขต + HVI + ชุมชนผู้สมัคร
     targets   NB09       เทียบเขตเป้าหมายที่ทีมพิจารณากับ HVI/ตัวชี้วัด + ความละเอียดของข้อมูล + ชุมชน
-    forecast  (CW)       ดึงผลทดสอบพยากรณ์ย้อนหลังที่สถานีใน กทม. จาก BURANA (analysis/heat_backtest) → data/cw/
+    forecast  (BURANA)   ดึงผลทดสอบพยากรณ์ย้อนหลังที่สถานีใน กทม. จาก BURANA (analysis/heat_backtest) → data/burana/
   4 map       NB08       แผนที่ GeoLibre → อัปโหลดเป็นเวอร์ชันใหม่ (ลิงก์เดิม) + ลิงก์ใน README
   5 catalog   NB00       catalog แหล่งข้อมูล ตารางสรุป Excel และตารางใน README
   6 slides    build_deck.js  สไลด์ .pptx (อ่านรูป/ตาราง/catalog ล่าสุด)
@@ -98,21 +98,21 @@ def strip_widgets():
 
 # ผลทดสอบพยากรณ์ย้อนหลัง (back test) ทำใน BURANA: analysis/heat_forecast_backtest.ipynb
 # ตรึง commit เพื่อให้สไลด์ของแต่ละเวอร์ชันทำซ้ำได้ — เลื่อนเมื่อ BURANA ปรับผลทดสอบใหม่
-CW_REF = "e71e3487bbcf55a7e3481a83282ffd87f5817b45"
-CW_RAW = f"https://raw.githubusercontent.com/Navavit/burana/{CW_REF}/"
-CW_FILES = ["analysis/heat_backtest/fc_backtest_scores.csv", "analysis/heat_backtest/fc_alert_threshold.csv",
+BURANA_REF = "e71e3487bbcf55a7e3481a83282ffd87f5817b45"
+BURANA_RAW = f"https://raw.githubusercontent.com/Navavit/burana/{BURANA_REF}/"
+BURANA_FILES = ["analysis/heat_backtest/fc_backtest_scores.csv", "analysis/heat_backtest/fc_alert_threshold.csv",
             "analysis/heat_backtest/alert_skill.png", "analysis/heat_forecast_backtest_summary.md",
             "resources/heatsafe_calibration.json"]
-CW_DIR = ROOT / "data" / "cw"
+BURANA_DIR = ROOT / "data" / "burana"
 
 
-def fetch_cw_results():
+def fetch_burana_results():
     """ดาวน์โหลดผลล่าสุดจาก repository สาธารณะ BURANA สำหรับสไลด์ (ไม่ต้องมีสำเนาของ repository นั้นในเครื่อง)"""
     import urllib.request
-    CW_DIR.mkdir(parents=True, exist_ok=True)
-    for f in CW_FILES:
-        dest = CW_DIR / Path(f).name
-        with urllib.request.urlopen(CW_RAW + f, timeout=120) as r:
+    BURANA_DIR.mkdir(parents=True, exist_ok=True)
+    for f in BURANA_FILES:
+        dest = BURANA_DIR / Path(f).name
+        with urllib.request.urlopen(BURANA_RAW + f, timeout=120) as r:
             dest.write_bytes(r.read())
         log(f"  ← {f}")
 
@@ -224,7 +224,7 @@ def main():
                 for code in nbs:
                     execute_notebook(code, a.timeout)
                 if name == "forecast":
-                    fetch_cw_results()
+                    fetch_burana_results()
                 elif name == "slides":
                     build_slides()
                 elif name == "check":
