@@ -11,7 +11,8 @@
 <body>
   <header>
     <h1>🌡️ HEAT-SAFE Bangkok
-      <small><span lang="th">พยากรณ์ภัยความร้อน กรุงเทพมหานคร</span><span lang="en">Heat-health forecast, Bangkok</span></small></h1>
+      <small><span lang="th">พยากรณ์ภัยความร้อน กรุงเทพมหานคร</span><span lang="en">Heat-health forecast, Bangkok</span></small>
+      <a class="powered" href="https://navavit.github.io/burana/" title="แพลตฟอร์มข้อมูลอากาศ BURANA"><img src="img/burana.svg" alt="">powered by BURANA</a></h1>
     <a id="lang" class="chip" href="?lang=en" data-en-href="?lang=th"><span lang="th">English</span><span lang="en">ภาษาไทย</span></a>
   </header>
   <main>
@@ -44,8 +45,35 @@
     </details>
   </main>
   <footer>
-    <span lang="th">โครงการวิจัย HEAT-SAFE Bangkok (วช. 2570) · ค่าตรวจวัดสำหรับทดสอบย้อนหลังจากระบบ <a href="https://navavit.github.io/burana/">BURANA</a> · พยากรณ์จาก <a href="https://open-meteo.com/">Open-Meteo</a> (CC BY 4.0) · ขอบเขตเขตและแขวง: กรุงเทพมหานคร (BMA GIS)</span>
-    <span lang="en">HEAT-SAFE Bangkok research project (NRCT 2027) · observations for the back-test from <a href="https://navavit.github.io/burana/">BURANA</a> · forecasts from <a href="https://open-meteo.com/">Open-Meteo</a> (CC BY 4.0) · district and sub-district boundaries: Bangkok Metropolitan Administration (BMA GIS)</span>
+    <div class="partners">
+      <section>
+        <h4><span lang="th">หน่วยงานร่วมดำเนินการ</span><span lang="en">Partner institutions</span></h4>
+        <div class="logos">
+          <!-- เพิ่มโลโก้: วางไฟล์ตามชื่อใน src แล้วจะขึ้นเอง (ยังไม่มีไฟล์ = แสดงเฉพาะชื่อ) -->
+          <figure><img src="img/logo-stin.png" alt="" onerror="this.remove()"><figcaption><span lang="th">สถาบันการพยาบาลศรีสวรินทิรา สภากาชาดไทย</span><span lang="en">Srisavarindhira Thai Red Cross Institute of Nursing</span><small><span lang="th">หน่วยงานดำเนินการหลัก</span><span lang="en">Lead institution</span></small></figcaption></figure>
+          <figure><img src="img/logo-ku.png" alt="" onerror="this.remove()"><figcaption><span lang="th">มหาวิทยาลัยเกษตรศาสตร์</span><span lang="en">Kasetsart University</span></figcaption></figure>
+          <figure><img src="img/logo-sis.png" alt="" onerror="this.remove()"><figcaption><span lang="th">วิทยาลัยบูรณาการศาสตร์ มก.</span><span lang="en">School of Integrated Science, KU</span></figcaption></figure>
+          <figure><img src="img/logo-nmu.png" alt="" onerror="this.remove()"><figcaption><span lang="th">คณะพยาบาลศาสตร์เกื้อการุณย์ มหาวิทยาลัยนวมินทราธิราช</span><span lang="en">Kuakarun Faculty of Nursing, Navamindradhiraj University</span></figcaption></figure>
+          <figure><img src="img/logo-irides.png" alt="" onerror="this.remove()"><figcaption>IRIDeS, Tohoku University<small><span lang="th">เครือข่ายวิชาการต่างประเทศ</span><span lang="en">International academic partner</span></small></figcaption></figure>
+        </div>
+      </section>
+      <section>
+        <h4><span lang="th">ผู้ให้ทุน</span><span lang="en">Funder</span></h4>
+        <div class="logos">
+          <figure><img src="img/logo-nrct.png" alt="" onerror="this.remove()"><figcaption><span lang="th">สำนักงานการวิจัยแห่งชาติ (วช.)</span><span lang="en">National Research Council of Thailand (NRCT)</span></figcaption></figure>
+        </div>
+      </section>
+    </div>
+    <p class="project">
+      <span lang="th">ส่วนหนึ่งของโครงการวิจัย <b>การพัฒนาระบบประเมินความเสี่ยง เตือนภัย และตอบสนองต่อความร้อนโดยชุมชนมีส่วนร่วมเพื่อคุ้มครองสุขภาพกลุ่มเปราะบางในกรุงเทพมหานคร (HEAT-SAFE Bangkok)</b>
+        ทุนวิจัย “การปรับตัวต่อการผันแปรและการเปลี่ยนแปลงสภาพภูมิอากาศ” โครงการวิจัยเชิงกลยุทธ์ (Strategic Fund) ปีงบประมาณ 2570 สำนักงานการวิจัยแห่งชาติ (วช.) · แผนงานย่อย N33 (S2P16)</span>
+      <span lang="en">Part of the research project <b>Development and Evaluation of HEAT-SAFE Bangkok: A Community-Based Heat–Health Risk Assessment, Early Warning and Response System for Vulnerable Urban Populations</b>,
+        funded by the National Research Council of Thailand (NRCT) Strategic Fund, FY2027, grant “Adaptation to climate variability and change” · sub-programme N33 (S2P16)</span>
+    </p>
+    <p>
+      <span lang="th">ข้อมูลพยากรณ์และค่าตรวจวัดจากแพลตฟอร์ม <a href="https://navavit.github.io/burana/">BURANA</a> (ต้นทาง <a href="https://open-meteo.com/">Open-Meteo</a>, CC BY 4.0) · ขอบเขตเขตและแขวง: กรุงเทพมหานคร (BMA GIS) · พยากรณ์จากแบบจำลองคอมพิวเตอร์ ไม่ใช่ประกาศเตือนภัยทางการ</span>
+      <span lang="en">Forecasts and observations from the <a href="https://navavit.github.io/burana/">BURANA</a> platform (source <a href="https://open-meteo.com/">Open-Meteo</a>, CC BY 4.0) · district and sub-district boundaries: Bangkok Metropolitan Administration (BMA GIS) · computer-model forecasts, not official warnings</span>
+    </p>
   </footer>
   <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="app.js"></script>
