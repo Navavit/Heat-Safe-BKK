@@ -5,7 +5,7 @@
     burana.gsod_csv(48455, 2020)        # ค่ารายวันของสถานี-ปี ในรูปแบบไฟล์ GSOD ของ NCEI (°F)
     burana.synop_hourly(48455, t)       # synop รายชั่วโมงหลังเวลา t (เวลาไทย)
 
-API: https://navavit.github.io/burana/data/api/v1/ (ตั้ง BURANA_API เพื่อใช้ที่อื่น) — ชุดสถานี "bkk" ของ BURANA
+API: ตั้ง BURANA_API (URL) และ BURANA_TOKEN (token ที่ขอจาก https://navavit.github.io/burana/api.html) — ชุดสถานี "bkk" ของ BURANA
 """
 import os
 from functools import lru_cache
@@ -14,19 +14,20 @@ import numpy as np
 import pandas as pd
 import requests
 
-API = os.environ.get("BURANA_API", "https://navavit.github.io/burana/data/api/v1").rstrip("/")
+API = (os.environ.get("BURANA_API") or "https://navavit.github.io/burana/data/api/v1").rstrip("/")
+AUTH = {"Authorization": f"Bearer {t}"} if (t := os.environ.get("BURANA_TOKEN", "").strip()) else {}
 
 
 @lru_cache(maxsize=None)
 def _json(name):
-    r = requests.get(f"{API}/{name}", timeout=60)
+    r = requests.get(f"{API}/{name}", headers=AUTH, timeout=60)
     r.raise_for_status()
     return r.json()
 
 
 @lru_cache(maxsize=None)
 def _csv(url):
-    return pd.read_csv(url)
+    return pd.read_csv(url, storage_options=AUTH or None)
 
 
 def stations(stationset="bkk"):

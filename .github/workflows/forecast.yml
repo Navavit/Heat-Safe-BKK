@@ -20,6 +20,9 @@ jobs:
       - run: sudo apt-get install -y -qq fonts-thai-tlwg >/dev/null && pip install numpy pandas requests matplotlib
       - run: python -m heatsafe.forecast --selfcheck && python -m heatsafe.forecast archive site
         working-directory: app
+        env:   # API ของ BURANA: token (secret) + URL ของ gateway (variable) — ว่าง = ใช้ URL สาธารณะเดิม
+          BURANA_TOKEN: ${{ secrets.BURANA_TOKEN }}
+          HEATSAFE_API: ${{ vars.HEATSAFE_API }}
       - name: เก็บผลใน branch data
         working-directory: app/archive
         run: |
