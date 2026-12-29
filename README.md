@@ -8,17 +8,22 @@
 
 ```mermaid
 flowchart LR
-  B[(BURANA<br>ค่าตรวจวัดสถานี)] --> T[ทดสอบย้อนหลัง<br>ค่าปรับแก้]
-  O[แบบจำลองพยากรณ์<br>หลายโมเดล] --> F[ดัชนีความร้อน<br>รายแขวง]
+  B[(BURANA<br>แพลตฟอร์มข้อมูล)] -- "API พยากรณ์รายแขวง<br>ทุกแบบจำลอง" --> F[ปรับแก้ + ระดับเตือน<br>รายแขวง]
+  B -- "ค่าตรวจวัดสถานี (wxdb)" --> T[ทดสอบย้อนหลัง<br>ค่าปรับแก้]
   T --> F
   F --> D[รายเขต<br>= แขวงที่ร้อนที่สุด]
-  F --> W[หน้าเว็บ]
+  F --> W[หน้าเว็บ + ผลย้อนหลัง]
   D --> W
+  D --> I[ภาพสรุปรายวัน]
 ```
+
+แอปนี้ไม่ดึงข้อมูลจากแหล่งพยากรณ์โดยตรง: อ่านเฉพาะ API ของ BURANA
+(`https://navavit.github.io/burana/data/api/v1/points/bkk_subdistrict.json`) และฐานข้อมูล wxdb
 
 | ส่วน | ไฟล์ |
 |---|---|
-| พยากรณ์ทุก 3 ชม. (GitHub Actions → Pages) | `heatsafe/forecast.py`, `.github/workflows/forecast.yml` |
+| อ่าน API ของ BURANA ทุก 3 ชม. → ปรับแก้ ระดับเตือน (GitHub Actions → Pages) | `heatsafe/forecast.py`, `.github/workflows/forecast.yml` |
+| ภาพสรุปรายวัน 1080×1350 (`data/infographic.png`) | `heatsafe/infographic.py` |
 | จุดตัวแทน 180 แขวง / ขอบเขต | `resources/subdistricts.csv`, `web/*.geojson` (BMA GIS) |
 | ค่าปรับแก้ความเอนเอียงต่อโมเดลต่อระยะล่วงหน้า | `resources/heatsafe_calibration.json` |
 | ทดสอบย้อนหลังที่สถานีใน กทม. (สร้างค่าปรับแก้) | `analysis/heat_forecast_backtest.ipynb`, `analysis/heat_backtest/` |
@@ -39,4 +44,4 @@ python -m heatsafe.forecast --selfcheck
 python -m heatsafe.forecast archive site   # แล้วเปิด site/index.html ผ่าน http server
 ```
 
-ข้อมูลพยากรณ์: Open-Meteo (CC BY 4.0) · ขอบเขตเขตและแขวง: กรุงเทพมหานคร
+ข้อมูลพยากรณ์: BURANA ← Open-Meteo (CC BY 4.0) · ขอบเขตเขตและแขวง: กรุงเทพมหานคร

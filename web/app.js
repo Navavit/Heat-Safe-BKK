@@ -100,6 +100,7 @@ async function load(run) {
   }
   hs.run = run;
   hs.day = 0;
+  $("hs-info").hidden = !!run;                                     // ภาพสรุปเป็นของรอบล่าสุดเท่านั้น
   const u = new URL(location.href);
   if (run) u.searchParams.set("run", run); else u.searchParams.delete("run");
   history.replaceState(null, "", u);

@@ -65,3 +65,6 @@ td { text-align: center; border-radius: 4px; }
 .hs-run { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 6px 0; font-size: 14px; color: var(--ink-2); }
 .hs-run select { font: inherit; font-size: 14px; color: var(--ink); background: var(--surface); border: 1px solid var(--ring); border-radius: 8px; padding: 5px 8px; }
 .chip[disabled] { opacity: .4; cursor: not-allowed; }
+.hs-info { margin: 8px 0; border-radius: 12px; box-shadow: 0 0 0 1px var(--ring); background: var(--surface); padding: 10px 14px; }
+.hs-info summary { cursor: pointer; font-weight: 600; }
+.hs-info img { display: block; width: 100%; max-width: 540px; height: auto; margin: 10px 0 4px; border-radius: 8px; box-shadow: 0 0 0 1px var(--ring); }
