@@ -18,5 +18,3 @@ rasterio
 earthengine-api
 geemap
 thermofeel==2.3.0
-# ข้อมูลอากาศจากระบบกลาง BURANA (ตรึงเวอร์ชันด้วย tag เพื่อให้ทำซ้ำผลได้)
-wxdb[verify] @ git+https://github.com/Navavit/burana@wxdb-v1.1.0

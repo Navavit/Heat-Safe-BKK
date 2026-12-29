@@ -9,9 +9,10 @@
 - **เลิกใช้แผนที่ GeoLibre** — แทนด้วยแท็บ "แผนที่ความเสี่ยง" บนเว็บ HEAT-SAFE (https://navavit.github.io/Heat-Safe-BKK/?tab=risk) ในเว็บเดียวกับพยากรณ์ภัยความร้อน
 - NB08 เปลี่ยนเป็น `NB08_web_risk_map.ipynb`: ส่งออกชั้นเขต/แขวง จุด และราสเตอร์ GEE เป็นข้อมูลแบบมีเวอร์ชัน `app/web/risk/v1/` (manifest.json + geojson + png) ให้หน้าเว็บอ่าน ไม่ต้องใช้ token
 - สไลด์หน้าแผนที่ใช้ภาพและจำนวนชั้นจากแท็บใหม่
+- **อ่านข้อมูลของ BURANA ผ่าน API v1 เท่านั้น** (ไม่ต่อฐานข้อมูล wxdb โดยตรง): `src/heatsafe/burana.py` อ่าน `sites_tmd.json` และ `stations_bkk.json` (ค่าตรวจวัดรายชั่วโมง/รายวัน) · NB05 ต่อ ISD หลัง ส.ค. 2025 ด้วย synop จาก API (`synop_hourly`) · notebook ทดสอบย้อนหลังของแอปอ่านค่าตรวจวัดและ Previous Runs จาก API แทนการเรียก wxdb และ Open-Meteo เอง
 
 ### ลบ
-- `outputs/geolibre/*`, `outputs/figures/geolibre_map_preview.png`, แพ็กเกจ `geolibre`, ตัวแปร `GEOLIBRE_SHARE_TOKEN` และตัวเลือก `--no-publish` ของ `run_pipeline.py`
+- `outputs/geolibre/*`, `outputs/figures/geolibre_map_preview.png`, แพ็กเกจ `geolibre`, ตัวแปร `GEOLIBRE_SHARE_TOKEN` และตัวเลือก `--no-publish` ของ `run_pipeline.py` · แพ็กเกจ `wxdb` ออกจาก requirements
 
 ## [2.3.0] - 2026-10-26
 

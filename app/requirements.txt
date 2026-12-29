@@ -3,5 +3,4 @@ numpy
 pandas
 requests
 matplotlib   # ภาพสรุปรายวัน (ต้องมีฟอนต์ภาษาไทย เช่น fonts-thai-tlwg)
-# ทดสอบย้อนหลัง (analysis/heat_forecast_backtest.ipynb) — อ่านค่าตรวจวัดจาก BURANA
-# pip install "wxdb @ git+https://github.com/Navavit/burana@wxdb-v1.1.0" matplotlib pyarrow
+# ทดสอบย้อนหลัง (analysis/heat_forecast_backtest.ipynb) อ่านค่าตรวจวัดและพยากรณ์ย้อนหลังจาก API ของ BURANA — ใช้แพ็กเกจชุดเดียวกัน + pyarrow
