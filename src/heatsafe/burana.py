@@ -25,7 +25,8 @@ def _token():
     return t
 
 
-AUTH = {"Authorization": f"Bearer {t}"} if (t := _token()) else {}
+# User-Agent: Cloudflare ปฏิเสธ "Python-urllib" (error 1010) ซึ่ง pandas ใช้อ่าน URL
+AUTH = {"Authorization": f"Bearer {t}", "User-Agent": "heatsafe-bkk"} if (t := _token()) else {}
 
 
 @lru_cache(maxsize=None)
