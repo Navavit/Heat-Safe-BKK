@@ -72,6 +72,11 @@ def make(data, out, day=None, geo=ROOT / "web" / "district.geojson"):
 
     fig = plt.figure(figsize=(10.8, 13.5), dpi=100, facecolor=PAGE)
     # หัวเรื่อง
+    logo = ROOT / "web" / "img" / "heatsafe-256.png"
+    if logo.exists():                                        # โลโก้มุมขวาบน
+        ax_l = fig.add_axes([0.855, 0.873, 0.105, 0.084])         # สี่เหลี่ยมจัตุรัสบนภาพ 1080×1350
+        ax_l.imshow(plt.imread(logo))
+        ax_l.axis("off")
     fig.text(0.05, 0.955, "HEAT-SAFE Bangkok · พยากรณ์ภัยความร้อนรายวัน", fontsize=17, color=INK2, fontweight="bold", va="center")
     fig.text(0.05, 0.915, f"ภัยความร้อน กรุงเทพฯ {_thai_date(target)}", fontsize=27, color=INK, fontweight="bold", va="center")
     top = max((v for v in lv.values() if v is not None), default=0)
