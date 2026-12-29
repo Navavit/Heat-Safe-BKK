@@ -1,6 +1,6 @@
 // HEAT-SAFE Bangkok · พยากรณ์ภัยความร้อน ระดับเขต (50) / แขวง (180)
 // ข้อมูล: data/forecast.json (heatsafe/forecast.py) · ขอบเขต: district.geojson, subdistrict.geojson
-// เลือกระดับด้วยปุ่ม หรือ ?unit=subdistrict ใน URL · ภาษา ?lang=en
+// เลือกระดับด้วยปุ่ม หรือ ?unit=subdistrict ใน URL · ภาษา ?lang=en · แท็บแผนที่ความเสี่ยง ?tab=risk (risk.js)
 "use strict";
 
 const Q = new URLSearchParams(location.search);
@@ -10,7 +10,12 @@ const LOCALE = EN ? "en-GB" : "th-TH";
 const day0 = () => (hs.run ? T("วันออก", "issue day") : T("วันนี้", "today"));
 document.documentElement.lang = EN ? "en" : "th";
 for (const n of document.querySelectorAll("[data-en-aria-label]")) if (EN) n.setAttribute("aria-label", n.dataset.enAriaLabel);
-if (EN) document.getElementById("lang").setAttribute("href", "?lang=th");
+const TAB = Q.get("tab") === "risk" ? "risk" : "fc";
+{ const q = new URLSearchParams(location.search); q.set("lang", EN ? "th" : "en"); document.getElementById("lang").setAttribute("href", "?" + q); }
+document.getElementById("fc").hidden = TAB !== "fc";
+document.getElementById("risk").hidden = TAB !== "risk";
+document.getElementById("tab-" + TAB).setAttribute("aria-current", "page");
+if (EN) for (const a of document.querySelectorAll(".tab")) a.href += (a.href.includes("?") ? "&" : "?") + "lang=en";
 
 const $ = (id) => document.getElementById(id);
 function el(tag, attrs = {}, ...kids) {
@@ -258,4 +263,4 @@ function renderMethod() {
       el("li", {}, T("พยากรณ์นี้มาจากโมเดลคอมพิวเตอร์ ไม่ใช่ประกาศเตือนภัยทางการ", "This forecast comes from computer models and is not an official warning"))));
 }
 
-init();
+if (TAB === "fc") init(); else addEventListener("load", () => initRisk());

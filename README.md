@@ -12,17 +12,15 @@
 - **แหล่งข้อมูล:** ข้อมูลเปิดของไทย (กรมการปกครอง, data.bangkok.go.th, GIS ของ กทม., Air4Thai), สถานีตรวจอากาศใน กทม. และห่างเขตไม่เกิน 10 กม. (NOAA ISD รายชั่วโมง + GSOD รายวัน, METAR, เครือข่าย กทม./คพ.) รวมข้อมูลลม, Google Earth Engine (ดาวเทียม, ERA5, อาคาร)
 - **วิธีทำงาน:** ทุกขั้นตอนอยู่ใน Jupyter notebook — รันทั้งระบบตามลำดับด้วย `python run_pipeline.py` (ดู [ลำดับการทำงานของระบบ](#️-ลำดับการทำงานของระบบ-pipeline)) แต่ละ notebook เขียน summary ไว้ที่ `outputs/reports/nbXX_summary.md`
 
-## 🗺️ แผนที่ออนไลน์ (GeoLibre)
+## 🗺️ แผนที่ความเสี่ยง (บนเว็บ HEAT-SAFE)
 
-<!-- MAP_LINK_START -->
-**[เปิดแผนที่ HEAT-SAFE Bangkok Baseline](https://web.geolibre.app/?url=https://share.geolibre.app/navavit/heat-safe-bangkok-baseline.geolibre.json&layout=viewer)** · [หน้าโปรเจกต์บน share.geolibre.app](https://share.geolibre.app/navavit/heat-safe-bangkok-baseline)
+**[เปิดแผนที่ความเสี่ยง](https://navavit.github.io/Heat-Safe-BKK/?tab=risk)** — แท็บในเว็บเดียวกับพยากรณ์ภัยความร้อน
 
-[![แผนที่ HEAT-SAFE Bangkok Baseline บน GeoLibre](outputs/figures/geolibre_map_preview.png)](https://web.geolibre.app/?url=https://share.geolibre.app/navavit/heat-safe-bangkok-baseline.geolibre.json&layout=viewer)
+[![แผนที่ความเสี่ยงบนเว็บ HEAT-SAFE Bangkok](outputs/figures/web_risk_map_preview.png)](https://navavit.github.io/Heat-Safe-BKK/?tab=risk)
 
-- สิทธิ์: **unlisted** — เปิดได้เฉพาะผู้มีลิงก์ (ไม่แสดงในแกลเลอรีสาธารณะ) · ไม่มีข้อมูลรายบุคคล
-- 28 ชั้นข้อมูล: LST กลางวัน ฤดูร้อน 2022–2026 (Landsat 30 ม.), NDVI ฤดูร้อน 2022–2026 (Landsat 30 ม.), ผู้สูงอายุ 60+ ต่อพิกเซล 100 ม. (WorldPop 2020), LST กลางคืน ฤดูร้อน (MODIS 1 กม.), พื้นที่หน้าตัดรับลมฤดูร้อน λf (100 ม.; สูง = ระบายอากาศไม่ดี), สัดส่วนพื้นที่หลังคาอาคาร λp (Open Buildings 2023, 100 ม.), ความสูงอาคารเฉลี่ย (Open Buildings 2023, 100 ม.), HVI เบื้องต้น (ระดับเขต) ฯลฯ — เปิด/ปิดชั้นได้ที่แผง Layers
-- เวอร์ชัน 10 · อัปเดตล่าสุด 2026-10-14 11:25 น. · อัปเดต: รัน [NB08](notebooks/NB08_geolibre_online_map.ipynb) → อัปโหลดเป็นเวอร์ชันใหม่ **ลิงก์เดิม**
-<!-- MAP_LINK_END -->
+- ชั้นรายเขต/รายแขวง (HVI, ผู้สูงอายุ, ติดบ้าน+ติดเตียง, การเข้าถึงที่หลบร้อน, อสส., LST, การระบายอากาศ) · จุดที่หลบร้อน ศบส. รพ. ตู้น้ำ ชุมชน สถานีตรวจอากาศ · ภาพดาวเทียมจาก GEE
+- ค่ารวมและจุดสาธารณะเท่านั้น ไม่มีข้อมูลรายบุคคล · ข้อมูลเปิดแบบมีเวอร์ชันที่ [`app/web/risk/v1/manifest.json`](app/web/risk/v1/manifest.json)
+- อัปเดต: รัน [NB08](notebooks/NB08_web_risk_map.ipynb) แล้ว push — หน้าเว็บเผยแพร่ในรอบถัดไปของ workflow พยากรณ์
 
 ## 🔀 การไหลของข้อมูล
 
@@ -120,7 +118,7 @@ flowchart LR
 | 3 baseline | NB07 รวมเป็นตาราง baseline + HVI + ชุมชนผู้สมัคร | `baseline_district.*`, `hvi_*` | — |
 | targets | NB09 เทียบเขตเป้าหมายที่ทีมพิจารณากับ HVI/ตัวชี้วัด + ความละเอียดของข้อมูล + ชุมชน | `target_*.csv`, รูป `nb09_*` | — |
 | forecast | ดาวน์โหลดผลทดสอบพยากรณ์ย้อนหลังที่สถานีใน กทม. จาก BURANA (`analysis/heat_backtest`, ค่าปรับแก้) ให้สไลด์ | `data/burana/*` (ไม่ขึ้น GitHub) | อินเทอร์เน็ต |
-| 4 map | NB08 สร้างแผนที่ แล้วอัปโหลดเป็น**เวอร์ชันใหม่ลิงก์เดิม** | `outputs/geolibre/*`, ลิงก์ใน README | `GEOLIBRE_SHARE_TOKEN` |
+| 4 map | NB08 ส่งออกชั้นข้อมูลแผนที่ความเสี่ยงให้เว็บ HEAT-SAFE (API แบบมีเวอร์ชัน) | `app/web/risk/v1/*` | — |
 | 5 catalog | NB00 ทำ catalog + ตารางสรุป + ตารางใน README | `catalog/*` | — |
 | 6 slides | `outputs/slides/build_deck.js` อ่านรูป/ตาราง/catalog ล่าสุด → สไลด์ | `HEAT-SAFE_Bangkok_Baseline.pptx` | Node.js, ฟอนต์ TH Sarabun New |
 | 7 check | ลบ widget metadata, ตรวจว่าไม่มี GEE project id / token ในไฟล์ที่จะ commit | — | — |
@@ -207,7 +205,7 @@ flowchart LR
 | [NB06](notebooks/NB06_gee_heat_environment.ipynb) | GEE: LST Landsat/MODIS, NDVI, ERA5-Land HI (รวม 2026), Dynamic World, Open Buildings, WorldPop + **การระบายอากาศ**: ของเมือง (λp, λf, z0 จากอาคาร) และของบรรยากาศ (VI จาก ERA5 รายชั่วโมง) | `gee_*.csv`, `ventilation_*` |
 | [NB07](notebooks/NB07_district_baseline_hvi.ipynb) | ตาราง baseline ระดับเขต + พจนานุกรมข้อมูล + HVI เบื้องต้น + ชุมชนผู้สมัคร | `baseline_district.csv/.gpkg` |
 | [NB09](notebooks/NB09_target_districts.ipynb) | เปรียบเทียบ 12 เขตเป้าหมายที่ทีมพิจารณากับ HVI/ตัวชี้วัด · ความละเอียดของแหล่งข้อมูล · คะแนนชุมชนใน 12 เขต | `target_districts.csv`, `target_communities.csv` |
-| [NB08](notebooks/NB08_geolibre_online_map.ipynb) | แผนที่ออนไลน์ GeoLibre + แดชบอร์ด | `outputs/geolibre/*.geolibre.json` |
+| [NB08](notebooks/NB08_web_risk_map.ipynb) | ข้อมูลแท็บ "แผนที่ความเสี่ยง" บนเว็บ HEAT-SAFE (ชั้นเขต/แขวง จุด ราสเตอร์ + manifest) | `app/web/risk/v1/*` |
 
 ลำดับการรัน: NB01 → NB02 → NB03 → NB04 → NB05 → NB06 → NB07 → NB09 → ดึงผลทดสอบพยากรณ์จาก BURANA → NB08 → NB00 → สไลด์ (`run_pipeline.py` ทำให้ทั้งหมด)
 
@@ -224,7 +222,6 @@ cp .env.example .env                   # แล้วแก้ค่าใน .e
 | ตัวแปรใน `.env` | ใช้ใน | ได้จาก |
 |---|---|---|
 | `GEE_PROJECT` | NB06 | project ID ที่ลงทะเบียน Earth Engine — รัน `earthengine authenticate` ครั้งแรก |
-| `GEOLIBRE_SHARE_TOKEN` | NB08 | share.geolibre.app/settings → API tokens |
 
 `data/raw/` ไม่อยู่ใน git — notebook จะโหลดใหม่เองเมื่อรัน (ยกเว้น Air4Thai ที่ API เก็บย้อนหลังแค่ ~2 เดือน: ไฟล์สะสม `data/raw/stations/air4thai_hourly_accumulated.csv.gz` ควรสำรองไว้)
 
@@ -235,7 +232,7 @@ cp .env.example .env                   # แล้วแก้ค่าใน .e
 ├── src/heatsafe/     ตัวช่วยร่วม: io (CKAN/ArcGIS), names (ชื่อเขต→รหัส), viz (ฟอนต์ไทย/แผนที่), report (summary)
 ├── data/processed/   ตารางและชั้นข้อมูลที่ทำความสะอาดแล้ว — กุญแจร่วม dcode (เขต 4 หลัก) / scode (แขวง 6 หลัก)
 ├── catalog/          DATA_CATALOG.md, DATA_SUMMARY.md, data_catalog.xlsx
-├── outputs/          figures/ (+ panels/ แผนที่แยกช่อง), maps/, geolibre/, reports/, slides/ (build_deck.js + .pptx)
+├── outputs/          figures/ (+ panels/ แผนที่แยกช่อง), maps/, reports/, slides/ (build_deck.js + .pptx)
 ├── run_pipeline.py   รันทั้งระบบตามลำดับ + ออกเวอร์ชัน
 ├── VERSION           เลขเวอร์ชันปัจจุบัน
 └── CHANGELOG.md      การเปลี่ยนแปลงแต่ละเวอร์ชัน

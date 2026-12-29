@@ -1,0 +1,17 @@
+{
+"type": "FeatureCollection",
+"name": "st_long",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" } },
+"xy_coordinate_resolution": 1e-05,
+"features": [
+{ "type": "Feature", "properties": { "station_id": "ISD:48419", "network": "NOAA ISD (TMD synop)", "name_th": "ปทุมธานี สกษ.", "first": "2016-01-01", "last": "2025-08-25", "hs_years": 10.0, "tmax_mean": 37.1, "hi_max_mean": 44.4, "d_yellow": 21.8, "d_orange": 65.4, "d_red": 2.6 }, "geometry": { "type": "Point", "coordinates": [ 100.617, 14.1 ] } },
+{ "type": "Feature", "properties": { "station_id": "ISD:48429", "network": "NOAA ISD (TMD synop)", "name_th": "สนามบินสุวรรณภูมิ", "first": "2016-01-01", "last": "2025-08-25", "hs_years": 10.0, "tmax_mean": 34.5, "hi_max_mean": 40.1, "d_yellow": 62.9, "d_orange": 25.7, "d_red": 0.0 }, "geometry": { "type": "Point", "coordinates": [ 100.767, 13.683 ] } },
+{ "type": "Feature", "properties": { "station_id": "ISD:48453", "network": "NOAA ISD (TMD synop)", "name_th": "กรุงเทพฯ บางนา สกษ.", "first": "2016-01-01", "last": "2025-08-25", "hs_years": 10.0, "tmax_mean": 35.1, "hi_max_mean": 42.3, "d_yellow": 39.6, "d_orange": 50.0, "d_red": 0.1 }, "geometry": { "type": "Point", "coordinates": [ 100.617, 13.667 ] } },
+{ "type": "Feature", "properties": { "station_id": "ISD:48454", "network": "NOAA ISD (TMD synop)", "name_th": "กรุงเทพฯ ท่าเรือคลองเตย", "first": "2016-01-01", "last": "2025-08-24", "hs_years": null, "tmax_mean": null, "hi_max_mean": null, "d_yellow": null, "d_orange": null, "d_red": null }, "geometry": { "type": "Point", "coordinates": [ 100.567, 13.7 ] } },
+{ "type": "Feature", "properties": { "station_id": "ISD:48455", "network": "NOAA ISD (TMD synop)", "name_th": "กรุงเทพมหานคร", "first": "2016-01-01", "last": "2025-08-25", "hs_years": 10.0, "tmax_mean": 35.4, "hi_max_mean": 42.5, "d_yellow": 38.4, "d_orange": 51.5, "d_red": 0.3 }, "geometry": { "type": "Point", "coordinates": [ 100.567, 13.733 ] } },
+{ "type": "Feature", "properties": { "station_id": "ISD:48456", "network": "NOAA ISD (TMD synop)", "name_th": "สนามบินดอนเมือง", "first": "2016-01-01", "last": "2025-08-25", "hs_years": 10.0, "tmax_mean": 35.4, "hi_max_mean": 41.4, "d_yellow": 52.4, "d_orange": 37.5, "d_red": 0.0 }, "geometry": { "type": "Point", "coordinates": [ 100.607, 13.913 ] } },
+{ "type": "Feature", "properties": { "station_id": "ISD:48459", "network": "NOAA ISD (TMD synop)", "name_th": "ISD 48459 (ชลบุรี/สุวรรณภูมิ ปนกัน)", "first": null, "last": null, "hs_years": null, "tmax_mean": null, "hi_max_mean": null, "d_yellow": null, "d_orange": null, "d_red": null }, "geometry": { "type": "Point", "coordinates": [ 100.748, 13.681 ] } },
+{ "type": "Feature", "properties": { "station_id": "METAR:VTBD", "network": "METAR (IEM)", "name_th": "สนามบินดอนเมือง (METAR)", "first": "2016-01-01", "last": "2026-10-26", "hs_years": 11.0, "tmax_mean": 35.4, "hi_max_mean": 42.2, "d_yellow": 42.2, "d_orange": 48.6, "d_red": 0.0 }, "geometry": { "type": "Point", "coordinates": [ 100.605, 13.9192 ] } },
+{ "type": "Feature", "properties": { "station_id": "METAR:VTBS", "network": "METAR (IEM)", "name_th": "สนามบินสุวรรณภูมิ (METAR)", "first": "2016-01-01", "last": "2026-10-26", "hs_years": 11.0, "tmax_mean": 34.5, "hi_max_mean": 40.1, "d_yellow": 72.5, "d_orange": 17.6, "d_red": 0.0 }, "geometry": { "type": "Point", "coordinates": [ 100.7501, 13.69 ] } }
+]
+}

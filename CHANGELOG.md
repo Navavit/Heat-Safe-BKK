@@ -3,6 +3,16 @@
 เลขเวอร์ชัน X.Y.Z · X = เปลี่ยนกรอบหรือเพิ่มมิติการวิเคราะห์ · Y = เพิ่มชุดข้อมูล/ตัวชี้วัด/ผลลัพธ์ · Z = อัปเดตข้อมูลตามรอบหรือแก้ไขเล็กน้อย
 ออกเวอร์ชันด้วย `python run_pipeline.py --version X.Y.Z` (ใช้หัวข้อของเวอร์ชันนั้นในไฟล์นี้เป็น release notes)
 
+## [Unreleased]
+
+### เปลี่ยน
+- **เลิกใช้แผนที่ GeoLibre** — แทนด้วยแท็บ "แผนที่ความเสี่ยง" บนเว็บ HEAT-SAFE (https://navavit.github.io/Heat-Safe-BKK/?tab=risk) ในเว็บเดียวกับพยากรณ์ภัยความร้อน
+- NB08 เปลี่ยนเป็น `NB08_web_risk_map.ipynb`: ส่งออกชั้นเขต/แขวง จุด และราสเตอร์ GEE เป็นข้อมูลแบบมีเวอร์ชัน `app/web/risk/v1/` (manifest.json + geojson + png) ให้หน้าเว็บอ่าน ไม่ต้องใช้ token
+- สไลด์หน้าแผนที่ใช้ภาพและจำนวนชั้นจากแท็บใหม่
+
+### ลบ
+- `outputs/geolibre/*`, `outputs/figures/geolibre_map_preview.png`, แพ็กเกจ `geolibre`, ตัวแปร `GEOLIBRE_SHARE_TOKEN` และตัวเลือก `--no-publish` ของ `run_pipeline.py`
+
 ## [2.3.0] - 2026-10-26
 
 ### เปลี่ยน

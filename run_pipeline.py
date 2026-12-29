@@ -8,7 +8,7 @@
   3 baseline  NB07       ตาราง baseline 50 เขต + HVI + ชุมชนผู้สมัคร
     targets   NB09       เทียบเขตเป้าหมายที่ทีมพิจารณากับ HVI/ตัวชี้วัด + ความละเอียดของข้อมูล + ชุมชน
     forecast  (แอป)      คัดลอกผลทดสอบพยากรณ์ย้อนหลังที่สถานีใน กทม. จาก app/analysis/heat_backtest → data/burana/
-  4 map       NB08       แผนที่ GeoLibre → อัปโหลดเป็นเวอร์ชันใหม่ (ลิงก์เดิม) + ลิงก์ใน README
+  4 map       NB08       ชั้นข้อมูลแท็บ "แผนที่ความเสี่ยง" ของเว็บ HEAT-SAFE → app/web/risk/v1/
   5 catalog   NB00       catalog แหล่งข้อมูล ตารางสรุป Excel และตารางใน README
   6 slides    build_deck.js  สไลด์ .pptx (อ่านรูป/ตาราง/catalog ล่าสุด)
   7 check     ลบ widget metadata, ตรวจไม่ให้มี GEE project id / token หลุด
@@ -19,7 +19,6 @@
   python run_pipeline.py --version 2.1.0         # รันทุกขั้น แล้วออกเวอร์ชัน v2.1.0 (ต้องเขียน CHANGELOG ก่อน)
   python run_pipeline.py --from baseline         # เริ่มที่ NB07 (ข้อมูลต้นทางไม่เปลี่ยน)
   python run_pipeline.py --only slides           # สร้างสไลด์อย่างเดียว
-  python run_pipeline.py --no-publish            # ไม่อัปโหลดแผนที่ขึ้น share.geolibre.app
 """
 import argparse
 import csv
@@ -46,7 +45,7 @@ STAGES = [
     ("baseline", "ตาราง baseline + HVI", ["NB07"]),
     ("targets", "เปรียบเทียบเขตเป้าหมาย", ["NB09"]),
     ("forecast", "ผลทดสอบพยากรณ์ย้อนหลังจาก app/", []),
-    ("map", "แผนที่ GeoLibre", ["NB08"]),
+    ("map", "แผนที่ความเสี่ยงบนเว็บ", ["NB08"]),
     ("catalog", "catalog + README", ["NB00"]),
     ("slides", "สไลด์ .pptx", []),
     ("check", "ตรวจความเรียบร้อย/ความลับ", []),
@@ -172,7 +171,6 @@ def main():
     ap.add_argument("--version", help="ออกเวอร์ชันใหม่ เช่น 2.1.0 (ต้องมีหัวข้อ ## [2.1.0] ใน CHANGELOG.md)")
     ap.add_argument("--from", dest="start", choices=NAMES, default="collect", help="เริ่มที่ขั้นนี้")
     ap.add_argument("--only", choices=NAMES, help="รันขั้นเดียว")
-    ap.add_argument("--no-publish", action="store_true", help="NB08 ไม่อัปโหลดแผนที่ขึ้น share.geolibre.app")
     ap.add_argument("--no-push", action="store_true", help="release: commit + tag ในเครื่อง ไม่ push")
     ap.add_argument("--no-gh-release", action="store_true", help="release: ไม่สร้าง GitHub release")
     ap.add_argument("--timeout", type=int, default=7200, help="วินาทีต่อ notebook")
@@ -196,7 +194,6 @@ def main():
                      "[CHANGELOG.md](CHANGELOG.md)\n<!-- VERSION_END -->", txt, flags=re.S)
         readme.write_text(txt, encoding="utf-8")
     version = (ROOT / "VERSION").read_text().strip()
-    os.environ["HEATSAFE_PUBLISH"] = "0" if a.no_publish else "1"
 
     todo = [a.only] if a.only else NAMES[NAMES.index(a.start):]
     if not a.version and "release" in todo and not a.only:

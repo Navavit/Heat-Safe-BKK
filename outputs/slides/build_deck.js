@@ -12,7 +12,7 @@ const BURANA = path.join(ROOT, "data/burana");                 // ผลจา�
 const VERSION = fs.readFileSync(path.join(ROOT, "VERSION"), "utf8").trim();
 const BUILD_DATE = new Date().toLocaleDateString("th-TH", { day: "numeric", month: "long", year: "numeric" });
 const OUT = process.argv[2] || path.join(__dirname, "HEAT-SAFE_Bangkok_Baseline.pptx");
-const MAP_URL = "https://web.geolibre.app/?url=https://share.geolibre.app/navavit/heat-safe-bangkok-baseline.geolibre.json&layout=viewer";
+const MAP_URL = "https://navavit.github.io/Heat-Safe-BKK/?tab=risk";
 const REPO_URL = "https://github.com/Navavit/Heat-Safe-BKK";
 const CATALOG = path.join(ROOT, "catalog/data_catalog.csv");
 const GEE_CAT = "https://developers.google.com/earth-engine/datasets/catalog/";
@@ -40,13 +40,11 @@ function srcUrl(ref) {
   if (/^[A-Za-z]+\/[\w/|.-]+$/.test(ref)) return GEE_CAT + ref.replace(/\|[\w.-]+/g, "").replace(/\//g, "_");
   return "";
 }
-const SHARE = JSON.parse(require("fs").readFileSync(path.join(FIG, "../geolibre/share_links.json"), "utf8"));
-const MAP_VER = SHARE.versionCount;
-const MAP_DATE = new Date(SHARE.updatedAt).toLocaleDateString("th-TH", { day: "numeric", month: "short", year: "numeric" });
 const CAT_ALL = readCsv(CATALOG);
 const catN = (pre) => CAT_ALL.filter((r) => r.status.startsWith(pre)).length;
-const GL = JSON.parse(fs.readFileSync(path.join(ROOT, "outputs/geolibre/heatsafe-bangkok-baseline.geolibre.json"), "utf8"));
-const GL_LAYERS = GL.layers.length, GL_RASTERS = GL.layers.filter((l) => l.type === "image").length;
+const RISK = JSON.parse(fs.readFileSync(path.join(ROOT, "app/web/risk/v1/manifest.json"), "utf8"));   // ข้อมูลแท็บแผนที่ความเสี่ยง (NB08)
+const GL_LAYERS = RISK.layers.length, GL_RASTERS = RISK.layers.filter((l) => l.type === "raster").length;
+const MAP_DATE = new Date(RISK.generated.slice(0, 10)).toLocaleDateString("th-TH", { day: "numeric", month: "short", year: "numeric" });
 const USED = readCsv(CATALOG).filter((r) => r.status.startsWith("✅"));
 
 const THEME = {
@@ -346,7 +344,7 @@ flowRows.forEach((r, i) => {
   seg(colNb.x + colNb.w, cy, busX, cy);
 });
 seg(busX, row0 + rh / 2, busX, row0 + 5 * rstep + rh / 2);
-const mg = [["NB07 Baseline + HVI", "ดัชนี 3 มิติ · ชุมชนผู้สมัคร", 2.0], ["NB08 แผนที่ GeoLibre", `${GL_LAYERS} ชั้น + legend`, 3.4], ["NB00 Catalog + ตารางสรุป", `${CAT_ALL.length} แหล่ง · อัปเดต README`, 4.8]];
+const mg = [["NB07 Baseline + HVI", "ดัชนี 3 มิติ · ชุมชนผู้สมัคร", 2.0], ["NB08 แผนที่ความเสี่ยงบนเว็บ", `${GL_LAYERS} ชั้น + legend`, 3.4], ["NB00 Catalog + ตารางสรุป", `${CAT_ALL.length} แหล่ง · อัปเดต README`, 4.8]];
 const outs = ["ตาราง baseline 50 เขต\nHVI · ชุมชนผู้สมัคร", "แผนที่ออนไลน์ (unlisted)\nลิงก์เดิม อัปเดตเป็นเวอร์ชัน", "Catalog + ตารางสรุป\nบน GitHub และ Excel"];
 mg.forEach((m, i) => {
   const y = m[2], cy = y + 0.36;
@@ -801,25 +799,25 @@ s.addTable([ch.map((t) => ({ text: t, options: { bold: true, color: HEX.lt1, fil
 source(s, "ที่มา: NB07 (candidate_communities.csv — 50 ชุมชน) · คะแนนชุมชน: วิธีคำนวณ ④ · รายชื่อตั้งต้นสำหรับลงพื้นที่ ไม่ใช่การคัดเลือกขั้นสุดท้าย");
 s.addNotes("ใช้เป็นรายชื่อตั้งต้นสำหรับหารือกับสำนักงานเขตและ ศบส. เกณฑ์ในข้อเสนอยังต้องดู ความพร้อมของภาคี ขอบเขตชุมชนชัดเจน และไม่มีโครงการคล้ายกัน");
 
-s = content("แผนที่ออนไลน์ (GeoLibre)", "การปรับตัวและ HVI");
-fitImage(s, path.join(FIG, "geolibre_map_preview.png"), 1.667, M, 1.3, 7.9, 4.75, "ภาพหน้าจอแผนที่ออนไลน์ HEAT-SAFE Bangkok บน GeoLibre พร้อมคำอธิบายสัญลักษณ์");
+s = content("แผนที่ความเสี่ยงบนเว็บ HEAT-SAFE", "การปรับตัวและ HVI");
+fitImage(s, path.join(FIG, "web_risk_map_preview.png"), 1200 / 860, M, 1.3, 7.9, 4.75, "ภาพหน้าจอแท็บแผนที่ความเสี่ยงบนเว็บ HEAT-SAFE Bangkok พร้อมคำอธิบายสัญลักษณ์");
 s.addText([
   { text: `${GL_LAYERS} ชั้นข้อมูล`, options: { bold: true, color: C.text1, breakLine: true } },
   { text: "HVI, ผู้สูงอายุ (เขต/แขวง), ติดบ้าน/ติดเตียง, การเข้าถึงที่หลบร้อน, อสส., ที่หลบร้อน, ศบส., รพ., ชุมชน", options: { color: C.text2, breakLine: true } },
   { text: " ", options: { breakLine: true } },
   { text: `สถานี ${ST_TOTAL} แห่ง ตามเกณฑ์ กทม.`, options: { bold: true, color: C.text1, breakLine: true } },
-  { text: "คลิกสถานีเพื่อดูจำนวนวันระดับเหลือง/ส้ม/แดงต่อฤดูร้อน และระดับของวันล่าสุด", options: { color: C.text2, breakLine: true } },
+  { text: "คลิกสถานีเพื่อดูจำนวนวันระดับเหลือง/ส้ม/แดงต่อฤดูร้อน", options: { color: C.text2, breakLine: true } },
   { text: " ", options: { breakLine: true } },
   { text: `ราสเตอร์จาก GEE ${GL_RASTERS} ชั้น`, options: { bold: true, color: C.text1, breakLine: true } },
-  { text: "LST กลางวัน/คืน, NDVI, ผู้สูงอายุ 100 ม., พื้นที่หน้าตัดรับลม — legend เปลี่ยนตามชั้นที่เปิด", options: { color: C.text2, breakLine: true } },
+  { text: "LST กลางวัน/คืน, NDVI, ผู้สูงอายุ 100 ม., พื้นที่หน้าตัดรับลม — legend และตารางเปลี่ยนตามชั้นที่เลือก", options: { color: C.text2, breakLine: true } },
   { text: " ", options: { breakLine: true } },
-  { text: "สิทธิ์: unlisted", options: { bold: true, color: C.text1, breakLine: true } },
-  { text: "เปิดได้เฉพาะผู้มีลิงก์ · ไม่มีข้อมูลรายบุคคล", options: { color: C.text2, breakLine: true } },
+  { text: "เปิดสาธารณะ", options: { bold: true, color: C.text1, breakLine: true } },
+  { text: "ค่ารวมรายเขต/แขวงและจุดสาธารณะ · ไม่มีข้อมูลรายบุคคล", options: { color: C.text2, breakLine: true } },
   { text: " ", options: { breakLine: true } },
-  { text: "เปิดแผนที่", options: { bold: true, color: C.accent2, hyperlink: { url: MAP_URL, tooltip: "เปิดแผนที่บน GeoLibre" } } },
+  { text: "เปิดแผนที่", options: { bold: true, color: C.accent2, hyperlink: { url: MAP_URL, tooltip: "เปิดแท็บแผนที่ความเสี่ยง" } } },
 ], { x: 8.8, y: 1.35, w: W - M - 8.8, h: 4.9, fontSize: 14, margin: 0, isTextBox: true, valign: "top", objectName: name("mapinfo") });
-source(s, `เวอร์ชัน ${MAP_VER} (${MAP_DATE}) · อัปเดตโดยรัน NB08 → อัปโหลดเป็นเวอร์ชันใหม่ ลิงก์เดิม`);
-s.addNotes("แผนที่ออนไลน์สำหรับทีมวิจัย สำนักอนามัย สำนักงานเขต และ อสส. เปิดผ่านเว็บได้ทันที ราสเตอร์ฝังในไฟล์จึงไม่หมดอายุ");
+source(s, `ข้อมูล ${MAP_DATE} · อัปเดตโดยรัน NB08 → ${MAP_URL}`);
+s.addNotes("แผนที่ความเสี่ยงอยู่ในเว็บเดียวกับพยากรณ์ภัยความร้อน สำหรับทีมวิจัย สำนักอนามัย สำนักงานเขต และ อสส. — ข้อมูลเปิดแบบมีเวอร์ชันที่ risk/v1/manifest.json");
 
 // =====================================================================
 // TARGET DISTRICTS (NB09) + FORECAST BACK TEST (BURANA) — ตัวเลขอ่านจากไฟล์

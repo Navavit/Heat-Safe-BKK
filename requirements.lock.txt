@@ -43,7 +43,6 @@ fqdn==1.6.0
 future==1.0.0
 geemap==0.37.2
 geocoder==1.38.1
-geolibre==3.3.0
 geopandas==1.2.0
 google-api-core==2.42.0
 google-api-python-client==2.201.0

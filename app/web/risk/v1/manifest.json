@@ -1,0 +1,958 @@
+{
+ "api": "heatsafe-risk",
+ "version": 1,
+ "generated": "2026-12-29 20:33",
+ "baseline": "2.2.1",
+ "note": "HVI เป็นฉบับร่างเพื่อการหารือ · ค่ารวมระดับเขต/แขวงและจุดสาธารณะเท่านั้น ไม่มีข้อมูลรายบุคคล",
+ "sources": "กรมการปกครอง; data.bangkok.go.th; cpudgiportal.bangkok.go.th; NOAA ISD; Iowa Mesonet (METAR); Air4Thai; Google Earth Engine",
+ "layers": [
+  {
+   "key": "hvi",
+   "type": "area",
+   "unit": "district",
+   "file": "area/district.geojson",
+   "column": "hvi",
+   "name": "ดัชนีความเปราะบางต่อความร้อน (HVI)",
+   "note": "ร่างเพื่อการหารือ · สูง = เปราะบางมาก",
+   "u": "",
+   "d": 2,
+   "breaks": [
+    0.51,
+    0.54,
+    0.56,
+    0.59
+   ],
+   "colors": [
+    "#dadaeb",
+    "#b0afd4",
+    "#8683bd",
+    "#65489f",
+    "#470f84"
+   ]
+  },
+  {
+   "key": "pct60",
+   "type": "area",
+   "unit": "district",
+   "file": "area/district.geojson",
+   "column": "pct_age60p",
+   "name": "% ผู้สูงอายุ 60+ (เขต)",
+   "note": "ทะเบียนราษฎร์",
+   "u": "%",
+   "d": 1,
+   "breaks": [
+    22.51,
+    25.1,
+    27.48,
+    30.46
+   ],
+   "colors": [
+    "#fcbba1",
+    "#fc8262",
+    "#f14432",
+    "#c3161b",
+    "#7e0610"
+   ]
+  },
+  {
+   "key": "pct60_sub",
+   "type": "area",
+   "unit": "subdistrict",
+   "file": "area/subdistrict.geojson",
+   "column": "pct_age60p",
+   "name": "% ผู้สูงอายุ 60+ (แขวง, 2568)",
+   "note": "ทะเบียนราษฎร์",
+   "u": "%",
+   "d": 1,
+   "breaks": [
+    21.5,
+    25.57,
+    29.13,
+    32.3
+   ],
+   "colors": [
+    "#fcbba1",
+    "#fc8262",
+    "#f14432",
+    "#c3161b",
+    "#7e0610"
+   ]
+  },
+  {
+   "key": "chg60",
+   "type": "area",
+   "unit": "district",
+   "file": "area/district.geojson",
+   "column": "chg_pct_age60p_10y",
+   "name": "สัดส่วน 60+ เพิ่มขึ้นใน 10 ปี",
+   "note": "",
+   "u": "จุด %",
+   "d": 1,
+   "breaks": [
+    7.22,
+    7.85,
+    8.4,
+    9.17
+   ],
+   "colors": [
+    "#fdd0a2",
+    "#fda159",
+    "#f3701b",
+    "#ce4401",
+    "#8e2d04"
+   ]
+  },
+  {
+   "key": "bb",
+   "type": "area",
+   "unit": "district",
+   "file": "area/district.geojson",
+   "column": "homebound_bedbound_per1k_60p",
+   "name": "ติดบ้าน+ติดเตียง ต่อผู้สูงอายุ 1,000 คน",
+   "note": "ค่ารวมรายเขตจาก กทม.",
+   "u": "",
+   "d": 1,
+   "breaks": [
+    5.05,
+    6.1,
+    7.72,
+    9.04
+   ],
+   "colors": [
+    "#fdd0a2",
+    "#fda159",
+    "#f3701b",
+    "#ce4401",
+    "#8e2d04"
+   ]
+  },
+  {
+   "key": "cool_acc",
+   "type": "area",
+   "unit": "district",
+   "file": "area/district.geojson",
+   "column": "pct_comm_cool_500m",
+   "name": "% ชุมชนมีพื้นที่หลบร้อน ≤ 500 ม.",
+   "note": "สูง = เข้าถึงได้ดี",
+   "u": "%",
+   "d": 0,
+   "breaks": [
+    19.78,
+    27.17,
+    41.45,
+    69.16
+   ],
+   "colors": [
+    "#c6dbef",
+    "#8abfdd",
+    "#4a98c9",
+    "#1c6ab0",
+    "#083c7d"
+   ]
+  },
+  {
+   "key": "vhv",
+   "type": "area",
+   "unit": "district",
+   "file": "area/district.geojson",
+   "column": "vhv_per1k_60p",
+   "name": "อสส. ต่อผู้สูงอายุ 1,000 คน",
+   "note": "สูง = กำลังคนมาก",
+   "u": "",
+   "d": 1,
+   "breaks": [
+    7.14,
+    7.75,
+    9.77,
+    12.44
+   ],
+   "colors": [
+    "#c7e9c0",
+    "#90d18d",
+    "#4bb062",
+    "#1c8540",
+    "#005321"
+   ]
+  },
+  {
+   "key": "lst_d",
+   "type": "area",
+   "unit": "district",
+   "file": "area/district.geojson",
+   "column": "lst_recent",
+   "name": "LST กลางวัน ฤดูร้อน (เฉลี่ยรายเขต)",
+   "note": "Landsat",
+   "u": "°C",
+   "d": 1,
+   "breaks": [
+    42.82,
+    43.27,
+    43.86,
+    44.53
+   ],
+   "colors": [
+    "#fed976",
+    "#fea446",
+    "#fc5b2e",
+    "#db141e",
+    "#970026"
+   ]
+  },
+  {
+   "key": "night_d",
+   "type": "area",
+   "unit": "district",
+   "file": "area/district.geojson",
+   "column": "modis_night",
+   "name": "LST กลางคืน ฤดูร้อน (เฉลี่ยรายเขต)",
+   "note": "MODIS",
+   "u": "°C",
+   "d": 1,
+   "breaks": [
+    25.69,
+    25.9,
+    26.03,
+    26.23
+   ],
+   "colors": [
+    "#d4b9da",
+    "#d282be",
+    "#e53592",
+    "#c30e52",
+    "#79002d"
+   ]
+  },
+  {
+   "key": "vent",
+   "type": "area",
+   "unit": "district",
+   "file": "area/district.geojson",
+   "column": "lf_hot",
+   "name": "การระบายอากาศ: λf ฤดูร้อน",
+   "note": "สูง = ลมผ่านยาก",
+   "u": "",
+   "d": 3,
+   "breaks": [
+    0.09,
+    0.13,
+    0.16,
+    0.2
+   ],
+   "colors": [
+    "#fdd49e",
+    "#fda973",
+    "#f26d4b",
+    "#cf2618",
+    "#930000"
+   ]
+  },
+  {
+   "key": "cool_room",
+   "type": "points",
+   "file": "points/cool_room.geojson",
+   "title": "name",
+   "name": "ห้องหลบร้อน 2569",
+   "color": "#2166ac",
+   "r": 5,
+   "on": true,
+   "n": 313
+  },
+  {
+   "key": "cool_point",
+   "type": "points",
+   "file": "points/cool_point.geojson",
+   "title": "name",
+   "name": "จุดหลบร้อน 2569",
+   "color": "#74add1",
+   "r": 4,
+   "on": false,
+   "n": 279
+  },
+  {
+   "key": "phc",
+   "type": "points",
+   "file": "points/phc.geojson",
+   "title": "name",
+   "name": "ศูนย์บริการสาธารณสุข (ศบส.)",
+   "color": "#1b7837",
+   "r": 6,
+   "on": true,
+   "n": 69
+  },
+  {
+   "key": "hosp",
+   "type": "points",
+   "file": "points/hosp.geojson",
+   "title": "name",
+   "name": "โรงพยาบาล",
+   "color": "#8073ac",
+   "r": 5,
+   "on": false,
+   "n": 136
+  },
+  {
+   "key": "water",
+   "type": "points",
+   "file": "points/water.geojson",
+   "title": "name",
+   "name": "ตู้น้ำดื่มฟรี",
+   "color": "#41b6c4",
+   "r": 3,
+   "on": false,
+   "n": 207
+  },
+  {
+   "key": "slum",
+   "type": "points",
+   "file": "points/slum.geojson",
+   "title": "comm_name",
+   "name": "ชุมชนแออัด",
+   "color": "#b2182b",
+   "r": 3,
+   "on": false,
+   "n": 639
+  },
+  {
+   "key": "comm",
+   "type": "points",
+   "file": "points/comm.geojson",
+   "title": "comm_name",
+   "name": "ชุมชนอื่น ๆ",
+   "color": "#737373",
+   "r": 2.5,
+   "on": false,
+   "n": 1377
+  },
+  {
+   "key": "cand",
+   "type": "points",
+   "file": "points/cand.geojson",
+   "title": "comm_name",
+   "name": "ชุมชนผู้สมัคร (ร่าง)",
+   "color": "#e7298a",
+   "r": 7,
+   "on": false,
+   "n": 50
+  },
+  {
+   "key": "st_long",
+   "type": "points",
+   "file": "points/st_long.geojson",
+   "title": "name_th",
+   "name": "สถานีอุตุฯ หลัก (TMD synop / METAR)",
+   "color": "#d7301f",
+   "r": 7,
+   "on": true,
+   "n": 9
+  },
+  {
+   "key": "st_dense",
+   "type": "points",
+   "file": "points/st_dense.geojson",
+   "title": "name_th",
+   "name": "สถานีคุณภาพอากาศ+อุณหภูมิ (กทม./คพ.)",
+   "color": "#fdae61",
+   "r": 5,
+   "on": false,
+   "n": 67
+  },
+  {
+   "key": "lst",
+   "type": "raster",
+   "file": "raster/lst.png",
+   "name": "LST กลางวัน ฤดูร้อน 2022–2026 (Landsat 30 ม.)",
+   "u": "°C",
+   "bounds": [
+    [
+     13.468576,
+     100.306346
+    ],
+    [
+     13.977517,
+     100.961218
+    ]
+   ],
+   "breaks": [
+    36,
+    38,
+    40,
+    42,
+    44,
+    46,
+    48
+   ],
+   "colors": [
+    "#fed976",
+    "#feba55",
+    "#fd9c42",
+    "#fd7435",
+    "#f74327",
+    "#e2191c",
+    "#c40524",
+    "#970026"
+   ],
+   "source": "lst_hotseason_2022_2026_x100.tif"
+  },
+  {
+   "key": "night",
+   "type": "raster",
+   "file": "raster/night.png",
+   "name": "LST กลางคืน ฤดูร้อน (MODIS 1 กม.)",
+   "u": "°C",
+   "bounds": [
+    [
+     13.457271,
+     100.302612
+    ],
+    [
+     13.980881,
+     100.962874
+    ]
+   ],
+   "breaks": [
+    24,
+    25,
+    26,
+    27,
+    28
+   ],
+   "colors": [
+    "#d4b9da",
+    "#cb8fc5",
+    "#e157a7",
+    "#de2177",
+    "#b3094d",
+    "#79002d"
+   ],
+   "source": "modis_night_2026_x100.tif"
+  },
+  {
+   "key": "ndvi",
+   "type": "raster",
+   "file": "raster/ndvi.png",
+   "name": "ความเขียว NDVI ฤดูร้อน (Landsat 30 ม.)",
+   "u": "",
+   "bounds": [
+    [
+     13.468576,
+     100.306346
+    ],
+    [
+     13.977517,
+     100.961218
+    ]
+   ],
+   "breaks": [
+    0.1,
+    0.2,
+    0.3,
+    0.4,
+    0.5,
+    0.6
+   ],
+   "colors": [
+    "#d9f0a3",
+    "#b1df90",
+    "#7fc97c",
+    "#4cb063",
+    "#2b8e4a",
+    "#0b713b",
+    "#00522e"
+   ],
+   "source": "ndvi_hotseason_2022_2026_x1000.tif"
+  },
+  {
+   "key": "pop60",
+   "type": "raster",
+   "file": "raster/pop60.png",
+   "name": "ผู้สูงอายุ 60+ ต่อพิกเซล 100 ม. (WorldPop 2020)",
+   "u": "คน",
+   "bounds": [
+    [
+     13.468512,
+     100.306346
+    ],
+    [
+     13.978149,
+     100.962117
+    ]
+   ],
+   "breaks": [
+    2,
+    5,
+    10,
+    20,
+    40,
+    80
+   ],
+   "colors": [
+    "#dadaeb",
+    "#bebfdd",
+    "#a29fcb",
+    "#8683bd",
+    "#705ca9",
+    "#5b3495",
+    "#470f84"
+   ],
+   "source": "worldpop2020_pop60.tif"
+  },
+  {
+   "key": "frontal",
+   "type": "raster",
+   "file": "raster/frontal.png",
+   "name": "พื้นที่หน้าตัดรับลม λf ฤดูร้อน (100 ม.; สูง = ลมผ่านยาก)",
+   "u": "",
+   "bounds": [
+    [
+     13.46841,
+     100.30727
+    ],
+    [
+     13.975433,
+     100.959447
+    ]
+   ],
+   "breaks": [
+    0.05,
+    0.1,
+    0.15,
+    0.2,
+    0.3,
+    0.4
+   ],
+   "colors": [
+    "#fdd49e",
+    "#fdbd86",
+    "#fc935f",
+    "#f26d4b",
+    "#dd3e2a",
+    "#be0f0a",
+    "#930000"
+   ],
+   "source": "urban_frontal_index_hot_100m_x1000.tif"
+  },
+  {
+   "key": "bldg_h",
+   "type": "raster",
+   "file": "raster/bldg_h.png",
+   "name": "ความสูงอาคารเฉลี่ย (Open Buildings 2023, 100 ม.)",
+   "u": "ม.",
+   "bounds": [
+    [
+     13.46841,
+     100.30727
+    ],
+    [
+     13.975433,
+     100.959447
+    ]
+   ],
+   "breaks": [
+    3,
+    6,
+    9,
+    12,
+    18,
+    30,
+    60
+   ],
+   "colors": [
+    "#c6dbef",
+    "#a6cee4",
+    "#7fb9da",
+    "#5ba3d0",
+    "#3b8bc2",
+    "#2070b4",
+    "#0d57a1",
+    "#083c7d"
+   ],
+   "source": "urban_bldg_height_100m_x10.tif"
+  }
+ ],
+ "popups": {
+  "district": [
+   {
+    "k": "hvi_rank",
+    "label": "อันดับ HVI (จาก 50)",
+    "d": 0,
+    "u": ""
+   },
+   {
+    "k": "hvi",
+    "label": "คะแนน HVI",
+    "d": 2,
+    "u": ""
+   },
+   {
+    "k": "pop_age_known",
+    "label": "ประชากรตามทะเบียน",
+    "d": 0,
+    "u": " คน"
+   },
+   {
+    "k": "age60p",
+    "label": "ผู้สูงอายุ 60+",
+    "d": 0,
+    "u": " คน"
+   },
+   {
+    "k": "pct_age60p",
+    "label": "% 60+",
+    "d": 1,
+    "u": " %"
+   },
+   {
+    "k": "pct_age80p",
+    "label": "% 80+",
+    "d": 1,
+    "u": " %"
+   },
+   {
+    "k": "chg_pct_age60p_10y",
+    "label": "60+ เพิ่มใน 10 ปี",
+    "d": 1,
+    "u": " จุด %"
+   },
+   {
+    "k": "bb_hb",
+    "label": "ติดบ้าน+ติดเตียง",
+    "d": 0,
+    "u": " คน"
+   },
+   {
+    "k": "disabled_total",
+    "label": "คนพิการมีบัตร",
+    "d": 0,
+    "u": " คน"
+   },
+   {
+    "k": "vhv",
+    "label": "อสส.",
+    "d": 0,
+    "u": " คน"
+   },
+   {
+    "k": "n_slum",
+    "label": "ชุมชนแออัด",
+    "d": 0,
+    "u": " แห่ง"
+   },
+   {
+    "k": "pct_comm_cool_500m",
+    "label": "ชุมชนมีที่หลบร้อน ≤500 ม.",
+    "d": 0,
+    "u": " %"
+   },
+   {
+    "k": "median_comm_dist_phc_m",
+    "label": "ระยะชุมชน→ศบส. (มัธยฐาน)",
+    "d": 0,
+    "u": " ม."
+   },
+   {
+    "k": "lst_recent",
+    "label": "LST กลางวัน",
+    "d": 1,
+    "u": " °C"
+   },
+   {
+    "k": "modis_night",
+    "label": "LST กลางคืน",
+    "d": 1,
+    "u": " °C"
+   },
+   {
+    "k": "lf_hot",
+    "label": "พื้นที่หน้าตัดรับลม λf",
+    "d": 3,
+    "u": ""
+   },
+   {
+    "k": "lambda_p",
+    "label": "สัดส่วนหลังคา λp",
+    "d": 2,
+    "u": ""
+   },
+   {
+    "k": "bldg_h_mean",
+    "label": "ความสูงอาคารเฉลี่ย",
+    "d": 1,
+    "u": " ม."
+   }
+  ],
+  "subdistrict": [
+   {
+    "k": "pop_age_known",
+    "label": "ประชากร",
+    "d": 0,
+    "u": " คน"
+   },
+   {
+    "k": "age60p",
+    "label": "ผู้สูงอายุ 60+",
+    "d": 0,
+    "u": " คน"
+   },
+   {
+    "k": "pct_age60p",
+    "label": "% 60+",
+    "d": 1,
+    "u": " %"
+   },
+   {
+    "k": "pct_age80p",
+    "label": "% 80+",
+    "d": 1,
+    "u": " %"
+   }
+  ],
+  "cool_room": [
+   {
+    "k": "capacity",
+    "label": "รองรับ",
+    "d": 0,
+    "u": " คน"
+   },
+   {
+    "k": "time",
+    "label": "เวลาเปิด"
+   }
+  ],
+  "cool_point": [
+   {
+    "k": "capacity",
+    "label": "รองรับ",
+    "d": 0,
+    "u": " คน"
+   },
+   {
+    "k": "time",
+    "label": "เวลาเปิด"
+   }
+  ],
+  "phc": [],
+  "hosp": [
+   {
+    "k": "kind",
+    "label": "สังกัด"
+   },
+   {
+    "k": "beds",
+    "label": "เตียง",
+    "d": 0,
+    "u": ""
+   }
+  ],
+  "water": [],
+  "slum": [
+   {
+    "k": "comm_type",
+    "label": "ประเภท"
+   },
+   {
+    "k": "dname",
+    "label": "เขต"
+   },
+   {
+    "k": "dist_cool_any_m",
+    "label": "ระยะถึงที่หลบร้อน",
+    "d": 0,
+    "u": " ม."
+   },
+   {
+    "k": "nearest_cool_any",
+    "label": "ที่หลบร้อนใกล้สุด"
+   },
+   {
+    "k": "dist_phc_m",
+    "label": "ระยะถึง ศบส.",
+    "d": 0,
+    "u": " ม."
+   },
+   {
+    "k": "nearest_phc",
+    "label": "ศบส. ใกล้สุด"
+   }
+  ],
+  "comm": [
+   {
+    "k": "comm_type",
+    "label": "ประเภท"
+   },
+   {
+    "k": "dname",
+    "label": "เขต"
+   },
+   {
+    "k": "dist_cool_any_m",
+    "label": "ระยะถึงที่หลบร้อน",
+    "d": 0,
+    "u": " ม."
+   },
+   {
+    "k": "nearest_cool_any",
+    "label": "ที่หลบร้อนใกล้สุด"
+   },
+   {
+    "k": "dist_phc_m",
+    "label": "ระยะถึง ศบส.",
+    "d": 0,
+    "u": " ม."
+   },
+   {
+    "k": "nearest_phc",
+    "label": "ศบส. ใกล้สุด"
+   }
+  ],
+  "cand": [
+   {
+    "k": "comm_type",
+    "label": "ประเภท"
+   },
+   {
+    "k": "dname",
+    "label": "เขต"
+   },
+   {
+    "k": "dist_cool_any_m",
+    "label": "ระยะถึงที่หลบร้อน",
+    "d": 0,
+    "u": " ม."
+   },
+   {
+    "k": "nearest_cool_any",
+    "label": "ที่หลบร้อนใกล้สุด"
+   },
+   {
+    "k": "dist_phc_m",
+    "label": "ระยะถึง ศบส.",
+    "d": 0,
+    "u": " ม."
+   },
+   {
+    "k": "nearest_phc",
+    "label": "ศบส. ใกล้สุด"
+   },
+   {
+    "k": "comm_score",
+    "label": "คะแนนชุมชน (0–1)",
+    "d": 2,
+    "u": ""
+   },
+   {
+    "k": "hvi_rank",
+    "label": "อันดับ HVI ของเขต",
+    "d": 0,
+    "u": ""
+   }
+  ],
+  "st_long": [
+   {
+    "k": "network",
+    "label": "เครือข่าย"
+   },
+   {
+    "k": "station_id",
+    "label": "รหัส"
+   },
+   {
+    "k": "first",
+    "label": "ข้อมูลตั้งแต่"
+   },
+   {
+    "k": "last",
+    "label": "ถึง"
+   },
+   {
+    "k": "hs_years",
+    "label": "จำนวนฤดูร้อนที่มีข้อมูล",
+    "d": 0,
+    "u": ""
+   },
+   {
+    "k": "tmax_mean",
+    "label": "Tmax เฉลี่ย มี.ค.–พ.ค.",
+    "d": 1,
+    "u": " °C"
+   },
+   {
+    "k": "hi_max_mean",
+    "label": "ดัชนีความร้อนสูงสุดรายวัน เฉลี่ย",
+    "d": 1,
+    "u": " °C"
+   },
+   {
+    "k": "d_yellow",
+    "label": "วันระดับเหลือง / ฤดูร้อน",
+    "d": 0,
+    "u": ""
+   },
+   {
+    "k": "d_orange",
+    "label": "วันระดับส้ม / ฤดูร้อน",
+    "d": 0,
+    "u": ""
+   },
+   {
+    "k": "d_red",
+    "label": "วันระดับแดง / ฤดูร้อน",
+    "d": 1,
+    "u": ""
+   }
+  ],
+  "st_dense": [
+   {
+    "k": "network",
+    "label": "เครือข่าย"
+   },
+   {
+    "k": "station_id",
+    "label": "รหัส"
+   },
+   {
+    "k": "first",
+    "label": "ข้อมูลตั้งแต่"
+   },
+   {
+    "k": "last",
+    "label": "ถึง"
+   },
+   {
+    "k": "hs_years",
+    "label": "จำนวนฤดูร้อนที่มีข้อมูล",
+    "d": 0,
+    "u": ""
+   },
+   {
+    "k": "tmax_mean",
+    "label": "Tmax เฉลี่ย มี.ค.–พ.ค.",
+    "d": 1,
+    "u": " °C"
+   },
+   {
+    "k": "hi_max_mean",
+    "label": "ดัชนีความร้อนสูงสุดรายวัน เฉลี่ย",
+    "d": 1,
+    "u": " °C"
+   },
+   {
+    "k": "d_yellow",
+    "label": "วันระดับเหลือง / ฤดูร้อน",
+    "d": 0,
+    "u": ""
+   },
+   {
+    "k": "d_orange",
+    "label": "วันระดับส้ม / ฤดูร้อน",
+    "d": 0,
+    "u": ""
+   },
+   {
+    "k": "d_red",
+    "label": "วันระดับแดง / ฤดูร้อน",
+    "d": 1,
+    "u": ""
+   }
+  ]
+ }
+}

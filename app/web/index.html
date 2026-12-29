@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>HEAT-SAFE Bangkok · พยากรณ์ภัยความร้อนรายเขตและรายแขวง</title>
+  <title>HEAT-SAFE Bangkok · พยากรณ์ภัยความร้อนและแผนที่ความเสี่ยง</title>
   <meta name="description" content="พยากรณ์ดัชนีความร้อนและระดับเตือนภัย 7 วัน ระดับเขต (50) และแขวง (180) กรุงเทพมหานคร จากหลายแบบจำลองที่ปรับแก้ด้วยผลทดสอบย้อนหลัง">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
   <link rel="stylesheet" href="style.css">
@@ -15,7 +15,11 @@
       <a class="powered" href="https://navavit.github.io/burana/" title="แพลตฟอร์มข้อมูลอากาศ BURANA"><img src="img/burana.svg" alt="">powered by BURANA</a></h1>
     <a id="lang" class="chip" href="?lang=en" data-en-href="?lang=th"><span lang="th">English</span><span lang="en">ภาษาไทย</span></a>
   </header>
-  <main>
+  <nav class="tabs" aria-label="เมนู" data-en-aria-label="Menu">
+    <a class="tab" id="tab-fc" href="./"><span lang="th">🌡️ พยากรณ์ภัยความร้อน</span><span lang="en">🌡️ Heat forecast</span></a>
+    <a class="tab" id="tab-risk" href="?tab=risk"><span lang="th">🗺️ แผนที่ความเสี่ยง</span><span lang="en">🗺️ Risk map</span></a>
+  </nav>
+  <main id="fc">
     <p class="note" id="hs-updated"><span lang="th">กำลังโหลด…</span><span lang="en">Loading…</span></p>
     <div class="hs-guide">
       <div><span lang="th"><b>ล่วงหน้า 4–7 วัน</b> ใช้ดูแนวโน้มและโอกาส เพื่อเตรียมคนและอุปกรณ์</span><span lang="en"><b>4–7 days ahead</b> — use for trends and chances, to prepare staff and resources</span></div>
@@ -43,6 +47,19 @@
       <summary><span lang="th">วิธีการ ความไม่แน่นอน และข้อจำกัด</span><span lang="en">Method, uncertainty and limitations</span></summary>
       <div id="hs-method"></div>
     </details>
+  </main>
+  <main id="risk" hidden>
+    <p class="note" id="rk-updated"><span lang="th">กำลังโหลด…</span><span lang="en">Loading…</span></p>
+    <div class="hs-run"><label for="rk-layer"><span lang="th">ชั้นข้อมูล</span><span lang="en">Layer</span></label> <select id="rk-layer"></select></div>
+    <div class="hs-grid">
+      <div id="rk-map" class="map rk-map" role="region" aria-label="แผนที่ความเสี่ยงความร้อน" data-en-aria-label="Heat risk map"></div>
+      <div class="hs-detail"><h4><span lang="th">จุดที่แสดงบนแผนที่</span><span lang="en">Points on the map</span></h4><div id="rk-points"></div></div>
+    </div>
+    <div class="map-legend" id="rk-legend"></div>
+    <p class="note" id="rk-note"></p>
+    <h3><span lang="th">ค่ารายพื้นที่ เรียงจากมากไปน้อย</span><span lang="en">Values by area, highest first</span></h3>
+    <div class="table-wrap" id="rk-table"></div>
+    <p class="note"><span lang="th">ที่มา:</span><span lang="en">Sources:</span> <span id="rk-src"></span> · <span lang="th">คลิกพื้นที่หรือจุดเพื่อดูรายละเอียด · ข้อมูลเปิดที่ <a href="risk/v1/manifest.json">risk/v1/manifest.json</a></span><span lang="en">click an area or point for details · open data at <a href="risk/v1/manifest.json">risk/v1/manifest.json</a></span></p>
   </main>
   <footer>
     <div class="partners">
@@ -77,5 +94,6 @@
   </footer>
   <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="app.js"></script>
+  <script src="risk.js"></script>
 </body>
 </html>
