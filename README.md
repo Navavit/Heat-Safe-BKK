@@ -23,6 +23,7 @@ flowchart LR
 | ค่าปรับแก้ความเอนเอียงต่อโมเดลต่อระยะล่วงหน้า | `resources/heatsafe_calibration.json` |
 | ทดสอบย้อนหลังที่สถานีใน กทม. (สร้างค่าปรับแก้) | `analysis/heat_forecast_backtest.ipynb`, `analysis/heat_backtest/` |
 | ผลสะสมรายวันต่อโมเดลต่อแขวง | branch `data`: `daily/<วันที่>.csv.gz` (ก่อน 2026-12-30 เป็นรายเขต จาก BURANA) |
+| ผลย้อนหลังให้หน้าเว็บเลือกดู (`?run=<วันที่>`) | branch `data`: `hist/<วันที่>.json` (รอบแรกหลัง 07:00 น. ของแต่ละวัน) |
 
 ## ขอบเขตของ repository นี้
 

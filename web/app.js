@@ -7,7 +7,7 @@ const Q = new URLSearchParams(location.search);
 const EN = Q.get("lang") === "en";
 const T = (th, en) => (EN ? en : th);
 const LOCALE = EN ? "en-GB" : "th-TH";
-const TODAY = T("วันนี้", "today");
+const day0 = () => (hs.run ? T("วันออก", "issue day") : T("วันนี้", "today"));
 document.documentElement.lang = EN ? "en" : "th";
 for (const n of document.querySelectorAll("[data-en-aria-label]")) if (EN) n.setAttribute("aria-label", n.dataset.enAriaLabel);
 if (EN) document.getElementById("lang").setAttribute("href", "?lang=th");
@@ -51,8 +51,8 @@ const HS_METRICS = {
 const HS_P_ORANGE = ["#fff3e0", "#ffcc80", "#fb8c00", "#bf360c"];
 const HS_P_RAIN = ["#e3f2fd", "#90caf9", "#1e88e5", "#0d47a1"];
 const LEADS = { "24 ชม.": "24 h", "72 ชม.": "72 h", "168 ชม.": "168 h" };   // คีย์ในไฟล์ค่าปรับแก้
-const dayChip = (d) => `${d.lead_day === 0 ? TODAY : T(`+${d.lead_day} วัน`, `+${d.lead_day} d`)} · ${new Date(d.date).toLocaleDateString(LOCALE, { weekday: "short", day: "numeric", month: "short" })}`;
-const dayCol = (d) => [d.lead_day === 0 ? TODAY : `+${d.lead_day}`, el("span", { class: "wsub" }, new Date(d.date).toLocaleDateString(LOCALE, { day: "numeric", month: "short" }))];
+const dayChip = (d) => `${d.lead_day === 0 ? day0() : T(`+${d.lead_day} วัน`, `+${d.lead_day} d`)} · ${new Date(d.date).toLocaleDateString(LOCALE, { weekday: "short", day: "numeric", month: "short" })}`;
+const dayCol = (d) => [d.lead_day === 0 ? day0() : `+${d.lead_day}`, el("span", { class: "wsub" }, new Date(d.date).toLocaleDateString(LOCALE, { day: "numeric", month: "short" }))];
 const hsLevel = (v) => (v == null ? null : v >= 52 ? 4 : v >= 42 ? 3 : v >= 33 ? 2 : v >= 27 ? 1 : 0);
 const hsPctColor = (p, base) => (p == null ? "#d9d9d9" : p >= 70 ? base[3] : p >= 40 ? base[2] : p >= 10 ? base[1] : base[0]);
 const lvColor = (l) => (l == null ? "#d9d9d9" : HS_COLORS[l]);
@@ -66,20 +66,18 @@ const title = (x) => (hs.unit === "district" ? (EN ? `${name(x)} district` : `�
   : (EN ? `${name(x)} sub-district, ${x.dname_en}` : `แขวง${x.name} เขต${x.dname}`));
 
 async function init() {
+  let dates = [];
   try {
-    hs.data = await getJSON("data/forecast.json");
+    [hs.latest, dates] = await Promise.all([getJSON("data/forecast.json"), getJSON("data/hist/index.json").catch(() => [])]);
   } catch (e) {
     $("hs-updated").textContent = T("ยังไม่มีพยากรณ์ — จะมีในรอบถัดไป", "No forecast yet — it will appear after the next run");
     return;
   }
-  const D = hs.data;
-  const gen = new Date(D.generated).toLocaleString(LOCALE, { dateStyle: "medium", timeStyle: "short" });
-  $("hs-updated").textContent = T(`คำนวณเมื่อ ${gen} · ${D.models.length} โมเดล (${D.models.join(", ")}) · อัปเดตประมาณทุก 3 ชั่วโมง`,
-    `Calculated ${gen} · ${D.models.length} models (${D.models.join(", ")}) · updated about every 3 hours`);
-  $("hs-unit").replaceChildren(...Object.entries(UNITS).map(([k, u]) => el("button", { class: "chip", role: "tab", type: "button",
-    "aria-selected": String(k === hs.unit), "data-k": k, onclick: () => setUnit(k) }, u.label)));
-  $("hs-days").replaceChildren(...rows()[0].days.map((d, i) => el("button", { class: "chip", role: "tab", type: "button",
-    "aria-selected": String(i === hs.day), onclick: () => { hs.day = i; render(); } }, dayChip(d))));
+  const sel = $("hs-run");
+  sel.replaceChildren(el("option", { value: "" }, T("ล่าสุด", "Latest")),
+    ...dates.map((d) => el("option", { value: d }, new Date(d).toLocaleDateString(LOCALE, { weekday: "short", day: "numeric", month: "short", year: "numeric" }))));
+  if (dates.includes(Q.get("run"))) sel.value = Q.get("run");
+  sel.addEventListener("change", () => load(sel.value));
   $("hs-metric").replaceChildren(...Object.entries(HS_METRICS).map(([k, m]) => el("button", { class: "chip", role: "tab", type: "button",
     "aria-selected": String(k === hs.metric), "data-k": k, onclick: () => { hs.metric = k; render(); } }, m.label)));
   renderMethod();
@@ -89,7 +87,37 @@ async function init() {
       { attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>', maxZoom: 16, opacity: 0.55 }).addTo(hs.map);
     $("hs-map").classList.toggle("dark-tiles", isDark());
   }
-  await setUnit(hs.unit);
+  await load(sel.value);
+}
+
+// run = "" (ล่าสุด) หรือวันที่ออกพยากรณ์ (data/hist/<วันที่>.json)
+async function load(run) {
+  try {
+    hs.data = run ? await getJSON(`data/hist/${run}.json`) : hs.latest;
+  } catch (e) {
+    $("hs-run-note").textContent = T("โหลดผลของวันนั้นไม่ได้", "Could not load that run");
+    return;
+  }
+  hs.run = run;
+  hs.day = 0;
+  const u = new URL(location.href);
+  if (run) u.searchParams.set("run", run); else u.searchParams.delete("run");
+  history.replaceState(null, "", u);
+  const D = hs.data;
+  const gen = new Date(D.generated).toLocaleString(LOCALE, { dateStyle: "medium", timeStyle: "short" });
+  $("hs-updated").textContent = run
+    ? T(`ผลย้อนหลัง: พยากรณ์ที่ออกเมื่อ ${gen} · ${D.models.length} โมเดล`, `Past run: forecast issued ${gen} · ${D.models.length} models`)
+    : T(`คำนวณเมื่อ ${gen} · ${D.models.length} โมเดล (${D.models.join(", ")}) · อัปเดตประมาณทุก 3 ชั่วโมง`,
+      `Calculated ${gen} · ${D.models.length} models (${D.models.join(", ")}) · updated about every 3 hours`);
+  $("hs-run-note").textContent = !run ? "" : D.units.subdistrict.length
+    ? T("แสดงค่าที่พยากรณ์ไว้ในวันนั้น (ไม่ใช่ค่าที่วัดได้จริง)", "Shows what was forecast that day (not what was observed)")
+    : T("รอบเก่าก่อนแยกระบบ: มีเฉพาะรายเขต (จุดกลางเขต)", "Older run: by district only (district centre point)");
+  const has = (k) => D.units[k].length > 0;
+  $("hs-unit").replaceChildren(...Object.entries(UNITS).map(([k, x]) => el("button", { class: "chip", role: "tab", type: "button",
+    "aria-selected": String(k === hs.unit), "data-k": k, disabled: !has(k), onclick: () => setUnit(k) }, x.label)));
+  $("hs-days").replaceChildren(...D.units.district[0].days.map((d, i) => el("button", { class: "chip", role: "tab", type: "button",
+    "aria-selected": String(i === hs.day), onclick: () => { hs.day = i; render(); } }, dayChip(d))));
+  await setUnit(has(hs.unit) ? hs.unit : "district");
 }
 
 async function setUnit(k) {
@@ -159,7 +187,7 @@ function renderDetail() {
   const x = rows().find((d) => d.code === hs.sel);
   if (!x) return;
   const lvlTag = (v) => { const c = lvColor(hsLevel(v)); return el("span", { class: "hs-lvl", style: `background:${c};color:${inkOn(c)}` }, fmt(v)); };
-  const dist = hs.unit === "district";
+  const dist = hs.unit === "district" && hs.data.units.subdistrict.length > 0;
   $("hs-detail").replaceChildren(
     el("h4", {}, title(x)),
     el("table", {},
@@ -167,7 +195,7 @@ function renderDetail() {
         : ["วัน", "ดัชนีความร้อนสูงสุด °C", "ช่วงของโมเดล", "P(≥ส้ม)", "Tmax/Tmin", "ฝน มม. (P)"]).map((h) => el("th", {}, h)),
         ...(dist ? [el("th", {}, T("แขวงที่ร้อนที่สุด", "Hottest sub-district"))] : []))),
       el("tbody", {}, x.days.map((d) => el("tr", {},
-        el("td", {}, d.lead_day === 0 ? TODAY : `+${d.lead_day}`),
+        el("td", {}, d.lead_day === 0 ? day0() : `+${d.lead_day}`),
         el("td", {}, lvlTag(d.hi)),
         el("td", {}, `${fmt(d.hi_lo)}–${fmt(d.hi_hi)}`),
         el("td", {}, d.p_orange == null ? "–" : `${d.p_orange}%`),
@@ -183,7 +211,7 @@ function renderDetail() {
 }
 
 function renderMethod() {
-  const C = hs.data.calibration || {};
+  const C = hs.latest.calibration || {};
   const cell = (o, k, d = 2) => (o && o[k] != null ? Number(o[k]).toFixed(d) : "–");
   const skill = el("table", {},
     el("thead", {}, el("tr", {}, ...(EN ? ["Lead time", "Temperature MAE / RMSE (°C)", "HI on very hot days MAE / RMSE (°C)", "HI bias (°C)",
@@ -195,7 +223,7 @@ function renderMethod() {
       el("td", {}, cell(C.skill_hi_hotdays?.[l], "bias")),
       el("td", {}, `${cell(C.alert_orange?.[l], "POD")} / ${cell(C.alert_orange?.[l], "FAR")}`),
       el("td", {}, C.brier_skill?.[l] != null ? Number(C.brier_skill[l]).toFixed(2) : "–")))));
-  const nSt = (C.stations || []).length, excl = (hs.data.models_excluded || []).join(", ") || "–";
+  const nSt = (C.stations || []).length, excl = (hs.latest.models_excluded || []).join(", ") || "–";
   const calDate = C.generated ? new Date(C.generated).toLocaleDateString(LOCALE) : "–";
   $("hs-method").replaceChildren(
     el("p", {}, T("ดัชนีความร้อน (Heat Index; HI) คำนวณทุกชั่วโมงจากอุณหภูมิและความชื้นที่ความสูง 2 เมตร ด้วยสมการของ " +

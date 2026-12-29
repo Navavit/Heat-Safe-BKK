@@ -62,3 +62,6 @@ td { text-align: center; border-radius: 4px; }
 .hs-method td, .hs-method th { border-bottom: 1px solid var(--grid); padding: 3px 8px; text-align: right; }
 .hs-method td:first-child, .hs-method th:first-child { text-align: left; }
 @media (forced-colors: active) { .chip[aria-selected="true"] { outline: 2px solid CanvasText; } }
+.hs-run { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 6px 0; font-size: 14px; color: var(--ink-2); }
+.hs-run select { font: inherit; font-size: 14px; color: var(--ink); background: var(--surface); border: 1px solid var(--ring); border-radius: 8px; padding: 5px 8px; }
+.chip[disabled] { opacity: .4; cursor: not-allowed; }

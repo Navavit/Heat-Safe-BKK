@@ -182,12 +182,48 @@ def run(archive, site=None):
         dfile.parent.mkdir(exist_ok=True)
         with gzip.open(dfile, "wt", encoding="utf-8") as fh:
             d.rename(columns={"code": "scode"}).assign(issued=now.strftime("%Y-%m-%d %H:%M")).drop(columns=["n"]).round(2).to_csv(fh, index=False)
+        # รอบเดียวกันเก็บเป็นผลย้อนหลังให้หน้าเว็บเลือกดู
+        (archive / "hist").mkdir(exist_ok=True)
+        shutil.copy(archive / "latest.json", archive / "hist" / f"{now:%Y-%m-%d}.json")
     print(f"HEAT-SAFE: {len(levels['subdistrict'])} แขวง · {len(levels['district'])} เขต · {len(models)} โมเดล · {now:%Y-%m-%d %H:%M}")
     if site:
-        site = Path(site)
-        shutil.copytree(ROOT / "web", site, dirs_exist_ok=True)
-        (site / "data").mkdir(exist_ok=True)
-        shutil.copy(archive / "latest.json", site / "data" / "forecast.json")
+        publish(archive, site)
+
+
+def publish(archive, site):
+    """หน้าเว็บ + ผลล่าสุด + ผลย้อนหลังรายวัน (data/hist/<วันที่>.json และรายการ index.json)"""
+    archive, site = Path(archive), Path(site)
+    shutil.copytree(ROOT / "web", site, dirs_exist_ok=True)
+    (site / "data").mkdir(exist_ok=True)
+    shutil.copy(archive / "latest.json", site / "data" / "forecast.json")
+    if (archive / "hist").exists():
+        shutil.copytree(archive / "hist", site / "data" / "hist", dirs_exist_ok=True)
+        dates = sorted((f.stem for f in (archive / "hist").glob("*.json")), reverse=True)
+        (site / "data" / "hist" / "index.json").write_text(json.dumps(dates))
+
+
+def backfill(archive):
+    """แปลงไฟล์รายวันรุ่นเดิม (รายเขต, คอลัมน์ dcode, ก่อนแยกจาก BURANA) เป็นผลย้อนหลัง hist/<วันที่>.json ระดับเขตอย่างเดียว"""
+    archive = Path(archive)
+    cal = json.loads((RES / "heatsafe_calibration.json").read_text(encoding="utf-8"))
+    names = pd.read_csv(RES / "subdistricts.csv", dtype={"dcode": str}).drop_duplicates("dcode").set_index("dcode")
+    (archive / "hist").mkdir(exist_ok=True)
+    n = 0
+    for f in sorted((archive / "daily").glob("*.csv.gz")):
+        out = archive / "hist" / f"{f.name[:10]}.json"
+        d = pd.read_csv(f, dtype={"dcode": str})
+        if out.exists() or "dcode" not in d:
+            continue
+        d = d.rename(columns={"dcode": "code"}).assign(date=lambda x: pd.to_datetime(x.date))
+        sub = summarize(d)
+        district = [{"code": c, "name": names.loc[c, "dname"], "name_en": names.loc[c, "dname_en"], "days": days} for c, days in sub.items()]
+        issued = pd.Timestamp(d.issued.iloc[0]).tz_localize("Asia/Bangkok")
+        payload = {"generated": issued.isoformat(timespec="minutes"), "models": sorted(d.model.unique()), "models_excluded": [],
+                   "rain_threshold_mm": RAIN_MM, "calibration": {}, "units": {"district": district, "subdistrict": []},
+                   "note": "รุ่นเดิม: จุดตัวแทนรายเขต ยังไม่มีระดับแขวง"}
+        out.write_text(json.dumps(payload, ensure_ascii=False, allow_nan=False, separators=(",", ":")), encoding="utf-8")
+        n += 1
+    print(f"backfill: {n} วัน")
 
 
 def _selfcheck():
@@ -203,5 +239,7 @@ def _selfcheck():
 if __name__ == "__main__":
     if sys.argv[1:] == ["--selfcheck"]:
         _selfcheck()
+    elif sys.argv[1:2] == ["--backfill"]:
+        backfill(sys.argv[2])
     else:
         run(sys.argv[1] if len(sys.argv) > 1 else ROOT / "archive", sys.argv[2] if len(sys.argv) > 2 else None)
