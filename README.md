@@ -114,14 +114,14 @@ flowchart LR
   BUR --> API --> HS
 ```
 
-| API (https://navavit.github.io/burana/data/api/v1/) | ข้อมูล | ใช้ที่ |
+| API ของ BURANA (`https://burana-api.navavit-pon.workers.dev/api-v1/`, ต้องใช้ token) | ข้อมูล | ใช้ที่ |
 |---|---|---|
 | `points/bkk_subdistrict.json` | พยากรณ์รายวัน 7 วัน ทุกแบบจำลอง ณ จุดตัวแทน 180 แขวง (ปรับทุก ~6 ชม.) | แอปพยากรณ์ (`app/heatsafe/forecast.py`) |
 | `stations_bkk.json` → hourly / daily | ค่าตรวจวัดรายชั่วโมงและรายวัน สถานีกรมอุตุฯ และ METAR สนามบินใน กทม. และรอบเขต (2000–) | NB05 (ต่อ ISD หลัง ส.ค. 2025, สำรอง GSOD) · ทดสอบย้อนหลังของแอป |
 | `stations_bkk.json` → prevruns | พยากรณ์ย้อนหลัง (Open-Meteo Previous Runs) ณ สถานีเดียวกัน ล่วงหน้า 1–7 วัน (2024–) | ทดสอบย้อนหลังและค่าปรับแก้ของแอป |
 | `sites_tmd.json` | รายชื่อ/ชื่อไทย/พิกัดสถานีกรมอุตุนิยมวิทยา | NB05 |
 
-ตัวช่วยอ่าน API: `src/heatsafe/burana.py` (ตั้ง `BURANA_API` เพื่อชี้ไปที่อื่น และ `BURANA_TOKEN` เมื่ออ่านผ่าน gateway) · BURANA กำลังเปลี่ยน API เป็นแบบต้องใช้ token (https://navavit.github.io/burana/api.html) — แอปพยากรณ์ใช้ gateway แล้ว URL สาธารณะด้านบนยังใช้ได้ระหว่างเปลี่ยน · ข้อกำหนด: ข้อมูลที่เป็นของโครงการ เช่น HVI และการคัดเลือกพื้นที่เป้าหมาย ไม่เผยแพร่ใน BURANA
+ตัวช่วยอ่าน API: `src/heatsafe/burana.py` (ตั้ง `BURANA_API` เพื่อชี้ไปที่อื่น และ `BURANA_TOKEN` เมื่ออ่านผ่าน gateway) · token: secret `BURANA_TOKEN` (workflow) หรือบรรทัด `BURANA_TOKEN=` ใน `.env` (notebook ในเครื่อง ไม่ขึ้น git) · ขอ token: https://navavit.github.io/burana/api.html · ข้อกำหนด: ข้อมูลที่เป็นของโครงการ เช่น HVI และการคัดเลือกพื้นที่เป้าหมาย ไม่เผยแพร่ใน BURANA
 
 ## ⚙️ ลำดับการทำงานของระบบ (pipeline)
 

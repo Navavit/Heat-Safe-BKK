@@ -18,7 +18,7 @@ flowchart LR
 ```
 
 แอปนี้ไม่ดึงข้อมูลจากแหล่งพยากรณ์และไม่ต่อฐานข้อมูลของ BURANA โดยตรง: อ่านเฉพาะ API v1 ของ BURANA
-(`bkk_subdistrict.json` สำหรับพยากรณ์ และ `stations_bkk.json` สำหรับทดสอบย้อนหลัง) · workflow อ่านผ่าน gateway ของ BURANA ด้วย token: variable `HEATSAFE_API` + secret `BURANA_TOKEN` (ไม่ตั้ง = URL สาธารณะเดิม `navavit.github.io/burana/data/api/v1/points/`)
+(`bkk_subdistrict.json` สำหรับพยากรณ์ และ `stations_bkk.json` สำหรับทดสอบย้อนหลัง) · workflow อ่านผ่าน gateway ของ BURANA ด้วย token: variable `HEATSAFE_API` + secret `BURANA_TOKEN` (ค่าเริ่มต้น = gateway)
 
 | ส่วน | ไฟล์ |
 |---|---|

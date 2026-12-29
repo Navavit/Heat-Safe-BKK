@@ -9,13 +9,23 @@ API: ตั้ง BURANA_API (URL) และ BURANA_TOKEN (token ที่ขอ
 """
 import os
 from functools import lru_cache
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
 import requests
 
-API = (os.environ.get("BURANA_API") or "https://navavit.github.io/burana/data/api/v1").rstrip("/")
-AUTH = {"Authorization": f"Bearer {t}"} if (t := os.environ.get("BURANA_TOKEN", "").strip()) else {}
+API = (os.environ.get("BURANA_API") or "https://burana-api.navavit-pon.workers.dev/api-v1").rstrip("/")
+def _token():
+    """BURANA_TOKEN จาก environment หรือไฟล์ Baseline/.env (ไม่ขึ้น git)"""
+    t = os.environ.get("BURANA_TOKEN", "").strip()
+    env = Path(__file__).resolve().parents[2] / ".env"
+    if not t and env.exists():
+        t = next((ln.split("=", 1)[1].strip().strip("'\"") for ln in env.read_text().splitlines() if ln.startswith("BURANA_TOKEN=")), "")
+    return t
+
+
+AUTH = {"Authorization": f"Bearer {t}"} if (t := _token()) else {}
 
 
 @lru_cache(maxsize=None)

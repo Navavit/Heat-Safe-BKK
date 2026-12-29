@@ -113,7 +113,7 @@ def fetch_burana_results():
 
 def check_secrets(env):
     """ไฟล์ที่จะขึ้น GitHub ต้องไม่มีค่า GEE project id หรือ token"""
-    secrets = {k: v for k, v in env.items() if k in ("GEE_PROJECT", "GEOLIBRE_SHARE_TOKEN") and len(v) >= 6}
+    secrets = {k: v for k, v in env.items() if k in ("GEE_PROJECT", "GEOLIBRE_SHARE_TOKEN", "BURANA_TOKEN") and len(v) >= 6}
     files = subprocess.run(["git", "ls-files", "-co", "--exclude-standard"], cwd=ROOT, capture_output=True,
                            text=True, check=True).stdout.split("\n")
     hits = []

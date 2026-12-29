@@ -32,7 +32,7 @@ import requests
 ROOT = Path(__file__).resolve().parents[1]
 RES = ROOT / "resources"
 # API ของ BURANA ต้องใช้ token (secret BURANA_TOKEN) — ไม่มี token ยังอ่าน URL สาธารณะเดิมได้จนกว่าจะปิด
-API = os.environ.get("HEATSAFE_API") or "https://navavit.github.io/burana/data/api/v1/points/bkk_subdistrict.json"
+API = os.environ.get("HEATSAFE_API") or "https://burana-api.navavit-pon.workers.dev/api-v1/bkk_subdistrict.json"
 AUTH = {"Authorization": f"Bearer {t}"} if (t := os.environ.get("BURANA_TOKEN", "").strip()) else {}
 RAIN_MM = 1.0
 LEVELS = [(27.0, "เขียว", "เฝ้าระวัง"), (33.0, "เหลือง", "เตือนภัย"), (42.0, "ส้ม", "อันตราย"), (52.0, "แดง", "อันตรายมาก")]
