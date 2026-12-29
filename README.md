@@ -86,7 +86,7 @@ flowchart LR
 | `stations_bkk.json` → prevruns | พยากรณ์ย้อนหลัง (Open-Meteo Previous Runs) ณ สถานีเดียวกัน ล่วงหน้า 1–7 วัน (2024–) | ทดสอบย้อนหลังและค่าปรับแก้ของแอป |
 | `sites_tmd.json` | รายชื่อ/ชื่อไทย/พิกัดสถานีกรมอุตุนิยมวิทยา | NB05 |
 
-ตัวช่วยอ่าน API: `src/heatsafe/burana.py` (ตั้ง `BURANA_API` เพื่อชี้ไปที่อื่น) · ข้อกำหนด: ข้อมูลที่เป็นของโครงการ เช่น HVI และการคัดเลือกพื้นที่เป้าหมาย ไม่เผยแพร่ใน BURANA
+ตัวช่วยอ่าน API: `src/heatsafe/burana.py` (ตั้ง `BURANA_API` เพื่อชี้ไปที่อื่น และ `BURANA_TOKEN` เมื่ออ่านผ่าน gateway) · BURANA กำลังเปลี่ยน API เป็นแบบต้องใช้ token (https://navavit.github.io/burana/api.html) — แอปพยากรณ์ใช้ gateway แล้ว URL สาธารณะด้านบนยังใช้ได้ระหว่างเปลี่ยน · ข้อกำหนด: ข้อมูลที่เป็นของโครงการ เช่น HVI และการคัดเลือกพื้นที่เป้าหมาย ไม่เผยแพร่ใน BURANA
 
 ## ⚙️ ลำดับการทำงานของระบบ (pipeline)
 

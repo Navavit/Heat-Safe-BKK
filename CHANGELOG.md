@@ -10,6 +10,8 @@
 - NB08 เปลี่ยนเป็น `NB08_web_risk_map.ipynb`: ส่งออกชั้นเขต/แขวง จุด และราสเตอร์ GEE เป็นข้อมูลแบบมีเวอร์ชัน `app/web/risk/v1/` (manifest.json + geojson + png) ให้หน้าเว็บอ่าน ไม่ต้องใช้ token
 - สไลด์หน้าแผนที่ใช้ภาพและจำนวนชั้นจากแท็บใหม่
 - **อ่านข้อมูลของ BURANA ผ่าน API v1 เท่านั้น** (ไม่ต่อฐานข้อมูล wxdb โดยตรง): `src/heatsafe/burana.py` อ่าน `sites_tmd.json` และ `stations_bkk.json` (ค่าตรวจวัดรายชั่วโมง/รายวัน) · NB05 ต่อ ISD หลัง ส.ค. 2025 ด้วย synop จาก API (`synop_hourly`) · notebook ทดสอบย้อนหลังของแอปอ่านค่าตรวจวัดและ Previous Runs จาก API แทนการเรียก wxdb และ Open-Meteo เอง
+- **อ่าน API ของ BURANA ด้วย token:** แอปพยากรณ์อ่าน `bkk_subdistrict.json` ผ่าน gateway ของ BURANA (variable `HEATSAFE_API`, secret `BURANA_TOKEN`) · `src/heatsafe/burana.py` และ notebook ทดสอบย้อนหลังส่ง token เมื่อตั้ง `BURANA_TOKEN` (ไม่ตั้ง = URL สาธารณะเดิม)
+- ย้าย "powered by BURANA" ไปที่ footer ของเว็บ · ไม่นับ notebook และ `outputs/` ในสถิติภาษาของ GitHub (`.gitattributes`)
 
 ### ลบ
 - `outputs/geolibre/*`, `outputs/figures/geolibre_map_preview.png`, แพ็กเกจ `geolibre`, ตัวแปร `GEOLIBRE_SHARE_TOKEN` และตัวเลือก `--no-publish` ของ `run_pipeline.py` · แพ็กเกจ `wxdb` ออกจาก requirements
