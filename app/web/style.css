@@ -96,3 +96,6 @@ footer .project { color: var(--ink-2); }
 #rk-table td:last-child { text-align: right; }
 #rk-table { max-height: 420px; overflow: auto; }
 .map-legend b { margin-right: 4px; }
+h1 { position: relative; padding-left: 52px; min-height: 46px; }
+h1 .brand { position: absolute; left: 0; top: 2px; width: 44px; height: 44px; }
+@media (max-width: 520px) { header { flex-wrap: wrap; } }
