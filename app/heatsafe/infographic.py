@@ -20,6 +20,7 @@ from matplotlib.patches import FancyBboxPatch  # noqa: E402
 ROOT = Path(__file__).resolve().parents[1]
 COLORS = ["#d9d9d9", "#43A047", "#FDD835", "#FB8C00", "#D32F2F"]
 NAMES = ["ต่ำกว่าเฝ้าระวัง", "เฝ้าระวัง", "เตือนภัย", "อันตราย", "อันตรายมาก"]
+PARTNER_LOGOS = ["logo-stin.png", "logo-ku.png", "logo-sis.png", "logo-ku-arch.png", "logo-nmu.png", "logo-irides.png", "logo-nrct.png"]
 COLOR_TH = ["เทา", "เขียว", "เหลือง", "ส้ม", "แดง"]
 ADVICE = [
     "อากาศร้อนไม่ถึงระดับเฝ้าระวัง ดื่มน้ำตามปกติ",
@@ -143,11 +144,24 @@ def make(data, out, day=None, geo=ROOT / "web" / "district.geojson"):
     fig.text(0.52, 0.195, _wrap(ADVICE[top], 34), fontsize=13.5, color=INK, va="top", linespacing=1.5)
 
     # ท้ายภาพ
-    fig.text(0.05, 0.055, f"ออกพยากรณ์ {_thai_date(gen, False)} {gen[11:16]} น. · ค่ากลางของ {len(data['models'])} แบบจำลอง ปรับแก้ด้วยผลทดสอบย้อนหลัง · "
+    fig.text(0.05, 0.066, f"ออกพยากรณ์ {_thai_date(gen, False)} {gen[11:16]} น. · ค่ากลางของ {len(data['models'])} แบบจำลอง ปรับแก้ด้วยผลทดสอบย้อนหลัง · "
              "ค่าของเขต = แขวงที่ร้อนที่สุด", fontsize=11, color=MUTED)
-    fig.text(0.05, 0.035, "พยากรณ์จากแบบจำลองคอมพิวเตอร์ ไม่ใช่ประกาศเตือนภัยทางการ · ข้อมูล: BURANA, Open-Meteo · "
+    fig.text(0.05, 0.047, "พยากรณ์จากแบบจำลองคอมพิวเตอร์ ไม่ใช่ประกาศเตือนภัยทางการ · ข้อมูล: BURANA, Open-Meteo · "
              "โครงการวิจัย HEAT-SAFE Bangkok (วช.)", fontsize=11, color=MUTED)
-    fig.text(0.05, 0.015, "ดูรายแขวงและรายละเอียด: navavit.github.io/Heat-Safe-BKK", fontsize=12, color=INK2, fontweight="bold")
+    fig.text(0.05, 0.018, "ดูรายแขวงและรายละเอียด: navavit.github.io/Heat-Safe-BKK", fontsize=12, color=INK2, fontweight="bold")
+    # โลโก้สถาบันเล็ก ๆ มุมขวาล่าง (ชิดขวา เรียงตามท้ายหน้าเว็บ) — ไฟล์ที่ไม่มีจะข้าม
+    x, h = 0.96, 0.026
+    for f in reversed(PARTNER_LOGOS):
+        p = ROOT / "web" / "img" / f
+        if not p.exists():
+            continue
+        im = plt.imread(p)
+        w = h * (im.shape[1] / im.shape[0]) * 13.5 / 10.8          # ความกว้างในพิกัดรูป (ภาพ 1080×1350)
+        x -= w
+        ax = fig.add_axes([x, 0.008, w, h])
+        ax.imshow(im)
+        ax.axis("off")
+        x -= 0.012
     Path(out).parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(out, dpi=100, facecolor=PAGE)
     plt.close(fig)
