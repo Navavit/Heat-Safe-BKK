@@ -1,8 +1,8 @@
-# HEAT-SAFE Bangkok — แอปพยากรณ์ภัยความร้อน
+# HEAT-SAFE Bangkok — แอปพยากรณ์ภัยความร้อน (`app/`)
 
 แอปของโครงการวิจัย HEAT-SAFE Bangkok (วช. 2570) ที่ทำงานบนแพลตฟอร์มข้อมูลอากาศ [BURANA](https://github.com/Navavit/burana)
 
-**หน้าเว็บ:** https://navavit.github.io/heatsafe-app/ · เลือกดู **รายเขต (50)** หรือ **รายแขวง (180)** ได้ (`?unit=subdistrict`, `?lang=en`)
+**หน้าเว็บ:** https://navavit.github.io/Heat-Safe-BKK/ · เลือกดู **รายเขต (50)** หรือ **รายแขวง (180)** ได้ (`?unit=subdistrict`, `?lang=en`)
 
 ## ภาพรวม
 
@@ -27,7 +27,7 @@ flowchart LR
 | จุดตัวแทน 180 แขวง / ขอบเขต | `resources/subdistricts.csv`, `web/*.geojson` (BMA GIS) |
 | ค่าปรับแก้ความเอนเอียงต่อโมเดลต่อระยะล่วงหน้า | `resources/heatsafe_calibration.json` |
 | ทดสอบย้อนหลังที่สถานีใน กทม. (สร้างค่าปรับแก้) | `analysis/heat_forecast_backtest.ipynb`, `analysis/heat_backtest/` |
-| ผลสะสมรายวันต่อโมเดลต่อแขวง | branch `data`: `daily/<วันที่>.csv.gz` (ก่อน 2026-12-30 เป็นรายเขต จาก BURANA) |
+| ผลสะสมรายวันต่อโมเดลต่อแขวง | branch `data` (workflow `.github/workflows/forecast.yml` ที่รากของ repository): `daily/<วันที่>.csv.gz` (ก่อน 2026-12-30 เป็นรายเขต จาก BURANA) |
 | ผลย้อนหลังให้หน้าเว็บเลือกดู (`?run=<วันที่>`) | branch `data`: `hist/<วันที่>.json` (รอบแรกหลัง 07:00 น. ของแต่ละวัน) |
 
 ## ขอบเขตของ repository นี้
@@ -41,7 +41,7 @@ flowchart LR
 ```bash
 pip install -r requirements.txt
 python -m heatsafe.forecast --selfcheck
-python -m heatsafe.forecast archive site   # แล้วเปิด site/index.html ผ่าน http server
+cd app && python -m heatsafe.forecast archive site   # แล้วเปิด site/index.html ผ่าน http server
 ```
 
 ข้อมูลพยากรณ์: BURANA ← Open-Meteo (CC BY 4.0) · ขอบเขตเขตและแขวง: กรุงเทพมหานคร

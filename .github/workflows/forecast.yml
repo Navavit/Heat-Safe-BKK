@@ -4,7 +4,7 @@ name: forecast
 on:
   schedule: [{ cron: "23 */3 * * *" }]
   workflow_dispatch:
-  push: { branches: [main], paths: ["web/**", "heatsafe/**", "resources/**", ".github/workflows/forecast.yml"] }
+  push: { branches: [main], paths: ["app/web/**", "app/heatsafe/**", "app/resources/**", ".github/workflows/forecast.yml"] }
 permissions: { contents: write, pages: write, id-token: write }
 concurrency: { group: forecast, cancel-in-progress: false }
 jobs:
@@ -14,13 +14,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
-        with: { ref: data, path: archive }
+        with: { ref: data, path: app/archive }
       - uses: actions/setup-python@v5
-        with: { python-version: "3.12", cache: pip }
+        with: { python-version: "3.12" }
       - run: sudo apt-get install -y -qq fonts-thai-tlwg >/dev/null && pip install numpy pandas requests matplotlib
       - run: python -m heatsafe.forecast --selfcheck && python -m heatsafe.forecast archive site
+        working-directory: app
       - name: เก็บผลใน branch data
-        working-directory: archive
+        working-directory: app/archive
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -28,6 +29,6 @@ jobs:
           git diff --cached --quiet || git commit -q -m "data: $(date -u +%FT%H:%MZ)"
           git push -q
       - uses: actions/upload-pages-artifact@v3
-        with: { path: site }
+        with: { path: app/site }
       - id: deploy
         uses: actions/deploy-pages@v4

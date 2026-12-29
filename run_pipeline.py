@@ -7,7 +7,7 @@
   2 gee       NB06       ดาวเทียม/แบบจำลองจาก Google Earth Engine (LST, NDVI, ERA5, อาคาร, การระบายอากาศ)
   3 baseline  NB07       ตาราง baseline 50 เขต + HVI + ชุมชนผู้สมัคร
     targets   NB09       เทียบเขตเป้าหมายที่ทีมพิจารณากับ HVI/ตัวชี้วัด + ความละเอียดของข้อมูล + ชุมชน
-    forecast  (BURANA)   ดึงผลทดสอบพยากรณ์ย้อนหลังที่สถานีใน กทม. จาก BURANA (analysis/heat_backtest) → data/burana/
+    forecast  (แอป)      คัดลอกผลทดสอบพยากรณ์ย้อนหลังที่สถานีใน กทม. จาก app/analysis/heat_backtest → data/burana/
   4 map       NB08       แผนที่ GeoLibre → อัปโหลดเป็นเวอร์ชันใหม่ (ลิงก์เดิม) + ลิงก์ใน README
   5 catalog   NB00       catalog แหล่งข้อมูล ตารางสรุป Excel และตารางใน README
   6 slides    build_deck.js  สไลด์ .pptx (อ่านรูป/ตาราง/catalog ล่าสุด)
@@ -45,7 +45,7 @@ STAGES = [
     ("gee", "Google Earth Engine (ดาวเทียม/ERA5/การระบายอากาศ)", ["NB06"]),
     ("baseline", "ตาราง baseline + HVI", ["NB07"]),
     ("targets", "เปรียบเทียบเขตเป้าหมาย", ["NB09"]),
-    ("forecast", "ผลทดสอบพยากรณ์ย้อนหลังจาก BURANA", []),
+    ("forecast", "ผลทดสอบพยากรณ์ย้อนหลังจาก app/", []),
     ("map", "แผนที่ GeoLibre", ["NB08"]),
     ("catalog", "catalog + README", ["NB00"]),
     ("slides", "สไลด์ .pptx", []),
@@ -96,10 +96,7 @@ def strip_widgets():
             log(f"  ลบ widget metadata: {p.name}")
 
 
-# ผลทดสอบพยากรณ์ย้อนหลัง (back test) ทำใน BURANA: analysis/heat_forecast_backtest.ipynb
-# ตรึง commit เพื่อให้สไลด์ของแต่ละเวอร์ชันทำซ้ำได้ — เลื่อนเมื่อ BURANA ปรับผลทดสอบใหม่
-BURANA_REF = "e71e3487bbcf55a7e3481a83282ffd87f5817b45"
-BURANA_RAW = f"https://raw.githubusercontent.com/Navavit/burana/{BURANA_REF}/"
+# ผลทดสอบพยากรณ์ย้อนหลัง (back test) อยู่ในแอปของ repository นี้: app/analysis/heat_forecast_backtest.ipynb
 BURANA_FILES = ["analysis/heat_backtest/fc_backtest_scores.csv", "analysis/heat_backtest/fc_alert_threshold.csv",
             "analysis/heat_backtest/alert_skill.png", "analysis/heat_forecast_backtest_summary.md",
             "resources/heatsafe_calibration.json"]
@@ -107,14 +104,12 @@ BURANA_DIR = ROOT / "data" / "burana"
 
 
 def fetch_burana_results():
-    """ดาวน์โหลดผลล่าสุดจาก repository สาธารณะ BURANA สำหรับสไลด์ (ไม่ต้องมีสำเนาของ repository นั้นในเครื่อง)"""
-    import urllib.request
+    """คัดลอกผลทดสอบย้อนหลังจาก app/ ไปที่ data/burana/ สำหรับสไลด์"""
+    import shutil
     BURANA_DIR.mkdir(parents=True, exist_ok=True)
     for f in BURANA_FILES:
-        dest = BURANA_DIR / Path(f).name
-        with urllib.request.urlopen(BURANA_RAW + f, timeout=120) as r:
-            dest.write_bytes(r.read())
-        log(f"  ← {f}")
+        shutil.copy(ROOT / "app" / f, BURANA_DIR / Path(f).name)
+        log(f"  ← app/{f}")
 
 
 def check_secrets(env):

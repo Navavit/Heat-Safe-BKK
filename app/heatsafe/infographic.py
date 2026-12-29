@@ -142,7 +142,7 @@ def make(data, out, day=None, geo=ROOT / "web" / "district.geojson"):
              "ค่าของเขต = แขวงที่ร้อนที่สุด", fontsize=11, color=MUTED)
     fig.text(0.05, 0.035, "พยากรณ์จากแบบจำลองคอมพิวเตอร์ ไม่ใช่ประกาศเตือนภัยทางการ · ข้อมูล: BURANA, Open-Meteo · "
              "โครงการวิจัย HEAT-SAFE Bangkok (วช.)", fontsize=11, color=MUTED)
-    fig.text(0.05, 0.015, "ดูรายแขวงและรายละเอียด: navavit.github.io/heatsafe-app", fontsize=12, color=INK2, fontweight="bold")
+    fig.text(0.05, 0.015, "ดูรายแขวงและรายละเอียด: navavit.github.io/Heat-Safe-BKK", fontsize=12, color=INK2, fontweight="bold")
     Path(out).parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(out, dpi=100, facecolor=PAGE)
     plt.close(fig)
