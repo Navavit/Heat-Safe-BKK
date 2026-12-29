@@ -75,7 +75,7 @@ def make(data, out, day=None, geo=ROOT / "web" / "district.geojson"):
     # หัวเรื่อง
     logo = ROOT / "web" / "img" / "heatsafe-256.png"
     if logo.exists():                                        # โลโก้มุมขวาบน
-        ax_l = fig.add_axes([0.855, 0.873, 0.105, 0.084])         # สี่เหลี่ยมจัตุรัสบนภาพ 1080×1350
+        ax_l = fig.add_axes([0.895, 0.888, 0.065, 0.052])         # สี่เหลี่ยมจัตุรัส ~70 px บนภาพ 1080×1350
         ax_l.imshow(plt.imread(logo))
         ax_l.axis("off")
     fig.text(0.05, 0.955, "HEAT-SAFE Bangkok · พยากรณ์ภัยความร้อนรายวัน", fontsize=17, color=INK2, fontweight="bold", va="center")
@@ -150,15 +150,17 @@ def make(data, out, day=None, geo=ROOT / "web" / "district.geojson"):
              "โครงการวิจัย HEAT-SAFE Bangkok (วช.)", fontsize=11, color=MUTED)
     fig.text(0.05, 0.018, "ดูรายแขวงและรายละเอียด: navavit.github.io/Heat-Safe-BKK", fontsize=12, color=INK2, fontweight="bold")
     # โลโก้สถาบันเล็ก ๆ มุมขวาล่าง (ชิดขวา เรียงตามท้ายหน้าเว็บ) — ไฟล์ที่ไม่มีจะข้าม
-    x, h = 0.96, 0.026
+    x, h = 0.96, 0.022
     for f in reversed(PARTNER_LOGOS):
         p = ROOT / "web" / "img" / f
         if not p.exists():
             continue
         im = plt.imread(p)
-        w = h * (im.shape[1] / im.shape[0]) * 13.5 / 10.8          # ความกว้างในพิกัดรูป (ภาพ 1080×1350)
+        r = im.shape[1] / im.shape[0] * 13.5 / 10.8                # ความกว้าง/ความสูง ในพิกัดรูป (ภาพ 1080×1350)
+        hh = min(h, 0.06 / r)                                      # โลโก้แนวนอน (SIS, IRIDeS) จำกัดกว้าง ~65 px ไม่ให้เด่นเกินอันอื่น
+        w = hh * r
         x -= w
-        ax = fig.add_axes([x, 0.008, w, h])
+        ax = fig.add_axes([x, 0.008 + (h - hh) / 2, w, hh])
         ax.imshow(im)
         ax.axis("off")
         x -= 0.012
