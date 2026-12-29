@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HEAT-SAFE Bangkok · พยากรณ์ภัยความร้อนรายเขตและรายแขวง</title>
+  <meta name="description" content="พยากรณ์ดัชนีความร้อนและระดับเตือนภัย 7 วัน ระดับเขต (50) และแขวง (180) กรุงเทพมหานคร จากหลายแบบจำลองที่ปรับแก้ด้วยผลทดสอบย้อนหลัง">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>🌡️ HEAT-SAFE Bangkok
+      <small><span lang="th">พยากรณ์ภัยความร้อน กรุงเทพมหานคร</span><span lang="en">Heat-health forecast, Bangkok</span></small>
+      <a class="powered" href="https://navavit.github.io/burana/" title="แพลตฟอร์มข้อมูลอากาศ BURANA"><img src="img/burana.svg" alt="">powered by BURANA</a></h1>
+    <a id="lang" class="chip" href="?lang=en" data-en-href="?lang=th"><span lang="th">English</span><span lang="en">ภาษาไทย</span></a>
+  </header>
+  <main>
+    <p class="note" id="hs-updated"><span lang="th">กำลังโหลด…</span><span lang="en">Loading…</span></p>
+    <div class="hs-guide">
+      <div><span lang="th"><b>ล่วงหน้า 4–7 วัน</b> ใช้ดูแนวโน้มและโอกาส เพื่อเตรียมคนและอุปกรณ์</span><span lang="en"><b>4–7 days ahead</b> — use for trends and chances, to prepare staff and resources</span></div>
+      <div><span lang="th"><b>ล่วงหน้า 1–3 วัน</b> ใช้ประกอบการตัดสินใจแจ้งเตือน ร่วมกับพยากรณ์รอบล่าสุดและค่าที่วัดได้ในพื้นที่</span><span lang="en"><b>1–3 days ahead</b> — use to help decide on warnings, together with the latest forecast and local measurements</span></div>
+    </div>
+    <details class="hs-info" id="hs-info">
+      <summary><span lang="th">🖼️ ภาพสรุปรายวัน (ส่งต่อทาง LINE ได้)</span><span lang="en">🖼️ Daily summary image (for sharing, in Thai)</span></summary>
+      <a href="data/infographic.png" download="heatsafe-bangkok.png"><img src="data/infographic.png" alt="ภาพสรุประดับเตือนภัยความร้อนรายเขต กรุงเทพมหานคร" loading="lazy"></a>
+      <p class="note"><a href="data/infographic.png" download="heatsafe-bangkok.png"><span lang="th">ดาวน์โหลดภาพ</span><span lang="en">Download image</span></a>
+        <span lang="th">· สร้างใหม่ทุกรอบ รอบที่ออกหลัง 15:00 น. แสดงของวันพรุ่งนี้</span><span lang="en">· made every run; runs after 15:00 show tomorrow</span></p>
+    </details>
+    <div class="hs-run"><label for="hs-run"><span lang="th">รอบพยากรณ์</span><span lang="en">Forecast issued</span></label>
+      <select id="hs-run"></select> <span class="note" id="hs-run-note"></span></div>
+    <div class="chips" id="hs-unit" role="tablist" aria-label="ระดับพื้นที่" data-en-aria-label="Area level"></div>
+    <div class="chips" id="hs-days" role="tablist" aria-label="วันพยากรณ์" data-en-aria-label="Forecast day"></div>
+    <div class="chips" id="hs-metric" role="tablist" aria-label="ค่าที่แสดงบนแผนที่" data-en-aria-label="Map value"></div>
+    <div class="hs-grid">
+      <div id="hs-map" class="map" role="region" aria-label="แผนที่ระดับเตือนความร้อน" data-en-aria-label="Map of heat warning level"></div>
+      <div id="hs-detail" class="hs-detail"></div>
+    </div>
+    <div class="map-legend" id="hs-legend"></div>
+    <h3 id="hs-table-h"></h3>
+    <div class="table-wrap" id="hs-table"></div>
+    <details class="hs-method">
+      <summary><span lang="th">วิธีการ ความไม่แน่นอน และข้อจำกัด</span><span lang="en">Method, uncertainty and limitations</span></summary>
+      <div id="hs-method"></div>
+    </details>
+  </main>
+  <footer>
+    <div class="partners">
+      <section>
+        <h4><span lang="th">หน่วยงานร่วมดำเนินการ</span><span lang="en">Partner institutions</span></h4>
+        <div class="logos">
+          <!-- เพิ่มโลโก้: วางไฟล์ตามชื่อใน src แล้วจะขึ้นเอง (ยังไม่มีไฟล์ = แสดงเฉพาะชื่อ) -->
+          <figure><img src="img/logo-stin.png" alt="" onerror="this.remove()"><figcaption><span lang="th">สถาบันการพยาบาลศรีสวรินทิรา สภากาชาดไทย</span><span lang="en">Srisavarindhira Thai Red Cross Institute of Nursing</span><small><span lang="th">หน่วยงานดำเนินการหลัก</span><span lang="en">Lead institution</span></small></figcaption></figure>
+          <figure><img src="img/logo-ku.png" alt="" onerror="this.remove()"><figcaption><span lang="th">มหาวิทยาลัยเกษตรศาสตร์</span><span lang="en">Kasetsart University</span></figcaption></figure>
+          <figure><img src="img/logo-sis.png" alt="" onerror="this.remove()"><figcaption><span lang="th">วิทยาลัยบูรณาการศาสตร์ มก.</span><span lang="en">School of Integrated Science, KU</span></figcaption></figure>
+          <figure><img src="img/logo-nmu.png" alt="" onerror="this.remove()"><figcaption><span lang="th">คณะพยาบาลศาสตร์เกื้อการุณย์ มหาวิทยาลัยนวมินทราธิราช</span><span lang="en">Kuakarun Faculty of Nursing, Navamindradhiraj University</span></figcaption></figure>
+          <figure><img src="img/logo-irides.png" alt="" onerror="this.remove()"><figcaption>IRIDeS, Tohoku University<small><span lang="th">เครือข่ายวิชาการต่างประเทศ</span><span lang="en">International academic partner</span></small></figcaption></figure>
+        </div>
+      </section>
+      <section>
+        <h4><span lang="th">ผู้ให้ทุน</span><span lang="en">Funder</span></h4>
+        <div class="logos">
+          <figure><img src="img/logo-nrct.png" alt="" onerror="this.remove()"><figcaption><span lang="th">สำนักงานการวิจัยแห่งชาติ (วช.)</span><span lang="en">National Research Council of Thailand (NRCT)</span></figcaption></figure>
+        </div>
+      </section>
+    </div>
+    <p class="project">
+      <span lang="th">ส่วนหนึ่งของโครงการวิจัย <b>การพัฒนาระบบประเมินความเสี่ยง เตือนภัย และตอบสนองต่อความร้อนโดยชุมชนมีส่วนร่วมเพื่อคุ้มครองสุขภาพกลุ่มเปราะบางในกรุงเทพมหานคร (HEAT-SAFE Bangkok)</b>
+        ทุนวิจัย “การปรับตัวต่อการผันแปรและการเปลี่ยนแปลงสภาพภูมิอากาศ” โครงการวิจัยเชิงกลยุทธ์ (Strategic Fund) ปีงบประมาณ 2570 สำนักงานการวิจัยแห่งชาติ (วช.) · แผนงานย่อย N33 (S2P16)</span>
+      <span lang="en">Part of the research project <b>Development and Evaluation of HEAT-SAFE Bangkok: A Community-Based Heat–Health Risk Assessment, Early Warning and Response System for Vulnerable Urban Populations</b>,
+        funded by the National Research Council of Thailand (NRCT) Strategic Fund, FY2027, grant “Adaptation to climate variability and change” · sub-programme N33 (S2P16)</span>
+    </p>
+    <p>
+      <span lang="th">ข้อมูลพยากรณ์และค่าตรวจวัดจากแพลตฟอร์ม <a href="https://navavit.github.io/burana/">BURANA</a> (ต้นทาง <a href="https://open-meteo.com/">Open-Meteo</a>, CC BY 4.0) · ขอบเขตเขตและแขวง: กรุงเทพมหานคร (BMA GIS) · พยากรณ์จากแบบจำลองคอมพิวเตอร์ ไม่ใช่ประกาศเตือนภัยทางการ</span>
+      <span lang="en">Forecasts and observations from the <a href="https://navavit.github.io/burana/">BURANA</a> platform (source <a href="https://open-meteo.com/">Open-Meteo</a>, CC BY 4.0) · district and sub-district boundaries: Bangkok Metropolitan Administration (BMA GIS) · computer-model forecasts, not official warnings</span>
+    </p>
+  </footer>
+  <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
