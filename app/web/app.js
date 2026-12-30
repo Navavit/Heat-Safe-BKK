@@ -168,7 +168,10 @@ function render() {
   const legend = hs.metric === "lvl"
     ? HS_NAMES.map((n, i) => [HS_COLORS[i], n])
     : (hs.metric === "p_orange" ? HS_P_ORANGE : HS_P_RAIN).map((c, i) => [c, ["< 10%", "10–39%", "40–69%", "≥ 70%"][i]]);
-  $("hs-legend").replaceChildren(...legend.map(([c, n]) => el("span", { class: "lg" }, el("i", { style: `background:${c}` }), n)));
+  const HS_RANGE = ["< 27", "27.0–32.9", "33.0–41.9", "42.0–51.9", "≥ 52.0"];
+  const lgTitle = { lvl: T("ดัชนีความร้อนสูงสุด (°C)", "Max heat index (°C)"), p_orange: T("โอกาสถึงระดับส้มขึ้นไป", "Chance of orange or above"), p_rain: T("โอกาสฝน", "Chance of rain") }[hs.metric];
+  $("hs-legend").replaceChildren(el("b", {}, lgTitle), ...legend.map(([c, n], i) => el("span", { class: "lg" }, el("i", { style: `background:${c}` }),
+    hs.metric === "lvl" ? `${n} ${HS_RANGE[i]}` : n)));
   // ตาราง: ทุกพื้นที่ × ทุกวัน (เรียงตาม HI ของวันที่เลือก)
   const U = UNITS[hs.unit];
   $("hs-table-h").replaceChildren(T(`ตาราง${U.one} `, `${U.one} table `), el("small", {},

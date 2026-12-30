@@ -99,3 +99,4 @@ footer .project { color: var(--ink-2); }
 h1 { position: relative; padding-left: 52px; min-height: 44px; }
 h1 .brand { position: absolute; left: 0; top: 2px; width: 44px; height: 44px; }
 @media (max-width: 520px) { header { flex-wrap: wrap; } }
+.rk-desc { max-width: 900px; line-height: 1.5; }
