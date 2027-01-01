@@ -17,8 +17,8 @@ flowchart LR
   D --> I[ภาพสรุปรายวัน]
 ```
 
-แอปนี้ไม่ดึงข้อมูลจากแหล่งพยากรณ์และไม่ต่อฐานข้อมูลของ BURANA โดยตรง: อ่านเฉพาะ API v1 ของ BURANA
-(`bkk_subdistrict.json` สำหรับพยากรณ์ และ `stations_bkk.json` สำหรับทดสอบย้อนหลัง) · workflow อ่านผ่าน gateway ของ BURANA ด้วย token: variable `HEATSAFE_API` + secret `BURANA_TOKEN` (ค่าเริ่มต้น = gateway)
+แอปนี้ไม่ดึงข้อมูลจากแหล่งพยากรณ์และไม่ต่อฐานข้อมูลของ BURANA โดยตรง: อ่านเฉพาะ API v2 ของ BURANA
+(`/v2/points/bkk_subdistrict` สำหรับพยากรณ์ และ `/v2/obs` `/v2/prevruns` สำหรับทดสอบย้อนหลัง) · workflow อ่านผ่าน gateway ของ BURANA ด้วย token: variable `HEATSAFE_API` + secret `BURANA_TOKEN` (ค่าเริ่มต้น = gateway)
 
 | ส่วน | ไฟล์ |
 |---|---|

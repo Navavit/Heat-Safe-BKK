@@ -109,17 +109,17 @@ flowchart LR
 ```mermaid
 flowchart LR
   BUR["BURANA<br/>แพลตฟอร์มข้อมูลอากาศ<br/>ทั้งประเทศไทย"]
-  API["API v1<br/>(ไฟล์คงที่บนเว็บ)"]
+  API["API v2<br/>(gateway + token)"]
   HS["HEAT-SAFE Bangkok<br/>notebook + แอปพยากรณ์"]
   BUR --> API --> HS
 ```
 
-| API ของ BURANA (`https://burana-api.navavit-pon.workers.dev/api-v1/`, ต้องใช้ token) | ข้อมูล | ใช้ที่ |
+| API v2 ของ BURANA (`https://burana-api.navavit-pon.workers.dev/v2/`, ต้องใช้ token) | ข้อมูล | ใช้ที่ |
 |---|---|---|
-| `points/bkk_subdistrict.json` | พยากรณ์รายวัน 7 วัน ทุกแบบจำลอง ณ จุดตัวแทน 180 แขวง (ปรับทุก ~6 ชม.) | แอปพยากรณ์ (`app/heatsafe/forecast.py`) |
-| `stations_bkk.json` → hourly / daily | ค่าตรวจวัดรายชั่วโมงและรายวัน สถานีกรมอุตุฯ และ METAR สนามบินใน กทม. และรอบเขต (2000–) | NB05 (ต่อ ISD หลัง ส.ค. 2025, สำรอง GSOD) · ทดสอบย้อนหลังของแอป |
-| `stations_bkk.json` → prevruns | พยากรณ์ย้อนหลัง (Open-Meteo Previous Runs) ณ สถานีเดียวกัน ล่วงหน้า 1–7 วัน (2024–) | ทดสอบย้อนหลังและค่าปรับแก้ของแอป |
-| `sites_tmd.json` | รายชื่อ/ชื่อไทย/พิกัดสถานีกรมอุตุนิยมวิทยา | NB05 |
+| `points/bkk_subdistrict` | พยากรณ์รายวัน 7 วัน ทุกแบบจำลอง ณ จุดตัวแทน 180 แขวง (ปรับทุก ~6 ชม.) | แอปพยากรณ์ (`app/heatsafe/forecast.py`) |
+| `obs?site=&from=&to=&period=hourly\|daily` | ค่าตรวจวัดรายชั่วโมง/รายวัน กรองตามจุด จังหวัด เจ้าของข้อมูล ช่วงเวลา (2000–) | NB05 (ต่อ ISD หลัง ส.ค. 2025, สำรอง GSOD) · ทดสอบย้อนหลังของแอป |
+| `prevruns?site=&from=&to=` | พยากรณ์ย้อนหลัง (Open-Meteo Previous Runs) ณ สถานีใน กทม. และรอบเขต ล่วงหน้า 1–7 วัน (2024–) | ทดสอบย้อนหลังและค่าปรับแก้ของแอป |
+| `sites?network=tmd` (กรองด้วย `province` `name` `agency` `source` ได้) | รายชื่อ/ชื่อไทย/พิกัด/จังหวัด/เจ้าของข้อมูลของจุดตรวจวัด | NB05 |
 
 ตัวช่วยอ่าน API: `src/heatsafe/burana.py` (ตั้ง `BURANA_API` เพื่อชี้ไปที่อื่น และ `BURANA_TOKEN` เมื่ออ่านผ่าน gateway) · token: secret `BURANA_TOKEN` (workflow) หรือบรรทัด `BURANA_TOKEN=` ใน `.env` (notebook ในเครื่อง ไม่ขึ้น git) · ขอ token: https://navavit.github.io/burana/api.html · ข้อกำหนด: ข้อมูลที่เป็นของโครงการ เช่น HVI และการคัดเลือกพื้นที่เป้าหมาย ไม่เผยแพร่ใน BURANA
 

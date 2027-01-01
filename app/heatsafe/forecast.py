@@ -1,7 +1,7 @@
 """พยากรณ์ภัยความร้อน กรุงเทพมหานคร ระดับแขวง (180) และระดับเขต (50)
 
 ข้อมูลเข้า: API ของแพลตฟอร์ม BURANA (ไม่เรียกแหล่งพยากรณ์โดยตรง)
-  data/api/v1/points/bkk_subdistrict.json = ค่ารายวันต่อแบบจำลอง 7 วัน ณ 180 แขวง (tmax, tmin, rh_min, hi_max_raw, rain)
+  API v2 /v2/points/bkk_subdistrict = ค่ารายวันต่อแบบจำลอง 7 วัน ณ 180 แขวง (tmax, tmin, rh_min, hi_max_raw, rain)
   hi_max_raw = ดัชนีความร้อนสูงสุดรายวัน ตามสมการ NWS (Rothfusz 1990) ยังไม่ปรับแก้
 
 วิธีการ (ส่วนของแอป)
@@ -32,7 +32,7 @@ import requests
 ROOT = Path(__file__).resolve().parents[1]
 RES = ROOT / "resources"
 # API ของ BURANA ต้องใช้ token (secret BURANA_TOKEN) — ไม่มี token ยังอ่าน URL สาธารณะเดิมได้จนกว่าจะปิด
-API = os.environ.get("HEATSAFE_API") or "https://burana-api.navavit-pon.workers.dev/api-v1/bkk_subdistrict.json"
+API = os.environ.get("HEATSAFE_API") or "https://burana-api.navavit-pon.workers.dev/v2/points/bkk_subdistrict"
 AUTH = {"Authorization": f"Bearer {t}"} if (t := os.environ.get("BURANA_TOKEN", "").strip()) else {}
 RAIN_MM = 1.0
 LEVELS = [(27.0, "เขียว", "เฝ้าระวัง"), (33.0, "เหลือง", "เตือนภัย"), (42.0, "ส้ม", "อันตราย"), (52.0, "แดง", "อันตรายมาก")]
